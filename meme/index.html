@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0e">
+<title>Meme Studio · Jann Software</title>
+<meta name="description" content="Turn a photo into a meme in your browser. Drag captions, customize lettering and download a clean PNG or JPEG.">
+<link rel="icon" href="./assets/delta.webp">
+<link rel="preload" as="font" href="./assets/anton-latin-400-normal.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./studio.css">
+<script defer src="./templates.js"></script>
+<script defer src="./studio.js"></script>
+</head>
+<body>
+<header><div class="wrap row between">
+<a class="brand row" href="/" title="Max Jann home"><img src="./assets/delta.webp" alt=""><h1>Meme <span>Studio</span></h1></a>
+<button id="mini" aria-label="Back to full canvas"><canvas id="sample"></canvas><i data-i="expand"></i></button>
+<div class="row tools">
+<button id="undo" class="icon" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled><i data-i="undo"></i></button>
+<button id="redo" class="icon" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" disabled><i data-i="redo"></i></button>
+<span class="sep"></span>
+<button id="reset" class="plain" title="Restore the starting meme" aria-label="Reset studio"><i data-i="reset"></i><span>Reset</span></button>
+<div class="row export"><button id="download" disabled><i data-i="download"></i>Download</button><button id="options" aria-label="Download options" title="Download options"><i data-i="down"></i></button></div>
+</div></div></header>
+<main class="wrap">
+<section class="preview" aria-label="Meme preview">
+<div class="bar row">
+<button id="upload" class="accent"><i data-i="upload"></i>Upload<span> image</span></button>
+<input type="file" id="file" accept="image/*" hidden>
+<button id="link"><i data-i="link"></i>Image URL</button>
+<button id="templates"><i data-i="grid"></i>Templates</button>
+</div>
+<div id="stage">
+<div id="frame"><canvas id="canvas" width="1254" height="1254" tabindex="0" aria-label="Meme preview. Drag a caption or use arrow keys to move the selected text."></canvas><div id="guide"></div></div>
+<div id="drop">Drop your image here</div>
+</div>
+<div class="status row between"><span id="size"></span><span class="row"><i data-i="move"></i>Drag text to move</span><button class="icon" id="expand" aria-label="Enlarge preview" title="Enlarge preview"><i data-i="expand"></i></button></div>
+</section>
+<section class="side" aria-label="Meme editor">
+<div class="group">
+<div class="row between title"><h2><i data-i="text"></i>Captions</h2><button id="add" class="gold"><i data-i="plus"></i>Add text</button></div>
+<div id="fields"></div>
+</div>
+<div class="group styles">
+<div class="row title between"><h2><i data-i="brush"></i>Text style</h2>
+<label class="switch"><input id="sync" type="checkbox" checked><span></span>Style all</label></div>
+<div class="row fontrow">
+<label class="grow">Font<select id="font"><option value="Anton">Anton</option><option value="DM">DM Sans Bold</option><option value="Impact">Impact</option><option value="Georgia">Georgia</option><option value="Mono">Monospace</option><option value="Comic">Comic</option></select></label>
+<div class="row cluster">
+<button id="caps" title="Uppercase" aria-label="Uppercase">Aa</button>
+<button id="italic" title="Italic" aria-label="Italic">I</button>
+</div>
+</div>
+<label class="range">Size<input type="range" min="2" max="22" step=".5" id="scale"><output id="amount"></output></label>
+<div class="row colors"><span>Color</span><div class="row" id="palette"></div><label class="rainbow" title="Custom text color"><input type="color" id="color" aria-label="Custom text color"></label></div>
+<div class="row between outline"><label class="switch"><input id="stroke" type="checkbox"><span></span>Outline</label>
+<label class="chip" title="Outline color"><input type="color" id="edge" aria-label="Outline color"></label>
+<input type="range" id="weight" min="1" max="20" aria-label="Outline thickness">
+</div>
+<div class="row between positions"><button id="recenter" class="plain"><i data-i="center"></i>Reset positions</button><div class="row cluster" id="align">
+<button data-align="left" title="Align left" aria-label="Align left"><i data-i="left"></i></button><button data-align="center" title="Align center" aria-label="Align center"><i data-i="middle"></i></button><button data-align="right" title="Align right" aria-label="Align right"><i data-i="right"></i></button></div></div>
+</div>
+<details class="group"><summary><h2><i data-i="sliders"></i>Image effects</h2><i data-i="down"></i></summary>
+<div id="effects"></div><button id="clearFX" class="gold">Reset effects</button></details>
+</section>
+</main>
+<footer class="wrap row between"><a href="/">Jann Software ↗︎</a><span class="row"><i data-i="lock"></i>Edited on your device</span><button class="plain" id="help"><i data-i="help"></i>Tips</button></footer>
+<dialog id="address"><h2>Import an image</h2><form id="importForm"><label>Direct image URL<input type="url" id="url" required placeholder="https://example.com/photo.jpg" autocomplete="off"></label><p>Some sites block image imports. If that happens, save the photo and upload it from your device.</p><p id="error" role="alert"></p><button class="primary" id="load">Load image</button></form></dialog>
+<dialog id="library"><h2>Choose a template</h2><p>Each template starts with editable captions.</p><div id="choices"></div></dialog>
+<dialog id="settings"><h2>Download options</h2><label>Image format<select id="format"><option value="png">PNG · Lossless</option><option value="jpeg">JPEG · Smaller file</option></select></label><p id="resolution"></p><button class="primary" id="saveAs">Download image</button><button id="share" hidden>Share or save to photos</button></dialog>
+<dialog id="large"><h2>Preview</h2><img alt="Finished meme" id="proof"><button class="primary" id="savePreview">Download</button></dialog>
+<dialog id="tips"><h2>Studio tips</h2><p>Upload a photo, drop one onto the canvas, paste a copied image, or pick a template. Use a direct image address for URL imports.</p><p>Tap a caption to select it. Drag it across the photo, or focus the canvas and use arrow keys. Hold Shift for larger steps. Use Enter in a text field for line breaks.</p><p>Switch off <b>Style all</b> to edit a single caption. Long captions wrap and shrink to fit. The size slider sets the maximum size relative to the image.</p><p>Download saves a still image with no watermark. Choose the arrow beside Download for JPEG or sharing on supported devices. If a mobile browser opens the image, press and hold it to save.</p><p>Changes last until you refresh or leave the page.</p></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>
