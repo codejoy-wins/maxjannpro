@@ -414,3 +414,11 @@ function waterHandler() {
 
 // ********** Album Code End **********
 
+// The Matrix has you...
+const originalTitle = document.title;
+
+document.addEventListener("visibilitychange", () => {
+    document.title = document.hidden
+        ? "The Matrix has you..."
+        : originalTitle;
+});
