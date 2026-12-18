@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e0c">
+<title>Fire Girl · Max Jann — The Double Album</title>
+<meta name="description" content="Play Max Jann’s extended acoustic recording of Fire Girl alongside its Suno full-band arrangement. Switch sides mid-song.">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f4bd70;--rule:#ffffff26;--mute:#c4b6a6}
+body{margin:0 auto;width:min(1120px,90%);background:radial-gradient(ellipse at 22% 31%,#401c0e 0,transparent 51%),#100e0c;color:#fff5e6;font:16px Arial,sans-serif}
+header,footer,.brand,.eyebrow,.transport,.clock,.jumps,.switch,button{display:flex;align-items:center}
+header,footer,.clock{justify-content:space-between}
+header,footer,.eyebrow,.clock,h3{font:12px monospace;letter-spacing:.14em;color:var(--mute)}
+header{height:88px;border-bottom:1px solid var(--rule)}
+.brand{font:bold 16px Arial;letter-spacing:.18em;gap:13px;color:#fff3df}
+svg,.eyebrow,em,h3{color:var(--gold)}
+a{color:inherit;text-decoration:none}
+a:hover,.jumps button:hover{color:var(--gold)}
+.player{display:grid;grid-template-columns:46% 1fr;gap:8%;align-items:center;padding:clamp(42px,5vw,74px) 0}
+figure{margin:0;box-shadow:0 20px 46px #0007}
+img{width:100%;display:block;aspect-ratio:1}
+i{width:36px;height:1px;background:currentColor;margin:0 14px}
+h1,h2{font:normal clamp(74px,8.8vw,112px)/1 Georgia,serif;letter-spacing:-.065em;margin:18px 0 9px}
+em{font-weight:normal}
+.by,#credit,.notes p{color:var(--mute);line-height:1.55}
+.by{font-size:18px}
+.switch{margin-top:34px;border:1px solid #ffffff38;padding:4px;border-radius:12px;background:#09080585}
+button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;justify-content:center}
+.switch button{flex:1;gap:12px;height:49px;border-radius:8px;font-weight:600}
+b{border:1px solid;border-radius:50%;font:13px/22px monospace;width:24px}
+[aria-pressed=true],#play{background:var(--gold);color:#211307}
+button:hover{filter:brightness(1.15);background-color:#ffffff10}
+[aria-pressed=true]:hover{background:var(--gold)}
+#credit{font-size:14px;margin:12px 0 24px}
+.transport{gap:22px}
+#play{border-radius:50%;width:64px;height:64px;flex:none}
+.time{flex:1;min-width:0}
+.scrub{height:58px;position:relative}
+input,canvas{position:absolute;width:100%;height:100%;margin:0}
+input{opacity:0;cursor:pointer}
+.scrub:focus-within,button:focus-visible{outline:2px solid white;outline-offset:3px}
+.clock{letter-spacing:0;margin-top:5px}
+.jumps{margin-top:20px;gap:9px;flex-wrap:wrap}
+.jumps button{border:1px solid var(--rule);padding:9px 14px;border-radius:25px;font-size:13px}
+#error{color:#ffb489;margin:0}
+.notes,footer{border-top:1px solid var(--rule);padding:38px 0}
+.notes{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:6%}
+h2{font-size:39px;margin:0;font-style:italic}
+h3{text-transform:uppercase;margin:7px 0}
+.notes p{font-size:15px}
+@media(max-width:850px){.player{gap:5%;grid-template-columns:42% 1fr}.jumps button{padding:9px}.switch button{gap:6px}}
+@media(max-width:720px){
+body{max-width:510px}header{height:64px}.brand{font-size:13px;gap:7px}.brand svg{width:28px}header,footer,.eyebrow{font-size:10px}
+.player,.notes{display:block;padding:25px 0}figure{width:min(78%,32vh);margin:0 auto 24px}h1{font-size:66px;margin:10px 0 4px}.by{font-size:16px}.switch{margin-top:18px}#credit{margin:10px 0 16px;font-size:13px}.transport{gap:15px}#play{width:54px;height:54px}.jumps{gap:6px;margin-top:12px}.jumps button{font-size:12px}h3{margin-top:25px}}
+.takes{display:flex;gap:8px;margin:0 0 16px}
+.takes button{border:1px solid var(--rule);font-size:13px;padding:7px 14px;border-radius:6px}
+#credit{margin-bottom:10px}
+
+[hidden]{display:none!important}
+audio{width:100%;margin:6px 0 14px}
+#fallback{margin-top:22px;color:var(--gold);font-size:14px}
+#status{color:var(--gold);font:12px monospace;margin-left:auto;align-self:center}
+button:active{transform:scale(.96)}
+#error{margin-top:8px}
+</style>
+</head>
+<body>
+<header><a href="https://maxjann.com/" class="brand"><svg viewBox="0 0 44 40" width="36" aria-hidden="true"><path d="M22 3 42 37H2ZM22 15 31 31H13Z" fill="currentColor" fill-rule="evenodd"/></svg>MAX JANN</a><span>THE DOUBLE ALBUM</span></header>
+<main>
+<section class="player">
+<figure><img src="fire-girl.webp" alt="A woman silhouetted against a red sun, her hair trailing into fire"></figure>
+<article>
+<div class="eyebrow">TRACK 01 <i></i> EXTENDED EDITION</div>
+<h1>Fire <em>Girl</em></h1>
+<div class="by">Written by Max Jann</div>
+<div id="fallback">
+Original · Max Jann<audio controls preload="metadata" src="audio/original.mp3"></audio>
+Suno mix · Take 2<audio controls preload="metadata" src="audio/mix2.mp3"></audio>
+Suno mix · Take 1<audio controls preload="metadata" src="audio/mix1.mp3"></audio>
+</div>
+<div id="custom" hidden>
+<div class="switch" role="group" aria-label="Recording">
+<button id="original" aria-pressed="true"><b>A</b> Original</button>
+<button id="band" aria-pressed="false"><b>B</b> Suno mix</button>
+</div>
+<p id="credit" aria-live="polite">Max Jann on vocals and acoustic guitar</p>
+<div class="takes" role="group" aria-label="Suno arrangement"><button id="two" aria-pressed="false">Take 2</button><button id="one" aria-pressed="false">Take 1</button><span id="status" role="status">Ready</span></div>
+<div class="transport">
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24" width="27"><path d="M6 3 21 12 6 21Z"/></svg></button>
+<div class="time"><div class="scrub"><canvas></canvas><input type="range" min="0" max="1000" value="0" aria-label="Seek"></div><div class="clock"><span id="now">0:00</span><span id="length">4:38</span></div></div>
+</div>
+<div class="jumps"><button data-point="0">↺ Start</button><button data-point="2">First hook</button><button data-point="4">Handoff</button></div>
+</div><p id="error" role="alert"></p>
+</article></section>
+<section class="notes">
+<h2>Liner notes</h2>
+<div><h3>One song, two sides</h3><p>“Fire Girl” began with Max Jann’s voice and guitar. The extended version suggested a second melody that could sit above the lead. For these sessions, Max asked for a band and a higher harmony.</p><p>Songwriting &amp; original performance · Max Jann<br>Production edits · Solas<br>Generated performances · Suno</p></div>
+<div><h3>The handoff</h3><p>Jump to the first hook and switch sides to compare the vocals. Both Suno mixes open with generated voices and instruments, then return to Max’s recording around 1:43.</p><p>Side A keeps the original YouTube audio intact. Side B gives the acoustic ending a little room echo.</p></div>
+</section>
+</main>
+<footer><span>MAX JANN × SOLAS</span><a href="https://www.youtube.com/@Cloudland117">YOUTUBE ↗</a></footer>
+<script>
+(function(){
+"use strict";
+const tracks = [{"src": "audio/original.mp3", "points": [0, 20, 55, 76, 103, 138, 238.5, 278.059], "wave": [17, 52, 45, 52, 48, 51, 44, 58, 56, 79, 61, 71, 60, 72, 62, 71, 65, 77, 68, 76, 74, 78, 70, 74, 76, 84, 87, 75, 84, 83, 89, 68, 81, 68, 65, 84, 94, 75, 97, 69, 18, 100, 92, 79, 96, 83, 67, 52, 55, 57, 47, 56, 63, 69, 62, 80, 78, 76, 81, 80, 77, 79, 86, 83, 94, 85, 91, 80, 92, 80, 73, 49, 27, 93, 85, 80, 87, 71, 35, 83, 87, 89, 88, 84, 55, 38, 50, 55, 56, 56, 60, 61, 60, 68, 79, 62, 70, 60, 72, 57, 75, 59, 83, 67, 78, 65, 73, 70, 71, 54, 80, 60, 82, 62, 76, 53, 60, 50, 80, 72, 69, 69, 78, 66, 49, 33, 17, 13]}, {"src": "audio/mix2.mp3", "points": [0, 18, 53, 75, 103, 138, 238.5, 278.411], "wave": [57, 62, 72, 73, 75, 72, 70, 70, 86, 64, 87, 61, 85, 60, 74, 61, 100, 66, 86, 64, 86, 61, 61, 64, 67, 70, 64, 66, 69, 80, 85, 88, 85, 75, 74, 73, 69, 75, 56, 51, 68, 69, 77, 75, 80, 62, 48, 53, 56, 57, 49, 56, 64, 69, 64, 83, 75, 80, 78, 82, 76, 82, 85, 86, 95, 86, 91, 81, 95, 78, 73, 49, 55, 94, 85, 79, 89, 70, 21, 88, 85, 90, 93, 81, 54, 41, 51, 56, 57, 56, 61, 62, 61, 73, 77, 64, 69, 68, 68, 62, 73, 68, 82, 70, 78, 65, 73, 71, 72, 55, 81, 60, 83, 62, 76, 50, 62, 48, 82, 72, 72, 72, 77, 66, 45, 32, 16, 13]}, {"src": "audio/mix1.mp3", "points": [0, 18, 53, 75, 103, 138, 238.5, 278.411], "wave": [55, 60, 70, 69, 68, 59, 70, 78, 80, 61, 75, 58, 71, 60, 78, 60, 89, 69, 93, 69, 83, 57, 81, 66, 76, 85, 82, 83, 91, 97, 100, 98, 96, 83, 72, 71, 66, 75, 67, 49, 68, 80, 89, 85, 97, 80, 58, 52, 54, 55, 47, 54, 62, 67, 61, 80, 72, 77, 75, 79, 74, 79, 82, 83, 92, 83, 88, 78, 92, 76, 70, 47, 53, 91, 82, 76, 86, 68, 21, 85, 82, 87, 90, 78, 52, 39, 49, 54, 55, 54, 59, 60, 59, 70, 74, 62, 66, 66, 65, 60, 70, 66, 78, 67, 75, 63, 71, 68, 69, 53, 78, 58, 80, 60, 73, 49, 60, 46, 79, 69, 69, 69, 74, 64, 43, 31, 16, 13]}];
+const $ = selector => document.querySelector(selector);
+const buttons = ['#original','#band','#two','#one'].map($);
+const play = $('#play'), slider = $('input'), canvas = $('canvas');
+const players = Array.from(document.querySelectorAll('#fallback audio'));
+const status = $('#status');
+let active = 0, preferred = 1;
+const current = () => players[active];
+const duration = () => tracks[active].points.slice(-1)[0];
+const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+
+function draw(){
+  const t = current().currentTime, progress = t / duration();
+  slider.value = progress*1000;
+  slider.setAttribute('aria-valuetext',clock(t)+' of '+clock(duration()));
+  $('#now').textContent=clock(t);
+  $('#length').textContent=clock(duration());
+  const c=canvas.getContext('2d'), wave=tracks[active].wave;
+  if(!c) return;
+  canvas.width=canvas.clientWidth*2;
+  canvas.height=canvas.clientHeight*2;
+  const step=canvas.width/wave.length;
+  wave.forEach((value,i)=>{
+    const height=Math.max(4,value*canvas.height/100);
+    c.fillStyle=i/wave.length<=progress?'#ffc275':'#a38b78';
+    c.fillRect(i*step,(canvas.height-height)/2,step*.63,height);
+  });
+  c.fillStyle='#fff5e6';
+  c.fillRect(progress*(canvas.width-3),0,3,canvas.height);
+}
+function render(){
+  const paused=current().paused;
+  play.setAttribute('aria-label',paused?'Play':'Pause');
+  play.querySelector('path').setAttribute('d',paused?'M6 3 21 12 6 21Z':'M5 3H10V21H5Z M14 3H19V21H14Z');
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',[active===0,active!==0,active===1,active===2][i]));
+  $('#credit').textContent = active ? 'Take '+(3-active)+' · Suno opening → Max Jann at 1:43' : 'Max Jann on vocals and acoustic guitar';
+  draw();
+}
+function failed(audio){
+  if(audio!==current()) return;
+  status.textContent='Error';
+  $('#error').textContent='Could not play '+tracks[active].src+'. Try the audio controls below.';
+  $('#fallback').hidden=false;
+}
+function start(){
+  status.textContent='Loading…';
+  $('#error').textContent='';
+  const audio=current();
+  audio.play().catch(error=>{
+    if(audio===current() && error.name!=='AbortError') failed(audio);
+  });
+}
+function select(next){
+  if(next===active){ if(current().paused) start(); return; }
+  const from=tracks[active].points, to=tracks[next].points;
+  const old=current(), t=old.ended?0:old.currentTime;
+  const j=t>=from[from.length-1]?from.length-1:Math.max(1,from.findIndex(n=>n>=t));
+  const position=to[j-1]+(t-from[j-1])*(to[j]-to[j-1])/(from[j]-from[j-1]);
+  old.pause();
+  active=next;
+  if(active) preferred=active;
+  current().currentTime=Math.min(duration(),position);
+  render();
+  start();
+}
+buttons.forEach((b,i)=>b.onclick=()=>select([0,preferred,1,2][i]));
+play.onclick=()=>current().paused?start():current().pause();
+slider.oninput=()=>{current().currentTime=slider.value*duration()/1000;draw()};
+document.querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>{
+  current().currentTime=tracks[active].points[Number(b.dataset.point)];
+  start();
+});
+for(const audio of players){
+  for(const event of ['play','pause','ended','loadedmetadata']) audio.addEventListener(event,render);
+  for(const event of ['playing','waiting','pause','ended','error']){
+    audio.addEventListener(event,()=>{
+      if(audio!==current()) return;
+      if(event==='error') return failed(audio);
+      if(event==='pause' && !audio.paused) return;
+      status.textContent=audio.ended?'Ended':audio.paused?'Paused':event==='waiting'?'Loading…':'Playing';
+    });
+  }
+  audio.ontimeupdate=()=>{if(audio===current()) draw()};
+}
+window.addEventListener('resize',draw);
+render();
+
+$('#custom').hidden=false;
+$('#fallback').hidden=true;
+draw();
+if(current().error) failed(current());
+
+})();
+</script>
+</body>
+</html>
