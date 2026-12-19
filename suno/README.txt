@@ -30,7 +30,5 @@ An optional wave array inside each recording sets bar heights from 0 to 100.
 Omit it for a simple seek bar. When replacing a recording, check the duration,
 wave and anchors. Use a new filename to prevent stale browser caches.
 
-The two session buttons start at adore-you and california. Update the labels
-and data-start values in index.html if you change the session boundaries.
 Link directly to a selected song using /suno/?track=california or another id.
 Playback waits for a tap. Keep the version query on the scripts current on deployment.

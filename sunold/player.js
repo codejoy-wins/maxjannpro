@@ -69,6 +69,7 @@ function load(i,key,t,playNow) {
   document.body.classList.toggle('original',key==='original');
   $('#title').textContent = s.title;
   $('#title').classList.toggle('long',s.title.length>13);
+  $('#title').classList.toggle('extended',s.title.length>26);
   $('#credit').innerHTML = '<b>Max Jann</b><span>/</span>';
   $('#credit').append(s.genre);
   $('#number').textContent = 'Track '+pad(i+1)+' / '+pad(n);
@@ -147,7 +148,9 @@ function update() {
   $('#seek').setAttribute('aria-valuetext',time(t)+' of '+time(d));
   $('#elapsed').textContent = time(t);
   $('#duration').textContent = time(d);
-  $('#progress').style.width = f*100+'%';
+  $('#compactSeek').value = $('#seek').value;
+  $('#compactSeek').setAttribute('aria-valuetext',time(t)+' of '+time(d));
+  $('#rainbow').style.setProperty('--pos',f*100+'%');
   const wave = recording().wave, w = canvas.width, h = canvas.height;
   const accent = getComputedStyle(document.body).getPropertyValue('--accent');
   ctx.clearRect(0,0,w,h);
@@ -166,7 +169,7 @@ new ResizeObserver(()=>{
   update();
 }).observe(canvas);
 audio.ontimeupdate = update;
-$('#seek').oninput = e => seek(duration()*e.target.value/10000);
+$('#compactSeek').oninput = $('#seek').oninput = e => seek(duration()*e.target.value/10000);
 $('#cue').onclick = () => {seek(song().anchors[song().cueIndex][sides.indexOf(side)]);play()};
 all('.play').forEach(b=>b.onclick=toggle);
 all('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.step)));
@@ -187,9 +190,14 @@ audio.onvolumechange = () => {
 $('#notes').onclick = () => $('dialog').showModal();
 $('dialog').onclick = e => {if(e.target===$('dialog') && !e.target.matches(':hover')) e.target.close()};
 $('#back').onclick = () => $('#deck').scrollIntoView();
-new IntersectionObserver(([entry])=>{
-  $('#mini').hidden = entry.boundingClientRect.bottom>4;
-},{rootMargin:'-3px 0px 0px 0px'}).observe($('.controls'));
+const controls = $('.controls'), mini = $('#mini');
+function syncMini() {
+  mini.hidden = controls.getBoundingClientRect().bottom > 4;
+}
+window.addEventListener('scroll',syncMini,{passive:true});
+window.addEventListener('resize',syncMini);
+new ResizeObserver(syncMini).observe($('#deck'));
+syncMini();
 document.addEventListener('keydown',e=>{
   if(e.code==='Space' && e.target===document.body && !e.repeat){e.preventDefault();toggle()}
 });
@@ -199,5 +207,6 @@ if('mediaSession' in navigator){
     try{navigator.mediaSession.setActionHandler(key,fn)}catch{}
   }
 }
-load(0,'afterglow',0,false);
+const requested = new URLSearchParams(location.search).get('track');
+load(Math.max(0,songs.findIndex(s=>s.id===requested)),'afterglow',0,false);
 })();

@@ -29,3 +29,6 @@ cue and cueIndex for proportional switching. Cue numbering starts at zero.
 An optional wave array inside each recording sets bar heights from 0 to 100.
 Omit it for a simple seek bar. When replacing a recording, check the duration,
 wave and anchors. Use a new filename to prevent stale browser caches.
+
+Link directly to a selected song using /suno/?track=california or another id.
+Playback waits for a tap. Keep the version query on the scripts current on deployment.

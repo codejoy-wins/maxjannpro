@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c0d">
+<meta name="description" content="Max Jann’s Cyberalbum. Hear each original recording alongside its Afterglow studio interpretation and switch between them mid-song.">
+<title>Cyberalbum · Max Jann</title>
+<link rel="icon" href="art/eternalized.webp">
+<link rel="stylesheet" href="cyber.css?v=record3">
+<script defer src="album.js?v=record3"></script>
+<script defer src="player.js?v=record3"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="delta" viewBox="0 0 48 44"><path d="M24 2 46 40H2Z M24 14 12 34H36Z" fill="currentColor" fill-rule="evenodd" stroke="none"/><ellipse cx="24" cy="25" rx="23" ry="5" transform="rotate(-19 24 25)"/></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M5 5v14l11-7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+<symbol id="disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7m7 7a7 7 0 0 1-7 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h14l-3-3m3 3-3 3m4 4v2a3 3 0 0 1-3 3H4l3 3m-3-3 3-3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header class="line">
+<a class="brand" href="https://maxjann.com/"><svg><use href="#delta"/></svg>MAX JANN</a>
+<nav><a href="#tracks">Tracks</a><button id="notes">Liner notes</button><a class="external" href="https://maxjann.com/">Maxjann.com <svg><use href="#arrow"/></svg></a></nav>
+</header>
+<main>
+<section id="deck" aria-label="Album player">
+<div class="mast line">
+<h1>CYBER<span>ALBUM</span></h1><div class="rail"></div><span class="micro" id="count"></span>
+</div>
+<div class="player">
+<div class="sleeve"><img id="cover" src="art/eternalized.webp" alt="Eternalized cover" fetchpriority="high"><i></i><i></i><i></i><i></i></div>
+<div class="panel">
+<div class="line micro"><span id="number"></span><span id="state" role="status">Ready</span></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="title">Eternalized</h2><p id="credit"></p></div>
+<div class="sides" role="group" aria-label="Switch recording at the same section">
+<button data-side="original" aria-pressed="false"><svg><use href="#disc"/></svg><span><small>Disc 01 · Human</small>Original</span></button>
+<button data-side="afterglow" aria-pressed="true"><svg><use href="#disc"/></svg><span><small>Disc 00 · AI</small>Afterglow</span></button>
+</div>
+<div class="wave"><canvas aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="10000" value="0" aria-label="Seek in recording"></div>
+<div class="line time"><span id="elapsed">0:00</span><button id="cue"></button><span id="duration"></span></div>
+<div class="controls line">
+<div class="volume"><button id="mute" aria-label="Mute"><svg><use href="#sound"/></svg></button><input id="gain" aria-label="Volume" type="range" min="0" max="1" step="0.01" value="1"></div>
+<div class="transport">
+<button data-step="-1" aria-label="Previous song"><svg><use href="#forward"/></svg></button>
+<button class="play" aria-label="Play"><svg><use href="#triangle"/></svg></button>
+<button data-step="1" aria-label="Next song"><svg><use href="#forward"/></svg></button>
+</div>
+<div class="utilities"><button id="loop" aria-pressed="false" title="Repeat album" aria-label="Repeat album"><svg><use href="#repeat"/></svg></button><a id="save" download aria-label="Download current recording" title="Download current recording"><svg><use href="#download"/></svg></a></div>
+</div>
+<div id="error" role="alert"></div>
+</div>
+</div>
+</section>
+<section id="tracks">
+<div class="line listhead"><h3>Tracklist</h3><div class="rail"></div><button id="auto" aria-pressed="true">Autoplay <i></i></button></div>
+<p class="hint">Play either recording by tapping its time. Switch between Original and Afterglow to hear the same passage.</p>
+<div id="labels" class="row micro"><span>#</span><span>Title</span><span>Style</span><span>Original</span><span>Afterglow</span></div>
+<div id="queue"></div>
+<div class="row totals micro"><span></span><span>Total time</span><span></span><span id="origTime"></span><span id="glowTime"></span></div>
+</section>
+<noscript>Enable JavaScript for the double album or <a href="audio/eternalized-afterglow.mp3">play Eternalized directly</a>.</noscript>
+</main>
+<footer class="line micro"><span>MAX JANN × SOLAS</span><a href="#deck">Back to player ↑</a></footer>
+<div id="mini" hidden>
+<div class="line">
+<button id="back"><img alt="" width="44" height="44"><span></span></button>
+<button id="flip" title="Switch recording"></button>
+<div class="transport"><button data-step="-1" aria-label="Previous song"><svg><use href="#forward"/></svg></button><button class="play" aria-label="Play"><svg><use href="#triangle"/></svg></button><button data-step="1" aria-label="Next song"><svg><use href="#forward"/></svg></button></div>
+</div><div id="rainbow"><div id="spectrum"></div><i></i>
+<input type="range" id="compactSeek" aria-label="Seek in current recording" min="0" max="10000" value="0">
+</div>
+</div>
+<dialog aria-labelledby="about"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="micro">Max Jann / Cyberalbum</div><h3 id="about">Liner notes</h3>
+<p>On “Eternalized,” Max sings about a mind that can outlive its maker. That song opens both discs. On one you hear his own voice. On the other, a machine sings his words back to him.</p>
+<h4>Disc 01 · Original</h4><p>Max Jann’s recordings, including the extended versions of Fire Girl and Bleeding Out, the longer Add Vice with a Friend session and the short acoustic Alone. The original alphaBet uses “Intro” by The xx. The original Lovely rap uses “lovely” by Billie Eilish and Khalid.</p>
+<h4>Disc 00 · Afterglow</h4><p>AI studio interpretations made with Suno. Max Jann wrote the source songs and rap verses. Solas helped arrange the sessions, edit the audio and expand Liquified and Alika. Some lyrics and song structures differ.</p>
+<h4>Across the album</h4>
+<p>Listen for the question about working hard in California. In Rappaholic, the rapper answers it. Someone Else revisits Max’s duet with DMC. In Alika, a whole life unfolds in the space of an imagined meeting.</p>
+<p>California, Santa Barbara, Jesus Something Christ and God’s Street Park use new arrangements built from transcribed lyrics. God’s Street Park pairs Max’s rap with a new sung hook and backing. The original includes third-party music.</p>
+<p>Will You Forgive Me, God? began as an ending for King of Paradise and closes both discs here.</p>
+<h4>Listening across discs</h4><p>Switch at any point. The player uses matching musical and lyrical cues to find a nearby moment on the other disc. Longer solos and new verses may land differently. Autoplay follows the tracklist on your chosen disc.</p>
+</dialog>
+<audio id="audio" preload="metadata"></audio>
+</body>
+</html>
