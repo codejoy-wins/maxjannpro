@@ -1,202 +1,86 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100e0c">
-<title>Fire Girl · Max Jann — The Double Album</title>
-<meta name="description" content="Play Max Jann’s extended acoustic recording of Fire Girl alongside its Suno full-band arrangement. Switch sides mid-song.">
-<style>*{box-sizing:border-box}
-:root{color-scheme:dark;--gold:#f4bd70;--rule:#ffffff26;--mute:#c4b6a6}
-body{margin:0 auto;width:min(1120px,90%);background:radial-gradient(ellipse at 22% 31%,#401c0e 0,transparent 51%),#100e0c;color:#fff5e6;font:16px Arial,sans-serif}
-header,footer,.brand,.eyebrow,.transport,.clock,.jumps,.switch,button{display:flex;align-items:center}
-header,footer,.clock{justify-content:space-between}
-header,footer,.eyebrow,.clock,h3{font:12px monospace;letter-spacing:.14em;color:var(--mute)}
-header{height:88px;border-bottom:1px solid var(--rule)}
-.brand{font:bold 16px Arial;letter-spacing:.18em;gap:13px;color:#fff3df}
-svg,.eyebrow,em,h3{color:var(--gold)}
-a{color:inherit;text-decoration:none}
-a:hover,.jumps button:hover{color:var(--gold)}
-.player{display:grid;grid-template-columns:46% 1fr;gap:8%;align-items:center;padding:clamp(42px,5vw,74px) 0}
-figure{margin:0;box-shadow:0 20px 46px #0007}
-img{width:100%;display:block;aspect-ratio:1}
-i{width:36px;height:1px;background:currentColor;margin:0 14px}
-h1,h2{font:normal clamp(74px,8.8vw,112px)/1 Georgia,serif;letter-spacing:-.065em;margin:18px 0 9px}
-em{font-weight:normal}
-.by,#credit,.notes p{color:var(--mute);line-height:1.55}
-.by{font-size:18px}
-.switch{margin-top:34px;border:1px solid #ffffff38;padding:4px;border-radius:12px;background:#09080585}
-button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;justify-content:center}
-.switch button{flex:1;gap:12px;height:49px;border-radius:8px;font-weight:600}
-b{border:1px solid;border-radius:50%;font:13px/22px monospace;width:24px}
-[aria-pressed=true],#play{background:var(--gold);color:#211307}
-button:hover{filter:brightness(1.15);background-color:#ffffff10}
-[aria-pressed=true]:hover{background:var(--gold)}
-#credit{font-size:14px;margin:12px 0 24px}
-.transport{gap:22px}
-#play{border-radius:50%;width:64px;height:64px;flex:none}
-.time{flex:1;min-width:0}
-.scrub{height:58px;position:relative}
-input,canvas{position:absolute;width:100%;height:100%;margin:0}
-input{opacity:0;cursor:pointer}
-.scrub:focus-within,button:focus-visible{outline:2px solid white;outline-offset:3px}
-.clock{letter-spacing:0;margin-top:5px}
-.jumps{margin-top:20px;gap:9px;flex-wrap:wrap}
-.jumps button{border:1px solid var(--rule);padding:9px 14px;border-radius:25px;font-size:13px}
-#error{color:#ffb489;margin:0}
-.notes,footer{border-top:1px solid var(--rule);padding:38px 0}
-.notes{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:6%}
-h2{font-size:39px;margin:0;font-style:italic}
-h3{text-transform:uppercase;margin:7px 0}
-.notes p{font-size:15px}
-@media(max-width:850px){.player{gap:5%;grid-template-columns:42% 1fr}.jumps button{padding:9px}.switch button{gap:6px}}
-@media(max-width:720px){
-body{max-width:510px}header{height:64px}.brand{font-size:13px;gap:7px}.brand svg{width:28px}header,footer,.eyebrow{font-size:10px}
-.player,.notes{display:block;padding:25px 0}figure{width:min(78%,32vh);margin:0 auto 24px}h1{font-size:66px;margin:10px 0 4px}.by{font-size:16px}.switch{margin-top:18px}#credit{margin:10px 0 16px;font-size:13px}.transport{gap:15px}#play{width:54px;height:54px}.jumps{gap:6px;margin-top:12px}.jumps button{font-size:12px}h3{margin-top:25px}}
-#credit{margin-bottom:10px}
-
-[hidden]{display:none!important}
-audio{width:100%;margin:6px 0 14px}
-#fallback{margin-top:22px;color:var(--gold);font-size:14px}
-.info{display:flex;align-items:center;font:12px monospace;color:var(--mute);margin:0 0 20px}
-#status{color:var(--gold);font:12px monospace;margin-left:auto;align-self:center}
-button:active{transform:scale(.96)}
-#error{margin-top:8px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c0d">
+<meta name="description" content="Max Jann’s Cyberalbum. Hear each original recording alongside its Afterglow studio interpretation and switch between them mid-song.">
+<title>Cyberalbum · Max Jann</title>
+<link rel="icon" href="art/eternalized.webp">
+<link rel="stylesheet" href="cyber.css">
+<script defer src="album.js"></script>
+<script defer src="player.js"></script>
 </head>
 <body>
-<header><a href="https://maxjann.com/" class="brand"><svg viewBox="0 0 44 40" width="36" aria-hidden="true"><path d="M22 3 42 37H2ZM22 15 31 31H13Z" fill="currentColor" fill-rule="evenodd"/></svg>MAX JANN</a><span>THE DOUBLE ALBUM</span></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="delta" viewBox="0 0 48 44"><path d="M24 2 46 40H2Z M24 14 12 34H36Z" fill="currentColor" fill-rule="evenodd" stroke="none"/><ellipse cx="24" cy="25" rx="23" ry="5" transform="rotate(-19 24 25)"/></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M5 5v14l11-7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+<symbol id="disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7m7 7a7 7 0 0 1-7 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h14l-3-3m3 3-3 3m4 4v2a3 3 0 0 1-3 3H4l3 3m-3-3 3-3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header class="line">
+<a class="brand" href="https://maxjann.com/"><svg><use href="#delta"/></svg>MAX JANN</a>
+<nav><a href="#tracks">Tracks</a><button id="notes">Liner notes</button><a class="external" href="https://maxjann.com/">Maxjann.com <svg><use href="#arrow"/></svg></a></nav>
+</header>
 <main>
-<section class="player">
-<figure><img src="fire-girl.webp" alt="A woman silhouetted against a red sun, her hair trailing into fire"></figure>
-<article>
-<div class="eyebrow">TRACK 01 <i></i> ORIGINAL × AFTERGLOW</div>
-<h1>Fire <em>Girl</em></h1>
-<div class="by">Written by Max Jann</div>
-<div id="fallback">
-Original · Max Jann<audio controls preload="metadata" src="audio/original.mp3"></audio>
-Afterglow · AI studio version<audio controls preload="metadata" src="audio/Fire-Girl-Afterglow.mp3"></audio>
+<section id="deck" aria-label="Album player">
+<div class="mast line">
+<h1>CYBER<span>ALBUM</span></h1><div class="rail"></div><span class="micro" id="count"></span>
 </div>
-<div id="custom" hidden>
-<div class="switch" role="group" aria-label="Recording">
-<button id="original" aria-pressed="true"><b>A</b> Original</button>
-<button id="band" aria-pressed="false"><b>B</b> Afterglow</button>
+<div class="player">
+<div class="sleeve"><img id="cover" src="art/eternalized.webp" alt="Eternalized cover" fetchpriority="high"><i></i><i></i><i></i><i></i></div>
+<div class="panel">
+<div class="line micro"><span id="number"></span><span id="state" role="status">Ready</span></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="title">Eternalized</h2><p id="credit"></p></div>
+<div class="sides" role="group" aria-label="Switch recording at the same section">
+<button data-side="original" aria-pressed="false"><svg><use href="#disc"/></svg><span><small>Disc 01</small>Original</span></button>
+<button data-side="afterglow" aria-pressed="true"><svg><use href="#disc"/></svg><span><small>Disc 00</small>Afterglow</span></button>
 </div>
-<p id="credit" aria-live="polite">Max Jann on vocals and acoustic guitar</p>
-<div class="info"><span id="edition">Extended original</span><span id="status" role="status">Ready</span></div>
+<div class="wave"><canvas aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="10000" value="0" aria-label="Seek in recording"></div>
+<div class="line time"><span id="elapsed">0:00</span><button id="cue"></button><span id="duration"></span></div>
+<div class="controls line">
+<div class="volume"><button id="mute" aria-label="Mute"><svg><use href="#sound"/></svg></button><input id="gain" aria-label="Volume" type="range" min="0" max="1" step="0.01" value="1"></div>
 <div class="transport">
-<button id="play" aria-label="Play"><svg viewBox="0 0 24 24" width="27"><path d="M6 3 21 12 6 21Z"/></svg></button>
-<div class="time"><div class="scrub"><canvas></canvas><input type="range" min="0" max="1000" value="0" aria-label="Seek"></div><div class="clock"><span id="now">0:00</span><span id="length">4:38</span></div></div>
+<button data-step="-1" aria-label="Previous song"><svg><use href="#forward"/></svg></button>
+<button class="play" aria-label="Play"><svg><use href="#triangle"/></svg></button>
+<button data-step="1" aria-label="Next song"><svg><use href="#forward"/></svg></button>
 </div>
-<div class="jumps"><button data-point="0">↺ Start</button><button data-point="3">First hook</button><button data-point="13">Final hook</button></div>
-</div><p id="error" role="alert"></p>
-</article></section>
-<section class="notes">
-<h2>Liner notes</h2>
-<div><h3>One song, two sides</h3><p>“Fire Girl” began with Max Jann’s voice and guitar. The extended version suggested a second melody that could sit above the lead. For these sessions, Max asked for a band and a higher harmony.</p><p>Songwriting &amp; original performance · Max Jann<br>Production direction · Max Jann &amp; Solas<br>Generated performances · Suno</p></div>
-<div><h3>Fire Girl — Afterglow</h3><p>Side A is Max’s extended acoustic recording. Side B is a standalone AI studio version with a male lead, female harmonies, drums, bass and electric guitars.</p><p>Try the final hook on both sides. The player uses the lyrics to find roughly the same spot in each recording.</p></div>
+<div class="utilities"><button id="loop" aria-pressed="false" title="Repeat album" aria-label="Repeat album"><svg><use href="#repeat"/></svg></button><a id="save" download aria-label="Download current recording" title="Download current recording"><svg><use href="#download"/></svg></a></div>
+</div>
+<div id="error" role="alert"></div>
+</div>
+</div>
 </section>
+<section id="tracks">
+<div class="line listhead"><h3>Tracklist</h3><div class="rail"></div><button id="auto" aria-pressed="true">Autoplay <i></i></button></div>
+<p class="hint">Choose a time to play that version. Switch discs mid-song to compare the same passage.</p>
+<div id="labels" class="row micro"><span>#</span><span>Title</span><span>Style</span><span>Original</span><span>Afterglow</span></div>
+<div id="queue"></div>
+<div class="row totals micro"><span></span><span>Total time</span><span></span><span id="origTime"></span><span id="glowTime"></span></div>
+</section>
+<noscript>Enable JavaScript for the double album or <a href="audio/eternalized-afterglow.mp3">play Eternalized directly</a>.</noscript>
 </main>
-<footer><span>MAX JANN × SOLAS</span><a href="https://www.youtube.com/@Cloudland117">YOUTUBE ↗</a></footer>
-<script>
-(function(){
-"use strict";
-const tracks = [{"src": "audio/original.mp3", "points": [0, 20, 38, 55, 76, 97, 121, 138, 154, 159, 180, 204, 238.5, 257, 278.059], "wave": [17, 52, 45, 52, 48, 51, 44, 58, 56, 79, 61, 71, 60, 72, 62, 71, 65, 77, 68, 76, 74, 78, 70, 74, 76, 84, 87, 75, 84, 83, 89, 68, 81, 68, 65, 84, 94, 75, 97, 69, 18, 100, 92, 79, 96, 83, 67, 52, 55, 57, 47, 56, 63, 69, 62, 80, 78, 76, 81, 80, 77, 79, 86, 83, 94, 85, 91, 80, 92, 80, 73, 49, 27, 93, 85, 80, 87, 71, 35, 83, 87, 89, 88, 84, 55, 38, 50, 55, 56, 56, 60, 61, 60, 68, 79, 62, 70, 60, 72, 57, 75, 59, 83, 67, 78, 65, 73, 70, 71, 54, 80, 60, 82, 62, 76, 53, 60, 50, 80, 72, 69, 69, 78, 66, 49, 33, 17, 13]}, {"src": "audio/Fire-Girl-Afterglow.mp3", "points": [0, 18, 35, 52, 72, 93, 114, 128, 138, 158, 180, 186, 195, 201, 224.0], "wave": [51, 50, 52, 53, 61, 69, 62, 69, 64, 67, 69, 57, 65, 62, 62, 72, 56, 71, 60, 69, 77, 62, 79, 67, 73, 76, 61, 81, 68, 75, 78, 75, 81, 75, 82, 77, 81, 86, 85, 82, 83, 66, 68, 66, 65, 66, 62, 59, 68, 67, 66, 72, 72, 73, 71, 70, 74, 77, 76, 76, 76, 78, 76, 76, 79, 77, 72, 74, 69, 78, 75, 80, 86, 81, 85, 84, 82, 85, 83, 85, 87, 87, 77, 86, 82, 90, 90, 92, 91, 91, 75, 67, 69, 66, 62, 50, 50, 48, 85, 87, 93, 93, 90, 88, 78, 43, 74, 57, 62, 63, 62, 69, 72, 87, 92, 83, 96, 96, 99, 99, 96, 97, 100, 97, 96, 95, 91, 46]}];
-const $ = selector => document.querySelector(selector);
-const buttons = ['#original','#band'].map($);
-const play = $('#play'), slider = $('input'), canvas = $('canvas');
-const players = Array.from(document.querySelectorAll('#fallback audio'));
-const status = $('#status');
-let active = 0;
-const current = () => players[active];
-const duration = () => tracks[active].points.slice(-1)[0];
-const clock = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
-
-function draw(){
-  const t = current().currentTime, progress = t / duration();
-  slider.value = progress*1000;
-  slider.setAttribute('aria-valuetext',clock(t)+' of '+clock(duration()));
-  $('#now').textContent=clock(t);
-  $('#length').textContent=clock(duration());
-  const c=canvas.getContext('2d'), wave=tracks[active].wave;
-  if(!c) return;
-  canvas.width=canvas.clientWidth*2;
-  canvas.height=canvas.clientHeight*2;
-  const step=canvas.width/wave.length;
-  wave.forEach((value,i)=>{
-    const height=Math.max(4,value*canvas.height/100);
-    c.fillStyle=i/wave.length<=progress?'#ffc275':'#a38b78';
-    c.fillRect(i*step,(canvas.height-height)/2,step*.63,height);
-  });
-  c.fillStyle='#fff5e6';
-  c.fillRect(progress*(canvas.width-3),0,3,canvas.height);
-}
-function render(){
-  const paused=current().paused;
-  play.setAttribute('aria-label',paused?'Play':'Pause');
-  play.querySelector('path').setAttribute('d',paused?'M6 3 21 12 6 21Z':'M5 3H10V21H5Z M14 3H19V21H14Z');
-  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',active===i));
-  $('#edition').textContent=active?'Afterglow · AI studio version':'Extended original';
-  $('#credit').textContent = active ? 'AI vocals, female harmonies and full band' : 'Max Jann on vocals and acoustic guitar';
-  draw();
-}
-function failed(audio){
-  if(audio!==current()) return;
-  status.textContent='Error';
-  $('#error').textContent='Could not play '+tracks[active].src+'. Try the audio controls below.';
-  $('#fallback').hidden=false;
-}
-function start(){
-  status.textContent='Loading…';
-  $('#error').textContent='';
-  const audio=current();
-  audio.play().catch(error=>{
-    if(audio===current() && error.name!=='AbortError') failed(audio);
-  });
-}
-function select(next){
-  if(next===active) return;
-  // Interpolate between corresponding lyric cues, including both song endings.
-  const from=tracks[active].points, to=tracks[next].points;
-  const old=current(), t=old.ended?0:old.currentTime;
-  const j=t>=from[from.length-1]?from.length-1:Math.max(1,from.findIndex(n=>n>=t));
-  const position=to[j-1]+(t-from[j-1])*(to[j]-to[j-1])/(from[j]-from[j-1]);
-  const resume=!old.paused;
-  old.pause();
-  active=next;
-
-  current().currentTime=Math.min(duration(),position);
-  render();
-  if(resume) start();
-  else status.textContent=position>0?"Paused":"Ready";
-}
-buttons.forEach((b,i)=>b.onclick=()=>select(i));
-play.onclick=()=>current().paused?start():current().pause();
-slider.oninput=()=>{current().currentTime=slider.value*duration()/1000;draw()};
-document.querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>{
-  current().currentTime=tracks[active].points[Number(b.dataset.point)];
-  start();
-});
-for(const audio of players){
-  for(const event of ['play','pause','ended','loadedmetadata']) audio.addEventListener(event,render);
-  for(const event of ['playing','waiting','pause','ended','error']){
-    audio.addEventListener(event,()=>{
-      if(audio!==current()) return;
-      if(event==='error') return failed(audio);
-      if(event==='pause' && !audio.paused) return;
-      status.textContent=audio.ended?'Ended':audio.paused?'Paused':event==='waiting'?'Loading…':'Playing';
-    });
-  }
-  audio.ontimeupdate=()=>{if(audio===current()) draw()};
-}
-window.addEventListener('resize',draw);
-render();
-
-$('#custom').hidden=false;
-$('#fallback').hidden=true;
-draw();
-if(current().error) failed(current());
-
-})();
-</script>
+<footer class="line micro"><span>MAX JANN × SOLAS</span><a href="#deck">Back to player ↑</a></footer>
+<div id="mini" hidden>
+<div class="line">
+<button id="back"><img alt="" width="44" height="44"><span></span></button>
+<button id="flip" title="Switch recording"></button>
+<div class="transport"><button data-step="-1" aria-label="Previous song"><svg><use href="#forward"/></svg></button><button class="play" aria-label="Play"><svg><use href="#triangle"/></svg></button><button data-step="1" aria-label="Next song"><svg><use href="#forward"/></svg></button></div>
+</div><div id="progress"></div>
+</div>
+<dialog aria-labelledby="about"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="micro">Max Jann / Cyberalbum</div><h3 id="about">Liner notes</h3>
+<p>On “Eternalized,” Max sings about a mind that can outlive its maker. That song opens both discs. On one you hear his own voice. On the other, a machine sings his words back to him.</p>
+<h4>Disc 01 · Original</h4><p>Max Jann’s recordings, including the extended versions of Fire Girl and Bleeding Out, the longer Add Vice with a Friend session and the short acoustic Alone. The original alphaBet uses “Intro” by The xx. The original Lovely rap uses “lovely” by Billie Eilish and Khalid.</p>
+<h4>Disc 00 · Afterglow</h4><p>AI studio interpretations made with Suno. Max Jann wrote the source songs and rap verses. Solas helped arrange the sessions, edit the audio and expand Liquified. Some lyrics and song structures differ.</p>
+<h4>Listening across discs</h4><p>Switch at any point. The player uses matching musical and lyrical cues to find a nearby moment on the other disc. Longer solos and new verses may land differently. Autoplay follows the tracklist on your chosen disc.</p>
+</dialog>
+<audio id="audio" preload="metadata"></audio>
 </body>
 </html>
