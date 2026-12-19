@@ -7,9 +7,9 @@
 <meta name="description" content="Max Jann’s Cyberalbum. Hear each original recording alongside its Afterglow studio interpretation and switch between them mid-song.">
 <title>Cyberalbum · Max Jann</title>
 <link rel="icon" href="art/eternalized.webp">
-<link rel="stylesheet" href="cyber.css">
-<script defer src="album.js"></script>
-<script defer src="player.js"></script>
+<link rel="stylesheet" href="cyber.css?v=34">
+<script defer src="album.js?v=34"></script>
+<script defer src="player.js?v=34"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -60,6 +60,10 @@
 <section id="tracks">
 <div class="line listhead"><h3>Tracklist</h3><div class="rail"></div><button id="auto" aria-pressed="true">Autoplay <i></i></button></div>
 <p class="hint">Choose a time to play that version. Switch discs mid-song to compare the same passage.</p>
+<div class="starts" aria-label="Afterglow listening shortcuts">
+<button data-start="adore-you"><svg><use href="#triangle"/></svg><span><small>Play all 16 additions</small>Adore You</span></button>
+<button data-start="california"><svg><use href="#triangle"/></svg><span><small>Play newest 8</small>California</span></button>
+</div>
 <div id="labels" class="row micro"><span>#</span><span>Title</span><span>Style</span><span>Original</span><span>Afterglow</span></div>
 <div id="queue"></div>
 <div class="row totals micro"><span></span><span>Total time</span><span></span><span id="origTime"></span><span id="glowTime"></span></div>
@@ -78,7 +82,11 @@
 <div class="micro">Max Jann / Cyberalbum</div><h3 id="about">Liner notes</h3>
 <p>On “Eternalized,” Max sings about a mind that can outlive its maker. That song opens both discs. On one you hear his own voice. On the other, a machine sings his words back to him.</p>
 <h4>Disc 01 · Original</h4><p>Max Jann’s recordings, including the extended versions of Fire Girl and Bleeding Out, the longer Add Vice with a Friend session and the short acoustic Alone. The original alphaBet uses “Intro” by The xx. The original Lovely rap uses “lovely” by Billie Eilish and Khalid.</p>
-<h4>Disc 00 · Afterglow</h4><p>AI studio interpretations made with Suno. Max Jann wrote the source songs and rap verses. Solas helped arrange the sessions, edit the audio and expand Liquified. Some lyrics and song structures differ.</p>
+<h4>Disc 00 · Afterglow</h4><p>AI studio interpretations made with Suno. Max Jann wrote the source songs and rap verses. Solas helped arrange the sessions, edit the audio and expand Liquified and Alika. Some lyrics and song structures differ.</p>
+<h4>Two new sessions</h4>
+<p>Adore You opens the first set. Someone Else revisits Max’s duet with DMC. Facebook comes from the recording titled Fakebook. California opens the second set. Its refrain also turns up in Rappaholic, where the sung question about working hard gets an answer from the rapper.</p>
+<p>California, Santa Barbara, Jesus Something Christ and God’s Street Park have new arrangements built from transcribed lyrics. God’s Street Park pairs Max’s verse with a new sung hook and backing. The original includes third-party music.</p>
+<p>Alika grows from a 53-second sketch into a song about two people fixing a motorbike. Will You Forgive Me, God? started as an ending for King of Paradise. Listen for the voice and guitar slipping together just before “you love mistakes.”</p>
 <h4>Listening across discs</h4><p>Switch at any point. The player uses matching musical and lyrical cues to find a nearby moment on the other disc. Longer solos and new verses may land differently. Autoplay follows the tracklist on your chosen disc.</p>
 </dialog>
 <audio id="audio" preload="metadata"></audio>

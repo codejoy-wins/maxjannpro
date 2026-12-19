@@ -118,3 +118,12 @@ h2,h2.long{text-align:center;font-size:clamp(32px,9vw,46px);margin:6px 0 4px}h2.
 #mini>.line,#mini .transport{gap:5px}#back{font-size:13px}#back img{width:32px;height:32px}#flip{font-size:10px;letter-spacing:0}
 }
 @media(max-width:375px){#back img,.song img{display:none}.transport{gap:8px}.brand{letter-spacing:1px}}
+
+.starts{display:flex;gap:10px;margin:18px 0 12px}
+.starts button{background:#101616;border:1px solid #35403c;border-radius:6px;text-align:left;justify-content:flex-start;padding:11px 18px;gap:12px;font-weight:600}
+.starts small{font:10px Mono;letter-spacing:.09em;margin-bottom:3px;color:#d2dddd}
+.starts svg{color:var(--gold);width:17px}
+.starts button:last-child{border-color:#876b39;background:#241e13}
+.starts button:hover{border-color:var(--gold);color:var(--gold)}
+h2.extended{font-size:clamp(26px,3vw,39px)}
+@media(max-width:740px){.starts button{flex:1;padding:9px 6px;gap:4px;font-size:14px}.starts small{font-size:clamp(8px,2.35vw,10px);letter-spacing:0}.starts svg{width:14px}h2.extended{font-size:23px}.song{overflow-wrap:anywhere}.row{scroll-margin-bottom:100px}}

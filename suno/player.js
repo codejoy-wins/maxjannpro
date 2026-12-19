@@ -69,6 +69,7 @@ function load(i,key,t,playNow) {
   document.body.classList.toggle('original',key==='original');
   $('#title').textContent = s.title;
   $('#title').classList.toggle('long',s.title.length>13);
+  $('#title').classList.toggle('extended',s.title.length>26);
   $('#credit').innerHTML = '<b>Max Jann</b><span>/</span>';
   $('#credit').append(s.genre);
   $('#number').textContent = 'Track '+pad(i+1)+' / '+pad(n);
@@ -199,5 +200,17 @@ if('mediaSession' in navigator){
     try{navigator.mediaSession.setActionHandler(key,fn)}catch{}
   }
 }
-load(0,'afterglow',0,false);
+// Start a listening session directly. Keep all subsequent tracks in album order.
+all('[data-start]').forEach(button=>{
+  const first = songs.findIndex(s=>s.id===button.dataset.start);
+  button.hidden = first<0;
+  if(first<0) return;
+  button.onclick=()=>{
+    press($('#auto'),true);
+    load(first,'afterglow',0,true);
+    $('#deck').scrollIntoView();
+  };
+});
+const requested = new URLSearchParams(location.search).get('track');
+load(Math.max(0,songs.findIndex(s=>s.id===requested)),'afterglow',0,false);
 })();
