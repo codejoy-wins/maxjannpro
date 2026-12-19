@@ -208,5 +208,5 @@ if('mediaSession' in navigator){
   }
 }
 const requested = new URLSearchParams(location.search).get('track');
-load(Math.max(0,songs.findIndex(s=>s.id===requested)),'afterglow',0,false);
+load(Math.max(0,songs.findIndex(s=>s.id===(requested==='facebook'?'fakebook':requested))),'afterglow',0,false);
 })();
