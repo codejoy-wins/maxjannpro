@@ -33,7 +33,7 @@ h1 span{color:var(--gold)}
 .sleeve i:nth-of-type(even){left:auto;right:-2px;scale:-1 1}
 .sleeve i:nth-of-type(n+3){top:auto;bottom:-2px;rotate:x 180deg}
 .panel{min-width:0}
-#number,.time,#flip,#loop[aria-pressed=true]{color:var(--accent)}
+#number,.time,#flip{color:var(--accent)}
 #state{display:flex;align-items:center;gap:9px;color:var(--ice)}
 #state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px}
 h2{font-size:clamp(41px,5.4vw,68px);letter-spacing:-.055em;line-height:1.06;margin:12px 0 6px;text-wrap:balance}
@@ -129,3 +129,26 @@ h2.extended{font-size:clamp(26px,3vw,39px)}
 #rainbow:focus-within #spectrum{outline:1px solid white;outline-offset:4px}
 #rainbow:hover i{scale:1.12}
 @media(max-width:420px){.sides button{gap:6px}.sides small{font-size:9px;letter-spacing:.06em}}
+
+/* Time travel controls */
+#notes{font:600 11px Orbit;letter-spacing:.12em;text-transform:uppercase;color:#ffe7b5;background:linear-gradient(115deg,#ffcc681c,transparent),#101414;border:1px solid #947440;border-radius:5px 15px;padding:0 15px;height:40px;box-shadow:inset 0 0 14px #ffc86409}
+#notes svg,dialog b,dialog h4{color:var(--gold)}
+#notes:hover,#notes:focus-visible{color:white;border-color:#ffda87;box-shadow:0 0 22px #e299252b}
+dialog{max-height:85dvh;overscroll-behavior:contain}
+dialog h4{margin:21px 0 0}
+.direction{display:flex;align-items:start;gap:14px}
+.direction svg{margin-top:2px}
+.credits{font-size:13px;color:#a4aeab;border-top:1px solid var(--edge);padding-top:15px;margin-top:18px}
+#reverse svg,.reverse{transform:scaleX(-1)}
+.utilities{gap:6px}
+.controls .utilities button.cycle{width:40px;position:relative;isolation:isolate;border-radius:12px;color:#c7d0ce}
+.cycle:hover{background:#ffffff0d}
+.controls .utilities button.cycle[aria-pressed=true]{color:white;background:#13161c}
+.cycle[aria-pressed=true]:before{content:"";position:absolute;inset:2px 1px;border-radius:11px;background:conic-gradient(#ff4d85,#ffbc46,#aaff69,#40ffe1,#9978ff,#ff4d85);animation:prism 4s linear infinite;z-index:-2}
+.cycle[aria-pressed=true]:after{content:"";position:absolute;inset:4px 3px;border-radius:9px;background:#101118dc;z-index:-1}
+@keyframes prism{to{filter:hue-rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cycle[aria-pressed=true]:before{animation:none}}
+#mode{font:11px Mono;text-align:right;letter-spacing:.06em;color:#eee8da;min-height:15px;margin-top:4px}
+@media(max-width:1040px){.controls{grid-template-columns:auto 1fr auto}.controls .transport{justify-content:center;gap:10px}.utilities{gap:0}#gain{width:45px}}
+@media(max-width:740px){#notes{font-size:10px;letter-spacing:.06em;height:36px;padding:0 10px}#notes svg{width:18px}.controls .transport{gap:clamp(4px,3vw,18px)}dialog{padding:20px}}
+@media(max-width:370px){.controls .transport{gap:2px}.controls .utilities button.cycle{width:36px}.controls .play{width:46px;height:46px}}

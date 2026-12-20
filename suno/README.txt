@@ -3,7 +3,9 @@ CYBERALBUM  /  MAX JANN
 Replace the suno folder at the root of your site with this one. Open suno/index.html
 in Live Server. The player uses local files and needs no build or API key.
 Press Play once to begin. Autoplay follows the selected disc and stops after
-the final song unless Repeat album is on. Switch discs during playback or
+the final song unless Repeat album is on. Reverse repeat runs down the tracklist
+and wraps from first to last. Either loop enables Autoplay. Press the active
+button again to clear repeat, or disable Autoplay to stop after this song. Switch discs during playback or
 while paused. The small player follows you down the tracklist.
 
 EDIT THE ALBUM

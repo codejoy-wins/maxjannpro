@@ -133,7 +133,8 @@ audio.onpause = () => {if(audio.paused && !audio.error) status(audio.ended?'Ende
 audio.onended = () => {
   if(!audio.ended) return;
   status('Ended');
-  if(pressed($('#auto')) && (index<n-1 || pressed($('#loop')))) step(1);
+  if (!pressed($('#auto'))) return;
+  if (direction || index < n-1) step(direction || 1);
 };
 audio.onerror = () => {
   if(!audio.error) return;
@@ -175,8 +176,23 @@ all('.play').forEach(b=>b.onclick=toggle);
 all('[data-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.step)));
 all('[data-side]').forEach(b=>b.onclick=()=>{if(b.dataset.side!==side)flip()});
 $('#flip').onclick = flip;
-$('#auto').onclick = () => {press($('#auto'),!pressed($('#auto')));if(!pressed($('#auto')))press($('#loop'),false)};
-$('#loop').onclick = () => {press($('#loop'),!pressed($('#loop')));if(pressed($('#loop')))press($('#auto'),true)};
+let direction = 0;
+$('#last').textContent = pad(n);
+function setLoop(next) {
+  direction = next;
+  press($('#loop'), next === 1);
+  press($('#reverse'), next === -1);
+  if (next) press($('#auto'), true);
+  $('#mode').textContent = next < 0 ? 'Reverse repeat · 01 → '+pad(n)+' → '+pad(n-1)
+    : next > 0 ? 'Repeat album · '+pad(n)+' → 01 → 02' : '';
+}
+$('#auto').onclick = () => {
+  const enabled = !pressed($('#auto'));
+  press($('#auto'), enabled);
+  if (!enabled) setLoop(0);
+};
+$('#loop').onclick = () => setLoop(direction === 1 ? 0 : 1);
+$('#reverse').onclick = () => setLoop(direction === -1 ? 0 : -1);
 $('#gain').oninput = e => {audio.volume = Number(e.target.value);audio.muted = false};
 $('#mute').onclick = () => {
   if(audio.volume===0){audio.volume=1;audio.muted=false}
