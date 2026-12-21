@@ -1,7 +1,7 @@
-/cyberalbum    /suno/    301!
-/album    /suno/    301!
+/suno    /cyberalbum/    301!
+/album    /cyberalbum/    301!
 
-/music    /suno/    301!
+/music    /cyberalbum/    301!
 
 /games       /game   301!
 /games.html  /game   301!
