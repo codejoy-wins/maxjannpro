@@ -11,7 +11,17 @@
 <script defer src="album.js?v=rose7"></script>
 <script defer src="new-tracks.js?v=2"></script>
 <script defer src="player.js?v=chrono41"></script>
-<script defer src="listener.js"></script>
+<script defer src="listener.js?v=release1"></script>
+<style>
+#deck .mast{padding-bottom:14px}
+#ca-release{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px}
+#ca-release time{font:600 12px/1.5 Mono,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+#ca-release a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #99763e;border-radius:24px;padding:8px 16px;min-height:42px;color:#ffda94;font:600 15px/1.25 Space,sans-serif;background:#ffcb680a}
+#ca-release a:hover,#ca-release a:focus-visible{background:var(--gold);color:#080c0d}
+#ca-release img{width:24px;height:24px;object-fit:contain}
+@media(max-width:740px){#ca-release{margin-bottom:14px;gap:6px 10px}#ca-release time{font-size:11px}#ca-release a{font-size:14px;padding:7px 12px;min-height:44px}}
+#ca-release a[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +45,40 @@
 <div class="mast line">
 <h1>CYBER<span>ALBUM</span></h1><div class="rail"></div><span class="micro" id="count"></span>
 </div>
+<div id="ca-release" role="group" aria-label="Cyberalbum release">
+  <time datetime="2027-01-17">January 17, 2027</time>
+  <a data-store="hyperfollow" href="https://distrokid.com/hyperfollow/maxjann/cyberalbum" target="_blank" rel="noopener noreferrer"><img src="art/delta-halo.png" alt=""><span>Pre-save on Spotify</span> ↗</a>
+  <a data-store="purchase" target="_blank" rel="noopener noreferrer" hidden></a>
+</div>
+<script>
+(() => {
+  // Paste a confirmed HTTPS album purchase URL here. Leave blank until available.
+  const purchaseURL = "";
+  const bar = document.getElementById('ca-release');
+  const date = bar.querySelector('time');
+  const launch = new Date(date.dateTime+'T00:00:00');
+  const hub = bar.querySelector('[data-store="hyperfollow"]');
+  const buy = bar.querySelector('[data-store="purchase"]');
+  if (purchaseURL.startsWith('https://') && purchaseURL !== hub.href) {
+    buy.href = purchaseURL;
+    buy.hidden = false;
+  }
+  let previous;
+  function render() {
+    const released = Date.now() >= launch.getTime();
+    if (previous === released) return;
+    previous = released;
+    bar.dataset.phase = released ? 'released' : 'upcoming';
+    date.textContent = released ? 'Available now' : 'January 17, 2027';
+    hub.querySelector('span').textContent = released ? 'Listen on streaming services' : 'Pre-save on Spotify';
+    buy.textContent = released ? 'Buy album ↗' : 'Pre-order album ↗';
+  }
+  render();
+  setInterval(render,15000);
+  window.addEventListener('pageshow',render);
+  document.addEventListener('visibilitychange',render);
+})();
+</script>
 <div class="player">
 <div class="sleeve"><img id="cover" src="art/eternalized.webp" alt="Eternalized cover" fetchpriority="high"><i></i><i></i><i></i><i></i></div>
 <div class="panel">

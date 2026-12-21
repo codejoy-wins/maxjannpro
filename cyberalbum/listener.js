@@ -97,7 +97,7 @@ try {
    const status=el('p',msg);status.className='ca-state';status.setAttribute('role','status');
    panel.append(status);
    if(!excluded&&!blocked&&!unavailable&&live){
-     panel.append(el('p','If you allow stats, this browser saves a random ID and sends it with plays, listening time and player choices to PostHog in the US. PostHog receives your IP address when you connect. Turn sharing off here anytime to stop future reports and clear the ID.'),row);
+     panel.append(el('p','If you allow stats, this browser saves a random ID and sends it with plays, listening time, release link clicks and player choices to PostHog in the US. PostHog receives your IP address when you connect. Turn sharing off here anytime to stop future reports and clear the ID.'),row);
    }
  }
  draw();
@@ -107,7 +107,19 @@ try {
  window.addEventListener('hashchange',()=>{if(location.hash==='#exclude-me'){exclude();draw()}});
  if(!live||blocked||isOwner())return;
  const ok=()=>!excludedHere&&!unavailable&&session&&read()==='yes'&&location.hash!=='#exclude-me';
+ function releaseClick(e){
+   const link=e.target.closest?.('#ca-release a[data-store]');
+   if(!e.isTrusted||!link?.dataset?.store||!live||blocked||unavailable||excludedHere||isOwner()||read()!=='yes')return;
+   const properties={$process_person_profile:false,destination:link.dataset.store,phase:link.parentElement.dataset.phase};
+   settings.then(config=>{
+     if(!config||blocked||unavailable||excludedHere||isOwner()||read()!=='yes'||location.hash==='#exclude-me'||!/^phc_[a-zA-Z0-9_-]{16,}$/.test(config.token)||config.host!=='https://us.i.posthog.com')return;
+     const id=localStorage.getItem(idKey)||crypto.randomUUID();
+     localStorage.setItem(idKey,id);
+     return fetch(config.host+'/i/v0/e/',{method:'POST',body:JSON.stringify({api_key:config.token,event:'cyber_release_click',distinct_id:id,properties}),headers:{'Content-Type':'application/json'},keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});
+   }).catch(()=>{});
+ }
  const intent=e=>{
+   if(e.type==="click")releaseClick(e);
    if(!e.isTrusted)return;
    const btn=e.target.closest('button');
    if(e.type==='keydown'?!(e.code==='Space'&&e.target===document.body):!btn?.matches('.play,.song,.stamp,[data-step],[data-side],#cue,#flip'))return;
