@@ -16,35 +16,103 @@ try {
    session=false;current=null;device='';
    localStorage.setItem(pref,choice);localStorage.removeItem(idKey);
  }
- if(hashOwner)forget(owner);
- if(!live&&!hashOwner&&read()!==owner)return;
- const box=document.createElement('div');box.id='ca-choice';
- box.style.cssText='font:14px/1.5 system-ui;color:#ffe3a8;background:#141414;border:1px solid #59472b;border-radius:14px;padding:12px 16px;margin:12px auto;max-width:900px';
- document.querySelector('#deck').before(box);
+ // Reuse the original browser preference, including the owner's exclusion.
+ const guide=document.querySelector('dialog[aria-labelledby="about"]');
+ const deck=document.querySelector('#deck');
+ if(!guide||!deck)return;
+ let excludedHere=false, unavailable=false, interacted=false;
+ function exclude(){
+   excludedHere=true;
+   try{forget(owner)}catch{unavailable=true}
+ }
+ if(hashOwner)exclude();
+ const el=(tag,txt='')=>{const node=document.createElement(tag);node.textContent=txt;return node};
+ const box=el('div'), panel=el('section'), heading=el('h4','Listening stats');
+ box.id='ca-choice';box.hidden=true;box.setAttribute('role','group');
+ box.setAttribute('aria-label','Optional listening stats');
+ panel.id='ca-preferences';heading.id='ca-heading';heading.tabIndex=-1;
+ panel.setAttribute('aria-labelledby',heading.id);
+ const style=el('style',`
+ #ca-choice,#ca-preferences .ca-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+ #ca-choice[hidden]{display:none!important}
+ #ca-choice{margin:14px auto 0;justify-content:center;color:#bdc6c5;font-size:14px;line-height:1.4}
+ #ca-choice .ca-row{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px}
+ #ca-choice button,#ca-preferences button{float:none;width:auto;height:auto;min-height:34px;padding:5px 12px;font:600 13px Space,sans-serif;border:1px solid #655537;border-radius:18px;color:#ffda94}
+ #ca-choice button:hover,#ca-preferences button:hover{background:#322816;border-color:var(--gold)}
+ #ca-choice .ca-details{color:#bdc6c5;border:0;padding:5px;font-weight:400}
+ #ca-preferences{margin:20px 0;border-top:1px solid var(--edge);scroll-margin:24px}
+ #ca-preferences .ca-row{margin-top:10px}
+ #ca-preferences p{font-size:14px}
+ #ca-preferences .ca-state{color:var(--ice);font-weight:600}
+ @media(max-width:740px){#ca-choice{text-align:center;gap:2px}#ca-choice button,#ca-preferences button{min-height:40px}}
+ `);
+ document.head.append(style);
+ deck.after(box);
+ const credits=guide.querySelector('.credits');
+ if(credits)credits.before(panel);else guide.append(panel);
+ function button(label,fn){
+   const b=el('button',label);b.type='button';b.onclick=fn;return b;
+ }
+ const isOwner=()=>excludedHere||read()===owner;
+ function choose(value){
+   if(isOwner()||blocked||unavailable)return;
+   try{
+     forget(value);previous=null;
+     if(value==='yes'&&interacted&&!audio.paused)session=true;
+   }catch{unavailable=true;session=false}
+   draw();
+   if(guide.open)heading.focus({preventScroll:true});
+ }
+ function choices(row){
+   row.append(button('Allow stats',()=>choose('yes')),button('No thanks',()=>choose('no')));
+ }
  function draw(){
-   box.replaceChildren();
-   const p=read(),excluded=p===owner;
-   const msg=excluded?'Excluded · This browser sends no Cyberalbum listening stats.':blocked?'Listening stats off · Browser privacy preference.':
-   p==='yes'?'Optional listening stats on · PostHog US':p==='no'?'Listening stats off':
-   'Share optional listening stats? A random browser ID, plays, listening time and player choices go to PostHog US. Your browser connects directly. You can turn this off here anytime.';
-   box.append(document.createTextNode(msg+' '));
-   if(blocked&&!excluded)return;
-   for(const [label,val] of excluded?[['Reset to off','no']]:p==='yes'?[['Turn off','no']]:p==='no'?[['Review choice','ask']]:[['Allow','yes'],['No thanks','no']]){
-     const b=document.createElement('button');b.type='button';b.textContent=label;
-     b.style.cssText='font:inherit;color:#ffdf99;background:#272318;margin:4px;border:1px solid #927649;padding:5px 12px;border-radius:16px;cursor:pointer';
-     b.onclick=()=>{try{if(val==='yes'&&read()===owner)return draw();forget(val);draw()}catch{box.textContent='Storage unavailable · Listening stats off'}};
-     box.append(b);
+   const state=read(),excluded=isOwner(),row=el('div');
+   row.className='ca-row';
+   box.hidden=true;box.replaceChildren();panel.replaceChildren(heading);
+   let msg;
+   if(excluded)msg=unavailable?'Excluded for this visit. Storage is unavailable.':'Excluded · No listening stats are sent from this browser.';
+   else if(blocked)msg='Off · Your browser privacy preference is active.';
+   else if(unavailable)msg='Off · This browser could not save your choice.';
+   else if(!live)msg='Off · Preview mode.';
+   else if(state==='yes'){
+     msg='On · Sharing listening stats on this browser.';
+     row.append(button('Turn off',()=>choose('no')));
+   }else if(state==='no'){
+     msg='Off · No listening stats are shared.';
+     row.append(button('Allow stats',()=>choose('yes')));
+   }else{
+     msg='Off until you allow sharing.';
+     choices(row);
+     const actions=el('div');actions.className='ca-row';choices(actions);
+     const details=button('Details',()=>{
+       if(!guide.open)guide.showModal();
+       heading.focus();panel.scrollIntoView({block:'nearest'});
+     });
+     details.className='ca-details';details.setAttribute('aria-haspopup','dialog');
+     actions.append(details);
+     box.append(el('span','Help Max see which songs people love?'),actions);
+     box.hidden=false;
+   }
+   const status=el('p',msg);status.className='ca-state';status.setAttribute('role','status');
+   panel.append(status);
+   if(!excluded&&!blocked&&!unavailable&&live){
+     panel.append(el('p','If you allow stats, this browser saves a random ID and sends it with plays, listening time and player choices to PostHog in the US. PostHog receives your IP address when you connect. Turn sharing off here anytime to stop future reports and clear the ID.'),row);
    }
  }
  draw();
- window.addEventListener('storage',e=>{if(!e.key||e.key===pref){current=null;session=false;draw()}});
- window.addEventListener('hashchange',()=>{if(location.hash==='#exclude-me'){forget(owner);draw()}});
- if(!live||blocked)return;
- const ok=()=>session&&read()==='yes'&&location.hash!=='#exclude-me';
+ window.addEventListener('storage',e=>{
+   if(!e.key||e.key===pref){current=null;previous=null;session=false;device='';draw()}
+ });
+ window.addEventListener('hashchange',()=>{if(location.hash==='#exclude-me'){exclude();draw()}});
+ if(!live||blocked||isOwner())return;
+ const ok=()=>!excludedHere&&!unavailable&&session&&read()==='yes'&&location.hash!=='#exclude-me';
  const intent=e=>{
-   if(!e.isTrusted||read()!=='yes')return;
+   if(!e.isTrusted)return;
    const btn=e.target.closest('button');
    if(e.type==='keydown'?!(e.code==='Space'&&e.target===document.body):!btn?.matches('.play,.song,.stamp,[data-step],[data-side],#cue,#flip'))return;
+   interacted=true;
+   if(read()!=='yes'||isOwner())return;
    session=true;
    nextMode=btn?.matches('[data-side],#flip')?'switch':'manual';
  };
