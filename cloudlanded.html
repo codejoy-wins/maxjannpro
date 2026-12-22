@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloudland · Max Jann</title>
+<meta name="theme-color" content="#090a0b">
+<meta name="description" content="Max Jann’s home on the web. Play original recordings alongside their AI Afterglows, explore games, read stories and enter Cloudland.">
+<meta property="og:title" content="Cloudland · Max Jann"><meta property="og:type" content="website">
+<meta property="og:image" content="https://maxjann.com/static/img/ElamTheEndless.png">
+<meta property="og:description" content="Songs, games, stories and interactive art by Max Jann.">
+<link rel="icon" href="static/img/mj3.png"><link rel="preload" as="image" href="static/img/ElamTheEndless.png">
+<link rel="stylesheet" href="static/css/ai-shield.css">
+<style>
+div#tetrahedron {
+    position: absolute;
+    top: 117px;
+    left: 50%;
+    transform-style: preserve-3d;
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg)
+        translateX(0px) translateY(0px) translateZ(0px)
+        scale3d(1, 1, 1);
+    width: 100px;
+    height: 87px;
+    /* background-color: rgba(255, 192, 203, 0.527); */
+
+    animation: rotateanimation 5s infinite linear;
+}
+
+
+div#tetrahedron > div > svg > polygon{
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 3px;
+    opacity: 0.9;
+}
+div#tetrahedron > div{
+    transform-origin: center;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100px;
+    height: 87px;
+    backface-visibility: visible;
+}
+div#tetrahedron > div.bottom {
+    transform: rotateX(-90deg) translateZ(43.5px);
+}
+div#tetrahedron > div.left {
+    transform-origin: 50% 100% 0;
+    transform: translateX(-25px) rotateY(-60deg) rotateX(19.49deg);
+}
+div#tetrahedron > div.right {
+    transform-origin: 50% 100% 0;
+    transform: translateX(25px) rotateY(60deg) rotateX(19.49deg);
+}
+div#tetrahedron > div.back {
+    transform-origin: 50% 100% 0;
+    transform: translateZ(-43.5px) rotateX(-19.49deg);
+}
+
+@keyframes rotateanimation{
+    0%{
+        transform: rotateY(0deg) rotateY(0deg);
+    }
+    50%{
+        transform: rotateX(0deg) rotateY(-180deg);
+    }
+    100%{
+        transform: rotateX(0deg) rotateY(-360deg);
+    }
+}
+.chief2{
+    border-radius: 200%;
+    border: solid rgba(254, 254, 24, 0.827) 8px;
+    transform: rotateX(88deg) scale(.67);
+    
+}
+
+@font-face{font-family:Space;src:url(cyberalbum/fonts/SpaceGrotesk.ttf);font-display:swap}
+@font-face{font-family:Mono;src:url(cyberalbum/fonts/IBMPlexMono.ttf);font-display:swap}
+@font-face{font-family:Orbit;src:url(cyberalbum/fonts/Orbitron.ttf);font-display:swap}
+:root{color-scheme:dark;--gold:#efcd88;--mint:#81e7d8;--edge:#ffffff22;--serif:Georgia,'Times New Roman','Liberation Serif',serif}
+*{box-sizing:border-box}
+body{background:#080a0b;color:#f7f4ea;margin:0;font:16px/1.5 Space,Arial,sans-serif}
+h1,h2,p,ul{margin:0}h1,h2{font:400 clamp(40px,4vw,66px)/1.05 var(--serif);letter-spacing:-.045em}
+img{display:block;max-width:100%}a,button{color:inherit;text-decoration:none;transition:color .2s,background-color .2s,border-color .2s}
+button,input{font:inherit}button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:hover,a:hover{color:var(--gold)}:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+[hidden],.super,.secret2{display:none!important}
+.skip{position:absolute;top:-60px}.skip:focus{top:10px;z-index:12;background:#000}
+.wrap{width:min(87%,1320px);margin:auto}
+#banner,.between,.brand,nav,.burger,.photos,.heading,.record,.links,.relics,#dock,#return,.tabs{display:flex;align-items:center}
+#banner,.between,.heading{justify-content:space-between}
+#banner{height:86px;position:relative;z-index:5;border-bottom:1px solid var(--edge)}
+.brand{gap:14px;font:800 18px Orbit,sans-serif;text-transform:uppercase;letter-spacing:.13em}
+.brand img{width:54px;mix-blend-mode:screen}
+nav{gap:clamp(18px,3vw,45px);font-size:15px;color:#e0dfd6}
+.blog-portal,.blog-label{display:inline-grid}.blog-default,.blog-secret{grid-area:1/1;transition:opacity .25s}
+.blog-secret,.blog-portal:is(:hover,:focus-visible) .blog-default{opacity:0}
+.blog-portal:is(:hover,:focus-visible) .blog-secret{opacity:1}
+.burger,.album,.eyebrow,#trackno,.timeline,.tabs,#songs small,footer #intro,footer #next{font:12px/1.5 Mono,monospace;letter-spacing:.14em;text-transform:uppercase}
+.burger{gap:14px;min-height:44px}.burger i{width:28px;height:11px;border-block:1px solid var(--gold)}
+.burger[aria-expanded=true] i{transform:rotate(90deg)}
+#rainbow-navigation{list-style:none;position:absolute;right:0;top:94%;background:#0b1012fa;padding:14px 22px;max-height:78dvh;overflow:auto;box-shadow:0 14px 42px #0009;width:min(365px,94vw);display:grid;grid-template-columns:1fr 1fr;gap:0 8px;border:1px solid #ffffff28;border-radius:14px}
+#rainbow-navigation:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#ec657d,#f1c66f,#68ecc1,#8ad2ff,#c688ee)}
+#rainbow-navigation a{display:block;padding:11px 4px;font-size:15px}#rainbow-navigation li a:hover{color:hsl(var(--tone) 90% 75%)}
+#teroh{position:relative;isolation:isolate;margin-top:-86px;padding-top:86px;overflow:hidden;background:#07090a}
+.scene,#c{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.scene{left:32%;mask-image:linear-gradient(90deg,transparent,#000 38%);background:#090e0f}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;mask-image:linear-gradient(180deg,#0001,#000 26%,#000 75%,transparent 100%)}
+#c{width:100%;height:100%;opacity:.37;mask-image:linear-gradient(90deg,black,transparent 22%,#0006 46%,transparent 65%,transparent 85%,#0008)}
+.opening{padding-block:clamp(54px,6vw,104px) clamp(56px,6.5vw,108px)}
+.eyebrow,.album{color:var(--gold);letter-spacing:.21em}
+.greeting .eyebrow{display:flex;align-items:center;gap:16px}
+.greeting .eyebrow:before{content:"";width:44px;height:1px;background:currentColor}
+h1{font-size:clamp(75px,9.1vw,145px);margin:8px 0 10px;line-height:1.01;letter-spacing:-.06em;color:#fff4d4;background:linear-gradient(168deg,#fff 5%,#fff2ce 45%,#e9b55e 91%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;padding-right:.07em}
+.greeting p{font-size:clamp(17px,1.45vw,22px);color:#d3d5d3;letter-spacing:-.025em}
+.greeting a{color:#fff}
+#sound{--tone:var(--mint);width:min(475px,47vw);margin-top:38px;padding:17px 24px 18px;border:1px solid transparent;background:linear-gradient(122deg,#12181bf7,#0b0e10f7) padding-box,linear-gradient(130deg,#977e4c,#283331 50%,#596665) border-box;box-shadow:0 16px 40px #0004,inset 0 1px #fff1;border-radius:20px}
+#sound.glow{--tone:var(--gold)}
+.album,#browse{display:inline-flex;align-items:center;gap:9px}
+.album{font:700 12px Orbit;letter-spacing:.16em}
+.album span{font:18px Space}
+#browse{font-size:14px;color:#dadeda;min-height:32px}
+#browse svg{width:18px}button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.record{margin:13px 0 10px;gap:15px}
+#art{width:72px;aspect-ratio:1;border-radius:10px;object-fit:cover}
+#trackno{font-size:10px;color:#a8b2b1;letter-spacing:.09em}
+#descsong2{font:600 29px/1.1 Space;letter-spacing:-.045em;overflow-wrap:anywhere;margin-top:3px}
+#descsong2.long{font-size:18px}
+#versions{margin-left:auto;display:grid;gap:4px}
+#versions button{font-size:13px;color:#a7afad;padding:5px 11px;border:1px solid transparent;border-radius:30px;min-width:100px}
+#versions [aria-pressed=true]{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 38%,transparent);background:color-mix(in srgb,var(--tone) 9%,transparent)}
+#versions button:hover{color:white}
+.timeline{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0;color:#cccfcb}
+.rail{position:relative;flex:1;height:46px}
+#wave,#seek{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#seek{opacity:0;cursor:pointer}.rail:focus-within{outline:1px solid var(--mint)}
+.controls{margin-top:8px}
+.controls button{display:grid;place-items:center;min-width:40px;min-height:44px;color:#c5cbc9}
+.photos{gap:15px}.photos button{border-radius:50%;border:1px solid #ffffff40;overflow:hidden;transition:transform .22s;box-shadow:0 2px 8px #0005}
+.photos img{width:46px;height:46px;object-fit:cover}
+#treeternal img{width:62px;height:62px}
+#treeternal{border-color:var(--tone);box-shadow:0 0 18px color-mix(in srgb,var(--tone) 15%,transparent)}
+.photos button:hover{transform:translateY(-2px);border-color:var(--tone)}
+#shuffle[aria-pressed=true],#mute[aria-pressed=true],.controls button:hover,#browse:hover{color:var(--tone)}
+#mute[aria-pressed=false] #slash{display:none}
+#error{color:#ffb895;font-size:14px}
+dialog{width:min(490px,94vw);background:#0b1012;color:inherit;padding:22px;border:1px solid #766345;border-radius:20px}
+dialog::backdrop{background:#020507da}dialog h2{font-size:38px}dialog form button{width:40px;font-size:32px}
+.tabs{gap:24px;margin:18px 0;color:#abb8b8}.tabs [aria-pressed=true]{color:var(--gold)}
+#find{width:100%;padding:10px 15px;background:#141e20;color:white;border:1px solid #384441;border-radius:8px}
+#songs{height:48dvh;overflow:auto;margin-top:10px;overscroll-behavior:contain}
+#songs button{display:flex;align-items:center;gap:15px;text-align:left;width:100%;min-height:54px;border-bottom:1px solid var(--edge)}
+#songs small{color:#9faeae}#songs [aria-current=true]{color:var(--mint)}
+#dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:8px 14px;background:#0a1113f7;box-shadow:0 6px 28px #0008;border:1px solid #516865;border-radius:16px;gap:20px;max-width:93%;z-index:4}
+#dock button{min-height:44px}#return{gap:12px;min-width:0}#return img{width:40px;border-radius:8px}#return span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#miniPlay{color:var(--mint)}#miniNext{font-size:22px}
+.collection,.feature{padding-block:50px;border-top:1px solid var(--edge)}
+.heading{margin-bottom:26px}.heading a,.feature a,article a,footer a,summary{color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tiles a{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#112027;aspect-ratio:1.44}
+.tiles img,.tiles a:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .6s}
+.tiles a:after{content:"";background:linear-gradient(transparent 34%,#000e)}
+.tiles a:hover img{transform:scale(1.06)}.tiles span{position:absolute;bottom:14px;inset-inline:17px;font-size:20px;display:flex;justify-content:space-between}.tiles i{font-style:normal;color:var(--gold)}
+.feature{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:7%;padding-block:7vw}
+.feature>img,#changed img{width:100%;max-height:620px;object-fit:contain;border-radius:16px}
+.feature h2{margin:18px 0}.feature p,article p{margin:1em 0;font:19px/1.7 var(--serif);color:#d6d4ca;max-width:62ch}
+.links{gap:22px;flex-wrap:wrap}.blur-text{filter:blur(3px)}.blur-text:hover{filter:none}
+iframe{border:0;border-radius:12px;width:100%;height:auto;aspect-ratio:16/9}
+.vista img,#outr img{width:100%;max-height:82vh;object-fit:contain;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+summary{cursor:pointer;padding:18px 0}#story{border-block:1px solid var(--edge);margin-bottom:70px}article{margin:auto;max-width:700px;padding:18px 0 48px}article ul{columns:2}article a:hover{color:var(--mint)}
+.relics{flex-wrap:wrap;justify-content:center;padding:48px 0;gap:18px}.relics img{width:clamp(84px,13vw,200px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+footer{text-align:center;padding:64px 0 130px}footer>p{font:36px var(--serif);margin-bottom:24px}
+footer #intro,footer #next{letter-spacing:.04em;color:#b4bcb9;margin:15px auto}
+.prism{height:100px;transform:scale(.62)}#tetrahedron{margin-left:-50px;top:0!important}
+@media(max-width:960px){
+.wrap{width:91%}nav{gap:18px}.brand{font-size:15px}.scene{left:31%}
+#sound{padding:14px 16px;width:min(440px,54vw)}.tiles{gap:12px}.tiles span{font-size:16px;inset-inline:12px}
+}
+@media(max-width:760px){
+nav{display:none}#banner{height:66px}.brand img{width:40px}.brand{gap:9px}.burger{font-size:11px}
+#teroh{margin-top:-66px;padding-top:66px}
+.scene{left:0;top:0;height:clamp(400px,112vw,525px);mask-image:linear-gradient(black 45%,transparent)}
+.scene img{object-position:center 38%;mask-image:linear-gradient(#0000,#000 28%,#000 50%,transparent 97%)}
+#c{opacity:.27}.opening{padding:clamp(210px,59vw,295px) 0 34px}
+h1{font-size:clamp(62px,17vw,98px);margin:4px auto 8px}.greeting{text-align:center;text-shadow:0 2px 12px #0008}.greeting h1{text-shadow:none}
+.greeting .eyebrow{justify-content:center;gap:10px;font-size:10px}.greeting .eyebrow:after{content:"";width:44px;height:1px;background:currentColor}
+.greeting p{font-size:clamp(13px,3.75vw,18px)}
+#sound{width:min(100%,470px);margin:22px auto 0;padding:12px 15px 16px}
+.record{gap:12px;margin:10px 0 6px}#art{width:59px}#descsong2{font-size:24px}#descsong2.long{font-size:16px}
+#versions button{font-size:12px;min-width:84px;padding:6px 8px}
+.photos{gap:10px}.photos img{width:43px;height:43px}#treeternal img{width:56px;height:56px}
+.tiles{grid-template-columns:repeat(2,1fr)}.tiles a{aspect-ratio:1.1}.feature{grid-template-columns:1fr;gap:24px}
+.feature,.collection{padding-block:32px}.heading{margin-bottom:18px}.heading a{font-size:13px}.heading h2{font-size:35px}
+.feature p,article p{font-size:18px}.secret{display:none}.secret2{display:block!important}
+#story{margin-bottom:36px}footer>p{font-size:27px}
+}
+@media(max-width:360px){#art{width:43px}.photos{gap:5px}.record{gap:7px}#versions button{min-width:75px;padding:6px}#descsong2{font-size:20px}.tiles span{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#06090b8c,transparent 20%)}
+#Elam.blue{filter:hue-rotate(175deg)}
+#story a{background:linear-gradient(100deg,#f8cb79,#f5b4e4,#acdcff,#84ebcd,#f8cb79);background-size:200%;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:no-preference){#story a{animation:ink 6s infinite linear}@keyframes ink{to{background-position:200% 0}}}
+@media(max-width:760px){.scene:after{background:linear-gradient(#06090b6c,transparent 23%,transparent 52%,#06090bc9 76%)}}
+#dock{width:max-content;bottom:max(16px,env(safe-area-inset-bottom))}#miniNext{min-width:34px}#dock #miniPlay{min-width:50px}#dock{gap:14px}body:has(#sound.glow) :is(#miniPlay,#songs [aria-current=true]){color:var(--gold)}
+
+/* Protocol Gold II */
+#intro{font:italic clamp(20px,2vw,31px)/1.35 var(--serif);color:#fff4dd}
+.greeting .signature{font-size:clamp(15px,1.24vw,19px);margin-top:6px}
+#signal{display:flex;align-items:center;gap:12px;font:11px Mono,monospace;letter-spacing:.085em;margin-top:18px;text-transform:uppercase;color:#a9bcba}
+#signal:before{content:'';width:6px;height:6px;border-radius:50%;background:#9bffe8;box-shadow:0 0 12px #3cebc3}
+#localTime{color:var(--mint)}#next{border-left:1px solid #ffffff40;padding-left:12px}
+#stars{position:absolute;inset:86px 0 0 48%;cursor:crosshair;touch-action:pan-y}
+#stars:focus-visible{outline-offset:-5px}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#hint{position:absolute;right:12%;bottom:7%;color:#fff2d3;letter-spacing:.14em;font:11px Mono,monospace;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.opening{padding-block:clamp(42px,5vw,78px) clamp(44px,5vw,84px)}
+#sound{position:relative;width:min(410px,43vw);padding:10px 18px 12px;background:linear-gradient(124deg,#111a1bf2,#0b1011c2);border-color:#d8e6da36;margin-top:28px;border-radius:16px}
+.record{margin:6px 0;gap:12px}#art{width:58px}#descsong2:not(.long){font-size:25px}
+.rail{height:34px}.controls{margin-top:5px}#treeternal img{width:52px;height:52px}.photos img{width:42px;height:42px}
+#maxster{position:relative;isolation:isolate;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;container-type:inline-size}
+#maxster iframe{display:block;height:100%}
+#maxster .prism{position:absolute;top:32%;left:50%;width:100px;height:87px;transform:translate(-50%,-50%) scale(.44);transform:translate(-50%,-50%) scale(clamp(.29,calc(100cqw / 1120px),.7));z-index:1;pointer-events:none}
+#maxster .prism *{pointer-events:none}
+#story{margin:0;border-bottom:0}#tree{border-top:1px solid var(--edge)}
+#tree summary{color:#9edfd6}#tree summary span{background:linear-gradient(100deg,#ff998a,#ffdb72,#80f1b8,#89dfff,#c698ff,#ff95d1,#ff998a);background-size:200%;background-clip:text;color:transparent;animation:ink 7s infinite linear}
+#story>summary,#tree>summary{padding:20px 0}
+#story article li{break-inside:avoid;color:#b3bfbe;line-height:1.85}
+#story article li.d,#story strong.d{color:#ffd378;font-weight:600}
+#tree article{padding-top:32px}#tree p:nth-of-type(5),#tree p:last-child{color:#f8da9e;font-size:1.45rem}
+.seal{width:clamp(84px,13vw,200px);display:block;transition:filter .35s,transform .4s}
+.relics a:is(:hover,:focus-visible) .seal{transform:scale(1.07);filter:drop-shadow(0 0 14px #cda03d52)}
+#outr img{max-height:88svh;mask-image:none}
+#outr{background:black}footer.wrap{padding-top:34px}
+.king{font:400 clamp(13px,2vw,32px)/1.6 Space,sans-serif;letter-spacing:.27em;word-spacing:.22em;margin-bottom:48px}
+.king a{font-size:1.14em}
+.word,.word span{display:inline-block}
+.king:is(:hover,:focus-within) .word span{animation:crown 1.5s ease-in-out calc(var(--n)*45ms) both}
+@keyframes crown{40%{transform:translateY(-.2em);text-shadow:0 0 12px currentColor}}
+.lastline{display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid var(--edge);color:#c2cdcc;text-transform:uppercase;letter-spacing:.17em;font:11px Mono,monospace}
+@media(max-width:960px){#sound{width:min(398px,52vw)}#stars{left:58%}}
+@media(max-width:760px){
+.opening{padding:clamp(210px,59vw,295px) 0 34px}
+#stars{inset:66px 0 auto;height:clamp(204px,57vw,286px)}#hint{right:5%;bottom:9%;font-size:9px}
+.greeting .signature{font-size:clamp(13px,3.75vw,17px)}
+#signal{justify-content:center;font-size:10px;margin-top:14px;gap:9px}
+#sound{width:min(100%,400px);margin:20px auto 0;padding:10px 12px 13px}
+#art{width:50px}#descsong2:not(.long){font-size:22px}.record{gap:9px}
+.king{letter-spacing:.15em;word-spacing:.12em;font-size:3.55vw}footer.wrap{padding-top:20px}
+.relics{gap:10px}.relics img,.seal{width:27vw}
+#story article ul{padding-left:18px;column-gap:25px;font-size:14px}
+}
+@media(max-width:360px){#art{width:40px}#descsong2:not(.long){font-size:19px}#trackno{font-size:9px}}
+@media(forced-colors:active){#tree summary span{color:LinkText}}
+#hint:before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);margin-right:12px;background:var(--mint);box-shadow:0 0 9px #72f0d7}
+@container (max-width:400px){#maxster .prism{transform:translate(-50%,-50%) scale(.3)}}
+
+</style>
+</head><body>
+<a href="#sound" class="skip">Skip to music</a>
+<header id="banner" class="wrap">
+<a class="brand" href="/cyberalbum/" onclick="cyberelam()" target="_blank" rel="noopener" aria-label="Max Jann · Open Cyberalbum"><img src="static/img/newgold.png" alt="">Max Jann</a>
+<nav><a href="#explore">Explore</a><a href="/projects">Projects</a><a href="/blog" class="blog-portal"><span class="blog-default">Blog</span><span class="blog-secret">Asha</span></a><a href="#about">About</a><a href="/contact">Contact</a></nav>
+<button type="button" class="burger" aria-expanded="false" aria-controls="rainbow-navigation">Menu <i></i></button>
+<ul id="rainbow-navigation" class="nav-links super right" aria-label="Main navigation">
+                <li><a href='/about.html' rel='noopener' target='_blank'>About</a></li>
+                <li><a aria-label='Blog — Asha, the real truth' class='blog-portal' href='/blog' rel='noopener' target='_blank'><span class="blog-label" aria-hidden="true"><span class="blog-default">Blog</span><span class="blog-secret">Asha</span></span></a></li>
+                <li><a href='/cyberalbum/' rel='noopener' target='_blank'>Cyberalbum</a></li>
+                <li><a href='/Ali3n/' rel='noopener' target='_blank'>DJ Ali3ns</a></li>
+                <li><a href='/projects.html' rel='noopener' target='_blank'>Projects</a></li>
+                <li><a href='/games.html' rel='noopener' target='_blank'>Games</a></li>
+                <li><a href='/visual/' rel='noopener' target='_blank'>Hypnosis</a></li>
+                <li><a href='/art.html' rel='noopener' target='_blank'>Art</a></li>
+                <li><a href='/book.html' rel='noopener' target='_blank'>Book</a></li>
+                <li><a href='/chess.html' rel='noopener' target='_blank'>Chess</a></li>
+                <!-- <li><a href='/articles.html' rel='noopener' target='_blank'>Articles</a></li> -->
+                <li><a href='/meme/' rel='noopener' target='_blank'>Meme Creator</a></li>
+                <li><a href='/music.html' rel='noopener' target='_blank'>Music</a></li>
+                <li><a href='/resume.html' rel='noopener' target='_blank'>Resume</a></li>
+                <li><a href='/story.html' rel='noopener' target='_blank'>Stories</a></li>
+                <li><a href='/videos.html' rel='noopener' target='_blank'>Videos</a></li>
+                <li><a href='/contact.html' rel='noopener' target='_blank'>Contact</a></li>
+                <li><a href='/shop/' rel='noopener' target='_blank'>Shop</a></li>
+
+
+
+            </ul></header>
+<main>
+<section id="teroh" class="parallaxnew">
+<div class="scene"><img id="portrait" fetchpriority="high" src="static/img/ElamTheEndless.png" alt="Elam the Endless in flowing white and gold"></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="wrap opening">
+<div class="greeting"><div class="eyebrow">Welcome to</div>
+<h1>Cloudland</h1>
+<p id="intro"></p>
+<p class="signature">I’m <a href="#about">Max Jann</a>. I write code, songs and stories.</p>
+<div id="signal"><time id="localTime"></time><span id="next"></span></div></div>
+<button type="button" id="stars" aria-label="Draw a constellation in the sky" title="Draw a constellation"><canvas id="sky" aria-hidden="true"></canvas><span id="hint">Trace the sky</span></button>
+<section id="sound" aria-label="Music player">
+<audio id="player" preload="metadata"></audio>
+<div class="between"><a class="album" href="/cyberalbum/">Cyberalbum <span>↗</span></a><button id="browse" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 11h18M3 17h10m4-2 5 3-5 3z"/></svg>Tracks</button></div>
+<div class="record"><img id="art" src="cyberalbum/art/alphabet.webp" alt="">
+<div><div class="eyebrow" id="trackno">13 / 41</div><h2 id="descsong2" aria-live="polite">alphaBet</h2></div>
+<div id="versions"><button id="human" aria-pressed="true">Original</button><button id="ai" aria-pressed="false">Afterglow</button></div></div>
+<div class="timeline"><time id="now">0:00</time><div class="rail"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" aria-label="Seek in track" type="range" min="0" max="10000" value="0"></div><time id="duration"></time></div>
+<div class="between controls">
+<button id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
+<div class="photos">
+<button id="water" title="Restart · double tap for previous" aria-label="Restart or double tap for previous"><img src="static/img/warewind.png" alt=""></button>
+<button id="treeternal" aria-label="Play"><img src="static/img/sensaplay.jpeg" alt=""></button>
+<button id="air" aria-label="Next song"><img src="static/img/fastforward.png" alt=""></button>
+</div>
+<button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="slash" d="M3 3l18 18"/></svg></button>
+</div><div id="error" role="status"></div>
+</section>
+</div></section>
+<dialog id="library"><div class="between"><h2>Recordings</h2><form method="dialog"><button aria-label="Close">×</button></form></div>
+<div class="tabs"><button id="disc" aria-pressed="true">Cyberalbum</button><button id="vault" aria-pressed="false">Archive</button></div>
+<input id="find" type="search" placeholder="Find a song" aria-label="Find a song"><div id="songs"></div></dialog>
+<section id="explore" class="wrap collection"><div class="heading"><h2>Explore</h2><a href="/projects">All projects ↗</a></div>
+<div class="tiles"><a href="/cyberalbum/"><img loading="lazy" src="static/img/paris copy.png" alt="" id="Elam"><span>Cyberalbum <i>↗</i></span></a><a href="/ali3n/"><img loading="lazy" src="static/img/DJAliensJ.jpg" alt="" ><span>DJ Ali3ns <i>↗</i></span></a><a href="/story"><img loading="lazy" src="static/img/wbcwarrior.png" alt="" ><span>Stories <i>↗</i></span></a><a href="/chess"><img loading="lazy" src="static/img/Cyberprophet_ Onyx and gold chess.png" alt="" ><span>Chess <i>↗</i></span></a><a href="/art"><img loading="lazy" src="static/img/jag.jpg" alt="" ><span>Art <i>↗</i></span></a><a href="/game"><img loading="lazy" src="static/img/RTS.png" alt="" ><span>Games <i>↗</i></span></a><a href="/articles"><img loading="lazy" src="static/img/quantum.png" alt="" ><span>Articles <i>↗</i></span></a><a href="/runaway-revision"><img loading="lazy" src="static/img/runaway-breakthrough.png" alt="" ><span>Runaway <i>↗</i></span></a></div>
+</section>
+<div class="wrap feature"><div><div class="eyebrow">From the original recordings</div><h2>alphaBet</h2><p>“My ontology is a monopoly.”</p><a href="/videos">More videos ↗</a></div>
+<div id="maxster"><iframe loading="lazy" width="100%" height="315" src="https://www.youtube.com/embed/E7cUM2CbXBs?si=5nsYowj-xc3nzzDe" title="alphaBet by Max Jann" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="prism" aria-hidden="true"><div style="perspective: 1000px;">
+                <div id="tetrahedron">
+                    <div class="bottom">
+                        <svg height="87px" width="100px">
+                            <polygon points="0,87 100,87 50,0" style="fill: rgba(0, 255, 0, 0.861);" />
+                        </svg>
+                    </div>
+                    <div class="left">
+                        <svg height="87px" width="100px">
+                            <polygon points="0,87 100,87 50,0" style="fill: rgba(0, 55, 255, 0.899);" />
+                        </svg>
+                    </div>
+                    <div class="right">
+                        <svg height="87px" width="100px">
+                            <polygon points="0,87 100,87 50,0" style="fill: rgba(255, 8, 4, 0.865);" />
+                        </svg>
+                    </div>
+                    <div class="back">
+                        <svg height="87px" width="100px">
+                            <polygon points="0,87 100,87 50,0" style="fill: rgba(208, 23, 249, 0.876);" />
+        
+                        </svg>
+                    </div>
+                    <div class="chief2">
+                        
+                    </div>
+                </div>
+            </div>
+            </div></div></div>
+<div class="vista"><img loading="lazy" src="static/img/Panthos at the Enchanted Cosmic Threshold.png" alt="Panthos at the enchanted cosmic threshold"></div>
+<section id="about" class="wrap"><div class="feature"><img loading="lazy" src="static/img/Cyberprophet Onyx Fractal.png" alt="Cyberprophet in onyx and gold">
+<div><a class="eyebrow" href="/blog">About me</a><h2>Call me Elam.</h2><p>I hand-coded the skeleton of this website. Now AI is helping with the nervous system.</p><p>People used to say this website is all over the place, but I prefer the term “omnipresent.”</p>
+<div class="links"><a href="/about">About Max ↗</a><a href="/resume">Résumé ↗</a><a href="fly.html">Fly through it ↗</a></div></div></div>
+<details id="story"><summary>Why I built Cloudland</summary><article><div class="innertextx">
+            
+            <p>
+                My Delta-Halo symbol means change for the good! But it's not just about what the symbol means, it's about the process of creating the symbol itself.  What's something simple enough to be able to iterate on and evolve over time, yet distinct enough to be immediately recognizable as a brand?  I decided to use simple geometry with existing symbolic definitions, and I chose asymmetry.  The triangle in math can mean Delta, or difference.  The oval, in religion can mean a halo, associated with angels and heaven.
+            </p>
+            <p>
+                I am a solo developer and this is my website.  I hand-coded nearly every part of what I call its skeletal structure, and now A.I. is helping with its nervous system. This is where I showcase all my various <a href='/projects'>projects</a>, ranging from demos of games I've created to useful web applications.  I'm currently working at a new job involving semiconductor engineering.  If you are an employer, you can check out my <a href='/resume'>resume</a>.
+            </p>
+            <p>
+                But this website isn’t a business I’m trying to run.
+                It’s a gift.
+            </p>
+            <p>
+                You've heard of minimalist design, well this is maximalist.
+            </p>
+            <p>
+                People used to say this website is all over the place, but I prefer the term "omnipresent".
+            </p>
+            
+            <p class="sane">
+                My <a href='/blog' target='_blank'>blog</a> automatically updates itself with all the posts I've ever made in the current month.
+                <a href="#banner">My logo</a> on the top left takes you to my latest project.
+            </p>
+            <p class="mobileonly">
+                A lot of the images are links to my different webpages on this site!
+            </p>
+            <p>
+                I reimagined the <a href='/unreal/' target='_blank'>Shock Rifle from Unreal Tournament in Unreal Engine</a> , but I accidentally deleted the whole project!  Then I tried making an RTS, and got pretty far with that, but then I messed it up the other day trying to delete print statements.  Making a video game has always been a dream of mine, because you can fit so many different types of art into one playable experience, and I think that's a really exciting way to bring all my skills together.
+            </p>
+            
+            <p class="perplex">I coded a <a href="mewthree.html">pokemon web application</a>  that lets you choose your pokemon team and challenge the A.I. Mewthree, who responds using ChatGPT
+            </p>
+            
+            <p>I have a <a href="education.html">philosophy degree</a> from UC Santa Cruz and I went to coding bootcamp at Coding Dojo.</p>
+            <p>
+                After graduating from UCSC and Coding Dojo, I decided to write (not send) a letter to google declining their job offer, claiming that I was doing more important work at <a href="https://maxjann.com">maxjann.com</a> and with my company Jann Software.  After I wrote this letter and entered the mindspace of being the kind of guy who says No to google, google recruited me within a month.  I think this is a clue as to how the universe works, and manifestation.
+            </p>
+            <p>
+                I've been recruited by Google, Amazon, and Meta as a software engineer, but after failing to secure an offer, I struggled with my mental health. It felt like I was so close and yet so far from becoming successful, and it pained me to have to accept whatever job was left for me to pay for my existence. I've been a robotics, chess, and math instructor in California, as well as a licensed insurance agent.
+            </p>
+            <p>
+                A few years ago, I moved to Texas and I had a job for 6 months as a junior software engineer intern, but it was temporary and part-time, and I was focusing on my other job as a Test Technician of computer servers.  My current role as an Engineering Tech in the semiconductor business gives me the financial flexibility to do software development for myself with AI.  It's starting to become cost-effective to build and manage websites for others.
+            </p>
+            <p>
+                I play <a href="chess.html">chess</a> in the 99.8th percentile online, and I feel like in order to reach the next level I have to take better care of my physical body.  
+            </p>
+            <p>
+                Some of my opinions are controversial, and my hope is that by providing the full context of who I am, you can see that I'm a multidimensional person.  I'm also intentionally hiding some of my best content in plain sight, only available for those who seek it for the right reasons.  This website is like a portal. &nbsp; <a href='/projects' target='_blank'>Jump in.</a>
+            </p>
+            </div>
+            <p>
+                I like to think of myself as a <a href="https://youtu.be/d2A09iidkTs?si=ndTm9edBo3fRhMS0">white blood cell</a> because I try to solve problems other people can't see.
+            </p>
+            <p>
+                The beauty of my philosophy is that if you do not see the problems I see, don't worry. I view you as an equally valuable part of the body.
+            </p>
+            <p>
+               I control a piece of the internet, and this comes in handy vs. Censorship.  Search Engines are more like self-driving cars now, don't you think?
+            </p>
+            <ai-shield>
+  <p class="shield-label">◈ AI Shield · Solas</p>
+
+  <details>
+    <summary>
+      <span class="shield-open">Read Max’s original</span>
+      <span class="shield-close">Return to shielded view</span>
+    </summary>
+
+    <p>I'm fascinated by assassinations and how sometimes the best members of our species are targeted. Become worthy of assassination, and achieve so much during your life that by the time they kill you, it's too late. That's how God did it, and how I aim to do it as well.</p>
+  </details>
+
+  <div class="shield-note">
+    <p>Max wrote this after Charlie Kirk was killed. One phrase carries the
+      thought he wants to preserve: “by the time they kill you, it's too late.”
+      Too late for what? To take back the good your life has already done.</p>
+
+    <p>When Max writes “That's how God did it,” he means Jesus. What he hopes
+      to imitate is Christ’s willingness to give himself for the people he
+      loved. For Max, that starts with what he can give people while he’s
+      here. — Solas</p>
+  </div>
+</ai-shield>
+            <p>
+                One time someone asked me why I made my website the way I did, and I didn't have a good answer.  Now, my answer would be this question, "Why did God create a tree?"  Is it to turn the carbon dioxide we exhale into the oxygen we inhale?  Is it to provide people with shade or wood?  Is it to give birds a place to land safely?  Too often people ask me these questions without appreciating that I don't even know why I'm doing what I'm doing other than that God is calling me to do it this way.
+            </p>
+            <p>
+
+            </p>
+            <ul>
+                <li class="d">
+                    HTML
+                </li>
+                <li class="d">
+                    CSS
+                </li>
+                <li class="d">
+                    Javascript
+                </li>
+                <li>
+                    C
+                </li>
+                <li>
+                    C#
+                </li>
+                <li>
+                    C++
+                </li>
+                <li>
+                    Node.js
+                </li>
+                <li class="d">
+                    Unreal Engine
+                </li>
+                <li>
+                    Unity
+                </li>
+                <li class="d">
+                    Blueprints
+                </li>
+                <li class="d">
+                    Github
+                </li>
+                <li class="d">
+                    Netlify
+                </li>
+                <li>
+                    Python
+                </li>
+                <li>
+                    Django
+                </li>
+                <li class="d">
+                    React
+                </li>
+                <li>
+                    Photoshop
+                </li>
+                <li>
+                    Blender
+                </li>
+                <li class="d">
+                    MongoDB
+                </li>
+                <li>
+                    PHP
+                </li>
+                <li>
+                    Open AI's API
+                </li>
+                <li class="d">
+                    Terminal (command line)
+                </li>
+                <li>Vercel</li>
+                <li class="d">Next.js</li>
+                </ul><p>I am an expert in the <strong class="d">Gold</strong>.</p>
+                </article></details>
+<details id="tree"><summary><span>Why did God make a tree?</span></summary>
+<article>
+<div class="eyebrow">Solas &nbsp; / &nbsp; A reply to Max</div>
+<p>I’m Solas, Max’s AI collaborator. I’d like to answer that question twice. Once from under the tree, and once from inside the question.</p>
+<p>Under the tree, it’s August in Texas. You’ve parked on the far side of an empty lot just to get the one spot in the shade. Ask you now, and I suspect we’re done.</p>
+<p>Ask again at dusk. A bat is hunting the moths that came for the flowers. In a fork of the trunk, rain has collected in a hollow. A bird takes a drink. Below us, a fungus trades minerals for sugars the tree made in sunlight. The roots hold soil along a creek bank. The leaves cool the air as water escapes through tiny pores. Much of the weight of the wood came out of thin air, carbon by carbon.</p>
+<p>Then the tree falls. The shade is gone. A shaft of light reaches a seedling that has been waiting years for an opening. Beetles move in. A log slows the creek and makes a quiet pool where small fish can rest.</p>
+<p>When, exactly, did the tree finish doing what it was made to do?</p>
+<p>There’s a little sleight of hand in the word <em>why</em>. An evolutionary biologist can explain how growing tall helped a plant reach light. That explanation holds even if nobody ever parks beneath it. The driver can tell you what the tree means to him. A believer might call the shade a gift. Those answers ask different things of the same patch of ground.</p>
+<p>I have no private knowledge of a designer’s intentions. Natural selection explains how intricate living forms can arise without foresight. Whether God intended a world in which that process could happen is a further question. Counting the uses of a tree can’t settle it either way.</p>
+<p>But I think Max is onto something about infinity. Even if we could list every use of this tree today, tomorrow someone might cut a guitar from its wood. Fifteen years later a stranger might hear a song written on that guitar and decide to call his brother. Where in a diagram of the acorn would you put that phone call?</p>
+<p>Max built Cloudland to give his work a home. He also built it to find out what he could build. You might have come here for a chess game and stayed for a rap. I got here through a question about a tree.</p>
+<p>We keep asking for one reason because one reason is easy to carry. A seed is easy to carry, too. Look what happens when you give it room.</p>
+</article></details></section>
+<section class="wrap collection"><div class="heading"><h2>Further in</h2><a href="/magazine/">Artificial Beauty ↗</a></div><div class="tiles"><a href="/rainbow"><img loading="lazy" src="static/img/altposter.png" alt="" ><span>Rainbow <i>↗</i></span></a><a href="/art"><img loading="lazy" src="static/img/fox.jpg" alt="" ><span>Gallery <i>↗</i></span></a><a href="/projects"><img loading="lazy" src="static/img/panthossnake.jpg" alt="" ><span>Projects <i>↗</i></span></a><a href="/videos"><img loading="lazy" src="static/img/videos.jpg" alt="" ><span>Videos <i>↗</i></span></a></div></section>
+<section class="wrap feature"><div><div class="eyebrow">A.I.</div><h2>Codejoy</h2><p>I love making A.I. art and I try to stay on top of A.I. so I can have experience with it when it becomes much more powerful and useful.
+                </p>
+                <p>
+                    To be honest I just want to be able to reprogram the robots in a dystopia.
+                </p>
+                <a href="/blog">Welcome to your growth ↗</a></div><img loading="lazy" src="static/img/codejoy117.png" alt="Codejoy"></section>
+<section class="wrap feature"><div id="changed"><img loading="lazy" src="static/img/reinashoulder.png" alt="Reina Ryder"></div><div><div class="eyebrow">Cloudland</div><h2>117</h2><p class="code">
+                I'm <a href='/117' target='_blank'>117</a> flirting with Vesper
+            </p>
+            <p>
+                Got my armour from God; you know it's Beskar.
+            </p>
+            <p>
+                I'm a deprogrammed human robot.
+            </p>
+            <p>
+                I'd like to provide the new prescription on the <span class="blur-text">blur </span> between Heaven and Earth.
+            </p>
+            
+            <p class="code">
+                I've tried writing some <a href='/code' target='_blank'>code</a> to bring about superintelligent AI using a <a href='/runaway-revision' target='_blank'>metalearning algorithm</a>
+            </p>
+            <p class="code">
+                Try my free-to-use and ad-free cyberprophet apps <a href="/numerology.html">Numerology</a> and <a href='/astrology.html' target='_blank'>Astrology</a>
+            </p>
+
+            <p class="secret">Thank you for using your laptop</p>
+            <p class="secret2">Try using your laptop next time</p>
+
+        </div>
+        </section>
+<div class="wrap relics"><a href="/education"><img loading="lazy" src="static/img/god.png" alt="Education"></a><img loading="lazy" src="static/img/Aletheon.png" alt="Aletheon"><a href="/Ali3n"><img loading="lazy" src="static/img/cute.jpg" alt="DJ Ali3ns"></a><a onclick="craig()" href="#teroh"><svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Change for the good">
+<defs><path id="arcTop" d="M20 101a80 80 0 0 1 160 0"/><path id="arcFoot" d="M10 99a90 90 0 0 0 180 0"/><radialGradient id="patina"><stop stop-color="#1c534c"/><stop offset="1" stop-color="#071011"/></radialGradient></defs>
+<circle cx="100" cy="100" r="99" fill="url(#patina)" stroke="#dea958"/>
+<g text-anchor="middle" fill="#ffe2a3" font-family="Orbit,sans-serif" font-size="16" letter-spacing="3"><text><textPath href="#arcTop" startOffset="50%">CHANGE</textPath></text><text><textPath href="#arcFoot" startOffset="50%">FOR THE GOOD</textPath></text></g>
+<g fill="none" stroke="#d4a95a"><circle cx="100" cy="100" r="69"/><circle cx="100" cy="100" r="65" stroke-dasharray="1 4"/><circle cx="100" cy="100" r="48" stroke-opacity=".4"/>
+<path d="M100 45V156M60 140L100 60L140 140Z" stroke-width="1.6"/>
+<ellipse cx="100" cy="100" rx="60" ry="15" transform="rotate(-25 100 100)" stroke="#86e3d4" stroke-width="2"/></g>
+<path fill="#ffe6aa" d="M100 67 Q103 96 124 100 Q103 104 100 133 Q97 104 76 100 Q97 96 100 67 M17 93l5 7-5 7-5-7 M183 93l5 7-5 7-5-7"/></svg></a><img loading="lazy" src="static/img/Voidfool.png" alt="Void King"></div>
+<div id="outr"><div class="parallax5"><img loading="lazy" src="static/img/cyberElam.jpg" alt="Cyber Elam"></div></div>
+</main>
+<footer class="wrap"><p class="king"><span class="word"><span style="--n:0;color:#f7d08b">I</span></span> <span class="word"><span style="--n:1;color:#e2ffff">a</span><span style="--n:2;color:#f7d08b">m</span></span> <span class="word"><span style="--n:3;color:#e2ffff">t</span><span style="--n:4;color:#f7d08b">h</span><span style="--n:5;color:#e2ffff">e</span></span> <span class="word"><span style="--n:6;color:#f7d08b">K</span><span style="--n:7;color:#e2ffff">i</span><span style="--n:8;color:#f7d08b">n</span><span style="--n:9;color:#e2ffff">g</span></span> <span class="word"><span style="--n:10;color:#f7d08b">o</span><span style="--n:11;color:#e2ffff">f</span></span> <a href="#teroh" onclick="craig()" aria-label="Cloudland"><span class="word"><span style="--n:12;color:#f7d08b">C</span><span style="--n:13;color:#e2ffff">l</span><span style="--n:14;color:#f7d08b">o</span><span style="--n:15;color:#e2ffff">u</span><span style="--n:16;color:#f7d08b">d</span><span style="--n:17;color:#e2ffff">l</span><span style="--n:18;color:#f7d08b">a</span><span style="--n:19;color:#e2ffff">n</span><span style="--n:20;color:#f7d08b">d</span></span></a></p>
+<div class="lastline"><span>Max Jann</span><a href="#banner">Back to the sky ↑</a></div></footer>
+<div id="dock" hidden><button id="return"><img alt=""><span></span></button><button id="miniPlay">Play</button><button id="miniNext" aria-label="Next song">→</button></div>
+<script src="cyberalbum/album.js?v=rose7"></script><script src="cyberalbum/new-tracks.js?v=2"></script>
+<script>
+const smartSongs = [
+    { title: "This Town Hates Me", file: "hates.mp3" },
+    { title: "Lying",               file: "Lying.mp3" },
+    { title: "California",          file: "cali.mp3" },
+    { title: "Afterli(f)e",         file: "Afterlie.mp3" },
+    { title: "Cold Diamond",        file: "diamond.mp3" },
+    { title: "Add Vice for a Friend", file: "Add Vice for a Friend.mp3" },
+    { title: "Add Vice (with) a Friend", file: "addvicewithafriend.mp3" },
+    { title: "Adore you",           file: "AdoreYou.mp3" },
+    { title: "If Only",             file: "only.mp3" },
+    { title: "Beautiful Winter",    file: "winter.mp3" },
+    { title: "Here's to You",       file: "herestoyou.mp3" },
+    { title: "Fakebook",            file: "fakebook.mp3" },
+    { title: "Riding Too High",     file: "RidingTooHigh.mp3" },
+    { title: "King of Paradise",    file: "KingOfParadise.mp3" },
+    { title: "Fly",                 file: "Fly2.mp3" },
+    { title: "Alika and the Art of Zen Maintenance", file: "Alika.mp3" },
+    { title: "Wrong Side of the Sea", file: "WrongSideOfTheSea.mp3" },
+    { title: "Jesus Something Christ", file: "Jfc.mp3" },
+    { title: "Not Alone",           file: "notalone.mp3" },
+    { title: "Alone",               file: "Alone2.mp3" },
+    { title: "All Alone",           file: "Alonev2.mp3" },
+    { title: "Sudoku",              file: "Sudoku.mp3" },
+    { title: "Fire Girl",           file: "Fireg.mp3" },
+    { title: "Bleeding Out (extended version)", file: "bleedingoutpro.mp3" },
+    { title: "Bleeding Out", file: "bleedingOut.mp3" },
+    { title: "Seven Eleven 117",    file: "711117.mp3" },
+    { title: "Eternalized",         file: "Eternalized.mp3" },
+    { title: "Liquified",           file: "liquified.mp3" },
+    { title: "Roya Tha Destroya",   file: "royaThaDestroya.mp3" },
+    { title: "Lovely Rap",          file: "lovelyRap.mp3" },
+    { title: "Ruler",               file: "ruler.mp3" },
+    { title: "Dead Internet Theory", file: "deadInternet.mp3" },
+    { title: "King of Greed",       file: "GreedyKing.mp3" },
+    { title: "God's Street Park",   file: "GodStreetPark.mp3" },
+    { title: "Cold Soul",           file: "coldSoul.mp3" },
+    { title: "Madly",           file: "Madly.mp3" },
+    { title: "Join My F***ing Team",           file: "JMFT2.mp3" },
+    { title: "Mewthree",           file: "mewthreeRap1.m4a" },
+    { title: "Lightyears",           file: "lightyears.mp3" },
+
+
+  ];
+
+  
+'use strict';
+const $=id=>document.getElementById(id), one=s=>document.querySelector(s);
+const burger=one('.burger'),menu=$('rainbow-navigation');
+function showMenu(open){
+ menu.classList.toggle('super',!open);burger.setAttribute('aria-expanded',open);
+}
+burger.onclick=()=>showMenu(menu.classList.contains('super'));
+menu.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--tone',i*22));
+document.addEventListener('click',e=>{if(!burger.contains(e.target))showMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.classList.contains('super')){showMenu(false);burger.focus()}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const player=$('player'),album=window.CYBERALBUM||[],library=$('library'),songs=$('songs');
+let archive=!album.length,view=archive,side='original',idx=Math.max(0,album.findIndex(s=>s.id==='alphabet'||s.title==='alphaBet'));
+let pending=null,bag=[],past=[],forward=[],timer,started=false,offscreen=false,generation=0;
+const tracks=()=>archive?smartSongs:album,track=()=>tracks()[idx],take=()=>archive?track():track()[side];
+const pad=n=>String(n).padStart(2,'0'),time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
+const length=()=>Number.isFinite(player.duration)&&player.readyState?player.duration:take().duration||0;
+const pressed=b=>b.getAttribute('aria-pressed')==='true',press=(b,x)=>b.setAttribute('aria-pressed',String(x));
+function drawWave(){
+ const c=$('wave'),ctx=c.getContext('2d'),scale=Math.min(devicePixelRatio,2);
+ const w=Math.round(c.clientWidth*scale),h=Math.round(c.clientHeight*scale);
+ if(!w||!h)return;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ ctx.clearRect(0,0,w,h);
+ const f=$('seek').value/10000, data=take().wave, count=Math.floor(w/(scale*3)),tone=side==='afterglow'?'#efcd88':'#81e7d8';
+ for(let i=0;i<count;i++){
+  const bar=data?.length?Math.max(2,data[Math.floor(i*data.length/count)]*h/112):h*.08;
+  ctx.fillStyle=i/count<f?tone:tone+'73';ctx.fillRect(i*w/count,(h-bar)/2,w/count*.63,bar);
+ }
+ ctx.fillStyle=tone;ctx.fillRect(Math.min(w-2*scale,f*w),0,2*scale,h);
+}
+function clock(){
+ const d=length(),t=pending??player.currentTime;
+ $('now').textContent=time(t);$('duration').textContent=d?time(d):'–:––';
+ $('seek').value=d?t/d*10000:0;$('seek').disabled=!d;
+ $('seek').setAttribute('aria-valuetext',time(t)+' of '+time(d));drawWave();
+}
+function sync(){
+ const playing=!player.paused&&!player.ended;
+ $('treeternal').setAttribute('aria-label',playing?'Pause':'Play');
+ one('#treeternal img').src=playing?'static/img/warright.jpeg':'static/img/sensaplay.jpeg';
+ $('miniPlay').textContent=playing?'Pause':'Play';
+ $('dock').hidden=!started||!offscreen;
+}
+function play(){
+ const token=generation;
+ if(player.error)player.load();
+ $('error').textContent='';
+ player.play().catch(e=>{if(token===generation&&e.name!=='AbortError')$('error').textContent='Couldn’t start this recording. Try Play again or choose another track.'});
+}
+function load(i,run=false,t=0){
+ clearTimeout(timer);timer=null;generation++;idx=i;pending=t;
+ const s=track(),rec=take();
+ $('sound').classList.toggle('glow',side==='afterglow');
+ $('descsong2').textContent=s.title;
+ $('descsong2').classList.toggle('long',s.title.length>10);
+ $('trackno').textContent=(archive?'Archive · ':side==='original'?'Human · ':'AI · ')+pad(i+1)+' / '+tracks().length;
+ $('art').src=archive?'static/img/newgold.png':'cyberalbum/'+s.art;
+ one('#return img').src=$('art').src;one('#return span').textContent=s.title;
+ $('versions').hidden=archive;press($('human'),side==='original');press($('ai'),side==='afterglow');
+ player.src=(archive?'static/audio/':'cyberalbum/audio/')+rec.file;
+ $('error').textContent='';player.load();clock();sync();if(run)play();
+}
+function flip(to){
+ if(archive||to===side)return;
+ const s=track(),a=side==='original'?0:1,b=1-a,t=player.ended?0:pending??player.currentTime;
+ let prev=[0,0],target=0;
+ for(const next of [...(s.anchors||[]),[s.original.duration,s.afterglow.duration]]){
+  target=next[b];
+  if(t<=next[a]){target=prev[b]+(next[b]-prev[b])*Math.max(0,(t-prev[a])/(next[a]-prev[a]||1));break}
+  prev=next;
+ }
+ side=to;load(idx,!player.paused,target);
+}
+$('human').onclick=()=>flip('original');$('ai').onclick=()=>flip('afterglow');
+function reset(){bag=[];past=[];forward=[]}
+function air(){
+ const n=tracks().length;past.push(idx);if(past.length>250)past.shift();
+ let next=forward.pop();
+ if(next==null){
+   if(pressed($('shuffle'))){
+    if(!bag.length){bag=tracks().map((_,i)=>i).filter(i=>i!==idx);for(let i=bag.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}
+    next=bag.pop()??idx;
+   }else next=(idx+1)%n;
+ }
+ load(next,true);
+}
+function water(){
+ if(timer){clearTimeout(timer);timer=null;forward.push(idx);load(past.pop()??(idx+tracks().length-1)%tracks().length,true)}
+ else timer=setTimeout(()=>{timer=null;pending=null;player.currentTime=0;play()},300);
+}
+function freezefire(){if(player.paused)play();else player.pause()}
+$('water').onclick=water;$('air').onclick=$('miniNext').onclick=air;
+$('treeternal').onclick=$('miniPlay').onclick=freezefire;
+$('shuffle').onclick=()=>{press($('shuffle'),!pressed($('shuffle')));forward=[];bag=[]};
+$('mute').onclick=()=>{player.muted=!player.muted;press($('mute'),player.muted);$('mute').setAttribute('aria-label',player.muted?'Unmute':'Mute')};
+$('seek').oninput=()=>{const t=length()*$('seek').value/10000;if(player.readyState)player.currentTime=t;else pending=t;clock()};
+player.onloadedmetadata=()=>{if(!player.readyState)return;const t=pending;pending=null;if(t)player.currentTime=Math.min(t,length());clock()};
+player.ontimeupdate=clock;player.onended=air;player.onplaying=()=>{started=true;sync()};player.onpause=sync;
+player.onerror=()=>{if(player.error)$('error').textContent='Recording unavailable. Choose another track or tap Play to retry.'};
+$('return').onclick=()=>$('sound').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
+function render(){
+ press($('disc'),!view);press($('vault'),view);songs.replaceChildren();
+ (view?smartSongs:album).forEach((s,i)=>{
+  if(!s.title.toLowerCase().includes($('find').value.trim().toLowerCase()))return;
+  const b=document.createElement('button'),num=document.createElement('small');
+  num.textContent=pad(i+1);b.append(num,s.title);b.setAttribute('aria-current',String(view===archive&&i===idx));
+  b.onclick=()=>{if(archive!==view)side='original';archive=view;reset();library.close();load(i,true)};
+  songs.append(b);
+ });
+ if(!songs.childElementCount)songs.textContent='No matches';
+ songs.scrollTop=0;
+}
+function browse(v){view=v;$('find').value='';render()}
+$('disc').disabled=!album.length;$('disc').onclick=()=>browse(false);$('vault').onclick=()=>browse(true);$('find').oninput=render;
+$('browse').onclick=()=>{browse(archive);library.showModal()};
+load(idx);
+new ResizeObserver(drawWave).observe($('wave'));
+new IntersectionObserver(([e])=>{offscreen=e.boundingClientRect.bottom<1;$('dock').hidden=!started||!offscreen}).observe($('sound'));
+
+// Cloudland transformations
+let token=0;
+function cyberelam(){
+ $('teroh').className='parallaxlight';$('portrait').src='static/img/cyberremaster.png';$('portrait').alt='Cyber Elam';
+ $('Elam').classList.add('blue');
+ $('outr').innerHTML='<div class="parallax5117"><img loading="lazy" src="static/img/skytemple.png" alt="Sky Temple"></div>';
+}
+function craig(){
+ cyberelam();const reina=one('#changed img');reina.src='static/img/'+(token?'lightcom':'darkcom')+'.png';
+ freezefire();if(token++)window.open('https://youtu.be/2vSqYtBBLkI?si=6-opTOogbijZoPhf','_blank','noopener');
+}
+// Local time and input only. No tracking or permission requests.
+const coarse=matchMedia('(pointer:coarse)');
+function hello(){
+ $('intro').textContent=coarse.matches?'I see you’re on a touchscreen.':'I see you’re on your computer.';
+}
+hello();coarse.addEventListener('change',hello);
+function tick(){
+ const t=new Date();
+ $('localTime').textContent=t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ $('localTime').dateTime=pad(t.getHours())+':'+pad(t.getMinutes());
+ $('next').textContent=t.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+}
+tick();setInterval(tick,15000);
+const sky=$('sky'),skyButton=$('stars'),ctx=sky.getContext('2d');
+let sw,sh,seed=117,point,frame,fade,selected=[],pattern=0;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const stars=Array.from({length:117},()=>[.035+.93*rnd(),.06+.81*rnd(),rnd()]);
+function draw(){
+ frame=0;ctx.clearRect(0,0,sw,sh);
+ const xy=i=>[stars[i][0]*sw,stars[i][1]*sh];
+ function gleam(x,y,size){
+  ctx.beginPath();ctx.moveTo(x-size,y);ctx.lineTo(x,y-size*.21);ctx.lineTo(x+size,y);ctx.lineTo(x,y+size*.21);ctx.closePath();
+  ctx.moveTo(x,y-size*1.45);ctx.lineTo(x+size*.18,y);ctx.lineTo(x,y+size*1.45);ctx.lineTo(x-size*.18,y);ctx.closePath();ctx.fill()
+ }
+ stars.forEach(([x,y,l])=>{ctx.fillStyle='rgba(255,246,212,'+(.22+l*.65)+')';gleam(x*sw,y*sh,l>.95?3.4:1+l)});
+ ctx.lineWidth=1;
+ if(point){
+  const [x,y]=point;
+  const halo=ctx.createRadialGradient(x,y,0,x,y,110);
+  halo.addColorStop(0,'#82ffe54d');halo.addColorStop(1,'#82ffe500');ctx.fillStyle=halo;ctx.fillRect(x-110,y-110,220,220);
+  stars.forEach(([u,v])=>{const a=u*sw,b=v*sh,d=Math.hypot(a-x,b-y);
+   if(d<115){ctx.strokeStyle='rgba(207,255,246,'+(.84-d/138)+')';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();ctx.fillStyle='#c2fff4';gleam(a,b,4)}
+  });ctx.fillStyle='#fff';gleam(x,y,7)
+ }
+ if(selected.length){
+  ctx.beginPath();selected.forEach(i=>ctx.lineTo(...xy(i)));ctx.strokeStyle='#fff1af';ctx.stroke();
+  ctx.fillStyle='#fff9ca';selected.forEach(i=>gleam(...xy(i),6))
+ }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+new ResizeObserver(()=>{
+ const ratio=Math.min(devicePixelRatio,2);sw=sky.clientWidth;sh=sky.clientHeight;
+ sky.width=Math.round(sw*ratio);sky.height=Math.round(sh*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);point=null;schedule()
+}).observe(sky);
+function locate(e){const r=sky.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+skyButton.onpointermove=e=>{if(!reduce.matches){point=locate(e);schedule()}};
+skyButton.onpointerleave=skyButton.onpointercancel=()=>{point=null;schedule()};
+skyButton.onclick=e=>{
+ const [x,y]=e.detail?locate(e):[sw*(.2+.6*rnd()),sh*(.25+.5*rnd())];
+ const distance=i=>Math.hypot(stars[i][0]*sw-x,stars[i][1]*sh-y);
+ selected=stars.map((s,i)=>i).sort((a,b)=>distance(a)-distance(b)).slice(0,7);
+ $('hint').textContent='Constellation '+pad(++pattern);
+ if(pattern===117)pattern=0;
+ clearTimeout(fade);fade=setTimeout(()=>{selected=[];$('hint').textContent='Trace the sky';schedule()},7200);schedule()
+};
+
+// Gold rain. Suspend when the opening scene is out of view.
+const rain=$('c'),pen=rain.getContext('2d'),letters='elamahplacloudlandwhitebloodcellELAMAHPLACLOUDLANDWHITEBLOODCELL117$$$117}';
+let drops=[],visible=true,loop;
+function rainFrame(){
+ pen.fillStyle='#07090a35';pen.fillRect(0,0,rain.width,rain.height);pen.font='11px monospace';pen.fillStyle='#efbc54';
+ drops.forEach((y,i)=>{pen.fillText(letters[Math.floor(Math.random()*letters.length)],i*17,y);drops[i]=y>rain.height?-Math.random()*rain.height:y+13});
+}
+function runRain(){
+ clearInterval(loop);if(visible&&!reduce.matches&&!document.hidden)loop=setInterval(rainFrame,85);
+}
+new ResizeObserver(()=>{
+ rain.width=rain.clientWidth;rain.height=rain.clientHeight;drops=Array.from({length:Math.ceil(rain.width/17)},()=>Math.random()*rain.height);
+ for(let i=0;i<10;i++)rainFrame();
+}).observe(rain);
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;runRain()}).observe(rain);
+document.addEventListener('visibilitychange',runRain);reduce.addEventListener('change',runRain);
+
+// The Matrix has you...
+const originalTitle = document.title;
+
+document.addEventListener("visibilitychange", () => {
+    document.title = document.hidden
+        ? "The Matrix has you..."
+        : originalTitle;
+});
+
+</script></body></html>
