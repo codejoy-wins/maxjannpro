@@ -70,9 +70,101 @@ h1 span{color:#b5ceca;background:linear-gradient(165deg,#eef9f5,#96b9b6);backgro
  .play:active{transform:scale(.97)}
  @keyframes ca-glass{to{transform:translateX(120%)}}
 }
+/* Evolution 02 — orbit */
+body{background:#060b0e;--edge:#233034}
+body:before{background-image:radial-gradient(ellipse at 25% 52%,#138d861f,transparent 49%),linear-gradient(#a0eaff06 1px,transparent 1px),linear-gradient(90deg,#a0eaff06 1px,transparent 1px)}
+#sky{position:absolute;inset:0 0 auto;height:min(930px,115vh);overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(#0009,#000 50%,transparent)}
+#sky img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.098;filter:saturate(.7);mask-image:linear-gradient(100deg,black,transparent 52%,#000a)}
+#deck .mast{padding-top:28px}
+.mast .rail{height:1px;background:linear-gradient(90deg,#70dece80,transparent)}
+h1{letter-spacing:.055em}
+#ca-release{margin-bottom:30px}
+#ca-release a{background:linear-gradient(120deg,#19413b88,#0c191c);border-color:#38645e}
+#stage{position:relative;isolation:isolate;width:100%;aspect-ratio:1;display:grid;place-items:center}
+#stage .sleeve{width:94%;padding:4px;cursor:zoom-in}
+#stage.portal .sleeve{width:88%;border-radius:50%;padding:0;box-shadow:0 0 42px #29c9ba1c,0 14px 40px #0009}
+#stage.portal #cover{border-radius:50%;transform:scale(1.012)}
+#orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;overflow:visible}
+.portal #orbit{display:block}
+#ticks{stroke:#80c7bf85;stroke-width:1.2}
+#arc{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+#beacons{stroke:none;fill:var(--ice);opacity:.84;transform-origin:center}
+#stage:not(.portal) .sleeve{box-shadow:0 0 55px #3eaa9917,0 15px 30px #0008}
+#stage:not(.portal) #cover{width:100%}
+#stage #inspect{position:absolute;right:1%;bottom:1%;width:40px;height:40px;background:#091215de;border:1px solid #536761;border-radius:50%;color:#c5dcd9}
+#stage:not(.portal) #inspect{right:6%;bottom:6%}
+#inspect svg{width:18px}
+#stage #inspect:hover{color:var(--ice);border-color:currentColor}
+.sides button{background:linear-gradient(125deg,rgba(var(--tint),.055),transparent 80%),#0b1216;border-color:rgba(var(--tint),.27)}
+.sides svg{width:32px;height:32px}
+.sides button[aria-pressed=true]{background:linear-gradient(155deg,rgba(var(--tint),.21),rgba(var(--tint),.04) 72%,rgba(var(--tint),.13)),#0c1112}
+.wave{background:linear-gradient(transparent 49%,#9ac6c21f 50%,transparent 51%)}
+.controls .play{box-shadow:inset 0 2px #fff8,0 0 0 5px #0f171a,0 0 0 6px color-mix(in srgb,var(--accent) 36%,transparent),0 0 30px color-mix(in srgb,var(--accent) 16%,transparent)}
+#mode{color:#aabbbe;margin-top:12px}
+#state{color:#82eddb}
+#flight{margin:34px 0 0;padding:18px 0 22px;border-block:1px solid #a1cdd02b}
+#flight .line{gap:14px}
+#flight h3{font:600 12px Mono;letter-spacing:.14em;text-transform:uppercase;color:#dce9e8}
+#flight .rail{background:linear-gradient(90deg,#608d8a66,transparent)}
+#mirror{font:12px Mono;color:var(--ice);min-height:32px;gap:7px}
+#mirror svg{width:18px}
+#mirror:hover{color:white}
+#flightList{margin-top:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#flightList button{min-width:0;justify-content:flex-start;gap:11px;text-align:left}
+#flightList img{width:58px;height:58px;object-fit:cover;border-radius:7px;box-shadow:0 3px 10px #0006}
+#flightList span{min-width:0;font-size:15px;line-height:1.23;font-weight:600}
+#flightList b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#flightList small{color:#b0c8c7;font:11px Mono;letter-spacing:.08em;margin-bottom:4px}
+#flightList button:first-child small{color:var(--accent);opacity:1}
+#tracks{padding-top:26px}
+#queue .active{border-radius:0 10px 10px 0}
+#queue .song img{border-radius:7px}
+.stamp.original:hover{color:var(--ice)}
+.stamp.afterglow:hover{color:var(--gold)}
+@media(max-width:1000px){
+ #flightList{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #flightList button:nth-child(n+5){display:none}
+}
+@media(max-width:740px){
+ #deck .mast{padding-top:18px}
+ #ca-release{margin-bottom:12px}
+ #stage{width:min(72vw,31svh,320px)}
+ .player{gap:14px}
+ #mode{font-size:10px}
+ #flight{margin-top:18px;padding:10px 0 14px}
+ #flightList{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#395451 transparent;margin-top:6px}
+ #flightList button:nth-child(n){display:flex;flex:0 0 42%;scroll-snap-align:start;gap:8px}
+ #flightList img{width:46px;height:46px}
+ #flightList span{font-size:13px}
+ #flightList button:focus-visible{outline-offset:0}
+ #mirror{font-size:11px}
+ #tracks{padding-top:18px}
+ #sky{height:680px}
+ .sides svg{width:23px;height:23px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .running #beacons{animation:orbit-turn 45s linear infinite}
+ .running .sides [aria-pressed=true] svg{animation:orbit-turn 12s linear infinite}
+ .running #state:before{animation:signal 1.9s ease-in-out infinite alternate}
+ #flightList img{transition:transform .25s}
+ #flightList button:hover img{transform:translateY(-3px)}
+ @keyframes orbit-turn{to{transform:rotate(360deg)}}
+ @keyframes signal{from{opacity:.5}to{opacity:1}}
+}
+#artroom{background:none;border:0;max-width:none;width:min(92vw,86dvh);max-height:none;padding:0;overflow:visible}
+#artroom::backdrop{background:#020508f5}
+#artroom img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-out}
+#artroom button{position:absolute;top:12px;right:12px;height:42px;width:42px;border-radius:50%;font-size:28px;background:#071012ee;color:white;border:1px solid #ffffff55}
+#flight .song{min-height:0}
+#flight #mirror{min-height:36px}
+#flightList .song img{display:block}
+#otherName{color:#bbc9c8}
+@media(max-width:740px){#otherName{display:none}}
+@media(max-width:359px){#flight .line{gap:4px}#flight h3{font-size:10px}#center{letter-spacing:0}#flightList button:nth-child(n){flex-basis:52%}}
 </style>
 </head>
 <body>
+<div id="sky" aria-hidden="true"><img id="haze" alt=""></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 
 <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></symbol>
@@ -129,7 +221,13 @@ h1 span{color:#b5ceca;background:linear-gradient(165deg,#eef9f5,#96b9b6);backgro
 })();
 </script>
 <div class="player">
-<div class="sleeve"><img id="cover" src="art/eternalized.webp" alt="Eternalized cover" fetchpriority="high"><i></i><i></i><i></i><i></i></div>
+<div id="stage" class="portal"><div class="sleeve"><img id="cover" src="art/eternalized.webp" alt="Eternalized cover" fetchpriority="high"><i></i><i></i><i></i><i></i></div>
+<svg id="orbit" viewBox="0 0 440 440" aria-hidden="true">
+<circle cx="220" cy="220" r="201" stroke="#73ffeb44" stroke-width="1"/>
+<circle id="ticks" cx="220" cy="220" r="211" pathLength="164" stroke-dasharray="3.25 .75" transform="rotate(-90 220 220)"/>
+<circle id="arc" cx="220" cy="220" r="201" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90 220 220)"/>
+<g id="beacons"><circle cx="220" cy="19" r="3"/><circle cx="220" cy="421" r="3"/></g></svg>
+<button id="inspect" aria-label="View full artwork"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
 <div class="panel">
 <div class="line micro"><span id="number"></span><span id="state" role="status">Ready</span></div>
 <div aria-live="polite" aria-atomic="true"><h2 id="title">Eternalized</h2><p id="credit"></p></div>
@@ -152,6 +250,9 @@ h1 span{color:#b5ceca;background:linear-gradient(165deg,#eef9f5,#96b9b6);backgro
 </div>
 </div>
 </section>
+<section id="flight" aria-labelledby="flightTitle">
+<div class="line"><h3 id="flightTitle">Up next</h3><div class="rail"></div><button class="song" id="mirror"><span id="pair"></span><span id="otherName"></span></button><span class="micro" id="center" hidden>21 · Center of anti-gravity</span></div>
+<div id="flightList"></div></section>
 <section id="tracks">
 <div class="line listhead"><h3>Tracklist</h3><div class="rail"></div><button id="auto" aria-pressed="true">Autoplay <i></i></button></div>
 <p class="hint">Play either recording by tapping its time. Switch between Original and Afterglow to hear the same passage.</p>
@@ -178,12 +279,90 @@ h1 span{color:#b5ceca;background:linear-gradient(165deg,#eef9f5,#96b9b6);backgro
 <h4>Switch discs mid-song</h4>
 <p><b>01 · Original</b> is Max Jann’s own recording. <b>00 · Afterglow</b> is the AI studio version Max and Solas made with Suno. Tap the other disc to hear the closest matching passage. New verses and longer solos can shift the timing.</p>
 <h4>Travel through time</h4>
-<p>Autoplay moves forward and stops at the last song. Turn it off to stop after the current song.</p>
+<p>Forward repeat starts selected. Turn off Autoplay to stop after the current song. With Autoplay on and both loops off, playback stops at track 41.</p>
 <p class="direction"><svg><use href="#repeat"/></svg><span><b>Repeat album</b> continues from the last song to the first.</span></p>
 <p class="direction"><svg class="reverse"><use href="#repeat"/></svg><span><b>Reverse repeat</b> goes from 01 to <span id="last"></span>, then counts down. Each song plays normally.</span></p>
 <p>Either loop turns on Autoplay. Tap the glowing arrows again to leave the loop. Previous and Next always follow the track numbers.</p>
+<h4>Explore the album</h4>
+<p>Tap the cover to see the full artwork. On Eternalized the inner ring shows your progress. Each of the 41 outer segments represents a song.</p>
+<p>Up next follows the direction you choose. Tap a cover there to skip ahead. Mirror jumps to the same position from the opposite end of the album. Tracks 01 and 41 face each other, with 21 at the center of anti-gravity.</p>
 <p class="credits">Original recording credits include “Intro” by The xx on alphaBet and “lovely” by Billie Eilish and Khalid on Lovely. God’s Street Park also includes third-party music.</p>
 </dialog>
 <audio id="audio" preload="metadata"></audio>
+<dialog id="artroom" aria-label="Full track artwork"><img id="largeArt" alt=""><button aria-label="Close artwork">×</button></dialog>
+<script>
+// Evolution 02 uses the player's existing commands and observes its public state.
+document.addEventListener('DOMContentLoaded', () => {
+ const get=id=>document.getElementById(id);
+ const songs=window.CYBERALBUM, rows=[...get('queue').children], audio=get('audio');
+ if(!songs?.length||rows.length!==songs.length)return;
+ const n=songs.length,pad=x=>String(x).padStart(2,'0'),on=id=>get(id).getAttribute('aria-pressed')==='true';
+ if(!on('loop')&&!on('reverse')&&typeof get('loop').onclick==='function')get('loop').click();
+ const stage=get('stage'), list=get('flightList'), mirror=get('mirror'), room=get('artroom');
+ const art=get('cover'), arc=get('arc');
+ let last='',index=-1,mirrorIndex=-1;
+ function jump(i){rows[i]?.querySelector('.song').click()}
+ function progress(){
+   const fraction=Number(get('seek').value)/10000;
+   arc.style.strokeDashoffset=String(1-fraction);
+   arc.style.opacity=fraction>0?1:0;
+ }
+ function refresh(){
+   const i=rows.findIndex(row=>row.classList.contains('active'));
+   if(i<0)return;
+   const dir=on('reverse')?-1:1,loop=on('loop')||on('reverse'),auto=on('auto');
+   const key=[i,dir,loop,auto].join(':');
+   progress();
+   if(last===key)return;
+   last=key;
+   if(i!==index){
+     index=i;
+     stage.classList.toggle('portal',songs[i].id==='eternalized');
+     get('haze').src=art.src;
+     get('inspect').setAttribute('aria-label','View full artwork for '+songs[i].title);
+     if(room.open){get('largeArt').src=art.src;get('largeArt').alt=art.alt}
+     mirrorIndex=n-1-i;
+     mirror.hidden=i===mirrorIndex;
+     get('pair').textContent='Mirror '+pad(i+1)+' ⇄ '+pad(mirrorIndex+1);
+     mirror.title='Play '+songs[mirrorIndex].title;
+     get('otherName').textContent=' · '+songs[mirrorIndex].title;
+     mirror.setAttribute('aria-label','Play mirror track '+pad(mirrorIndex+1)+' · '+songs[mirrorIndex].title);
+     get('center').hidden=i!==mirrorIndex;
+   }
+   const focus=list.contains(document.activeElement);
+   list.replaceChildren();
+   for(let step=1;step<=Math.min(5,n-1);step++){
+     const raw=i+step*dir;
+     if(!loop&&raw>=n)break;
+     const j=(raw+n)%n,s=songs[j];
+     const b=document.createElement('button'),img=new Image(),text=document.createElement('span'),number=document.createElement('small'),name=document.createElement('b');
+     b.className='song';b.type='button';b.title=s.title;b.setAttribute('aria-label','Play '+pad(j+1)+' · '+s.title);
+     img.alt='';img.src=s.art;
+     number.textContent=pad(j+1);name.textContent=s.title;
+     text.append(number,name);b.append(img,text);b.onclick=()=>jump(j);list.append(b);
+   }
+   list.scrollLeft=0;
+   list.hidden=!list.childElementCount;
+   get('flightTitle').textContent=list.hidden?'End of album':!auto?'Coming tracks':dir<0?'Up next · Reverse':'Up next';
+   if(focus)(list.firstElementChild||get('auto')).focus({preventScroll:true});
+ }
+ mirror.onclick=()=>jump(mirrorIndex);
+ function inspect(){
+   get('largeArt').src=art.src;get('largeArt').alt=art.alt;room.showModal();
+ }
+ get('inspect').onclick=inspect;art.onclick=inspect;
+ room.onclick=()=>room.close();
+ const observer=new MutationObserver(refresh);
+ observer.observe(get('number'),{childList:true});
+ for(const id of ['loop','reverse','auto'])observer.observe(get(id),{attributes:true,attributeFilter:['aria-pressed']});
+ for(const event of ['timeupdate','loadedmetadata','seeked'])audio.addEventListener(event,progress);
+ get('seek').addEventListener('input',progress);
+ function motion(){document.body.classList.toggle('running',!audio.paused&&!document.hidden&&!audio.ended)}
+ for(const event of ['playing','pause','ended','emptied'])audio.addEventListener(event,motion);
+ document.addEventListener('visibilitychange',motion);
+ refresh();
+});
+
+</script>
 </body>
 </html>
