@@ -193,3 +193,277 @@
 
   if (!customElements.get('jann-nav')) customElements.define('jann-nav', JannNav);
 })();
+
+// ============================================================
+// AI LIGHTSABER — SOLAS
+// Protocol Gold · Precision intelligence
+//
+// Usage:
+// <ai-lightsaber>
+//     A brief, carefully considered insight.
+// </ai-lightsaber>
+//
+// Add the "open" attribute to start expanded.
+// ============================================================
+
+(() => {
+    if (customElements.get("ai-lightsaber")) return;
+
+    const template = document.createElement("template");
+
+    template.innerHTML = `
+        <style>
+            :host {
+                display: inline;
+                text-align: left;
+            }
+
+            :host([hidden]),
+            [hidden] {
+                display: none !important;
+            }
+
+            button {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                min-height: 36px;
+                margin: 0 3px;
+                padding: 0 12px 0 9px;
+                vertical-align: middle;
+                color: #ffdb8b;
+                background: linear-gradient(
+                    115deg,
+                    #242327,
+                    #0c0c10
+                );
+                border: 1px solid #a88c55;
+                border-radius: 30px;
+                cursor: pointer;
+                font: 600 11px/1 system-ui, sans-serif;
+                letter-spacing: .15em;
+                text-transform: uppercase;
+                touch-action: manipulation;
+                transition:
+                    border-color .25s,
+                    box-shadow .25s;
+            }
+
+            button:focus-visible {
+                outline: 2px solid #51dcd9;
+                outline-offset: 4px;
+            }
+
+            button:hover,
+            :host([open]) button {
+                border-color: #ffdb8b;
+                box-shadow: 0 0 15px #ffb23232;
+            }
+
+            .saber {
+                display: flex;
+                align-items: center;
+                width: 48px;
+                height: 12px;
+            }
+
+            .hilt {
+                width: 14px;
+                height: 6px;
+                border-radius: 2px 0 0 2px;
+                border-left: 2px solid #d3bb8d;
+                border-right: 3px solid #edc16b;
+
+                background:
+                    repeating-linear-gradient(
+                        90deg,
+                        #25252b 0 2px,
+                        transparent 2px 3px
+                    ),
+                    linear-gradient(
+                        #fff,
+                        #606069 55%,
+                        #a1a1ab
+                    );
+            }
+
+            .blade {
+                flex: 1;
+                height: 3px;
+                background: #fffce2;
+                border-radius: 0 4px 4px 0;
+
+                box-shadow:
+                    0 0 2px 1px #ffe390,
+                    0 0 7px 2px #ffa300,
+                    0 0 11px #ff7b00;
+
+                transform-origin: left;
+                transform: scaleX(.66);
+                transition: transform .2s ease-out;
+            }
+
+            button:is(:hover, :focus-visible) .blade,
+            :host([open]) .blade {
+                transform: scaleX(1);
+            }
+
+            .plus {
+                font: 16px/1 system-ui;
+                letter-spacing: 0;
+                transition: transform .2s;
+            }
+
+            :host([open]) .plus {
+                transform: rotate(45deg);
+            }
+
+            #insight {
+                display: block;
+                position: relative;
+                box-sizing: border-box;
+                max-width: 58ch;
+                margin: 12px 0 18px;
+                padding: 16px 20px;
+
+                background: linear-gradient(
+                    105deg,
+                    #241f17,
+                    #101013 80%
+                );
+
+                border-radius: 2px 12px 12px 2px;
+                color: #fff5e0;
+                font: 400 17px/1.55 system-ui, sans-serif;
+                letter-spacing: normal;
+                text-transform: none;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            #insight::before {
+                content: "";
+                position: absolute;
+                inset: 3px auto 3px 0;
+                width: 2px;
+                background: #fff9cb;
+                border-radius: 2px;
+                transform-origin: top;
+
+                box-shadow:
+                    0 0 4px #ffce5c,
+                    0 0 14px #ff9d00;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                #insight::before {
+                    animation: ignite .24s ease-out;
+                }
+
+                @keyframes ignite {
+                    from {
+                        transform: scaleY(0);
+                    }
+
+                    to {
+                        transform: scaleY(1);
+                    }
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .blade,
+                .plus,
+                button {
+                    transition: none;
+                }
+            }
+
+            @media (pointer: coarse) {
+                button {
+                    min-height: 44px;
+                }
+            }
+
+            @media (forced-colors: active) {
+                #insight {
+                    border-left: 2px solid CanvasText;
+                }
+            }
+        </style>
+
+        <button
+            type="button"
+            aria-label="Solas AI insight"
+            aria-controls="insight"
+            aria-expanded="false"
+        >
+            <span class="saber" aria-hidden="true">
+                <span class="hilt"></span>
+                <span class="blade"></span>
+            </span>
+
+            Solas
+
+            <span class="plus" aria-hidden="true">+</span>
+        </button>
+
+        <span
+            id="insight"
+            role="note"
+            aria-label="Solas AI insight"
+            hidden
+        >
+            <slot></slot>
+        </span>
+    `;
+
+    class AILightsaber extends HTMLElement {
+
+        static get observedAttributes() {
+            return ["open"];
+        }
+
+        constructor() {
+            super();
+
+            const root = this.attachShadow({
+                mode: "open"
+            });
+
+            root.append(template.content.cloneNode(true));
+
+            const button = root.querySelector("button");
+
+            button.addEventListener("click", () => {
+                this.toggleAttribute("open");
+            });
+
+            root.addEventListener("keydown", (event) => {
+                if (
+                    event.key === "Escape" &&
+                    this.hasAttribute("open")
+                ) {
+                    event.stopPropagation();
+                    this.removeAttribute("open");
+                    button.focus();
+                }
+            });
+        }
+
+        attributeChangedCallback() {
+            const expanded = this.hasAttribute("open");
+
+            this.shadowRoot
+                .querySelector("button")
+                .setAttribute("aria-expanded", String(expanded));
+
+            this.shadowRoot
+                .getElementById("insight")
+                .hidden = !expanded;
+        }
+    }
+
+    customElements.define("ai-lightsaber", AILightsaber);
+
+})();
