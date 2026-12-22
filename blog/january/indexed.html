@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="neo">Jannuary</title>
+    <title id="neo">January · Max Jann’s Blog</title>
+    <link rel="preload" as="image" href="/static/img/tr.jpg">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200&display=swap" rel="stylesheet">
@@ -1128,33 +1129,291 @@ a.load-blog-player {
     text-decoration: underline; text-underline-offset: .2em;
 }
 a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac879; }
+ai-shield {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid #d8b562;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #141318;
+  color: #f4ead5;
+  line-height: 1.6;
+}
+
+ai-shield > .shield-label {
+  margin: 0;
+  color: #e7c779;
+  font: 700 0.78rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+ai-shield > details > summary {
+  width: fit-content;
+  color: #f0ce83;
+  cursor: pointer;
+  font: 600 0.9rem/1.5 system-ui, sans-serif;
+}
+
+ai-shield > details > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Put the reading control below Solas's note in the shielded view. */
+ai-shield > details {
+  order: 1;
+}
+
+ai-shield > details:not([open]) .shield-close,
+ai-shield > details[open] .shield-open,
+ai-shield > details[open] + .shield-note {
+  display: none;
+}
+
+ai-shield > .shield-note > :first-child {
+  margin-block-start: 0;
+}
+
+ai-shield > .shield-note > :last-child {
+  margin-block-end: 0;
+}/* Delta Halo navigation */
+#nav.flight {
+  --cut:polygon(0 15px,15px 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,0 calc(100% - 15px));
+  display:none;
+  width:min(96%,1500px);
+  margin:16px auto 0;
+  cursor:auto;
+  filter:drop-shadow(0 7px 16px #01081c66);
+  background:transparent;
+}
+@media (min-width:901px) and (hover:hover) and (pointer:fine), (min-width:1367px) {
+  #nav.flight {display:block;visibility:visible}
+}
+#nav.flight *{box-sizing:border-box}
+.flight .rail {
+  position:relative;isolation:isolate;padding:8px clamp(12px,1.4vw,22px);
+  display:grid;align-items:center;grid-template-columns:1fr 14fr;column-gap:1%;
+  clip-path:var(--cut);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.flight .rail:before,.flight .rail:after {content:"";position:absolute;pointer-events:none}
+.flight .rail:before {
+  z-index:-1;inset:0;clip-path:var(--cut);
+  background:linear-gradient(110deg,#111c32cb,#0c1a2f94 50%,#071426bf);
+  box-shadow:inset 0 0 24px #4dceff14;
+}
+.flight .rail:after {
+  inset:0;clip-path:var(--cut);
+  background:linear-gradient(90deg,#ffda8c,transparent 16%,#71dcff90 45%,#dbfbff 50%,#71dcff90 55%,transparent 84%,#69daff) top/100% 1px no-repeat,
+    linear-gradient(90deg,#84dfff,transparent 30%,#6896bc55 70%,#82dfff) bottom/100% 1px no-repeat,
+    linear-gradient(135deg,#83ecff 12px,transparent 12px) top left/24px 24px no-repeat,
+    linear-gradient(315deg,#83ecff 12px,transparent 12px) bottom right/24px 24px no-repeat,
+    repeating-linear-gradient(115deg,#96eaff96 0 2px,transparent 2px 6px) center top/58px 4px no-repeat;
+}
+.flight .routes {display:grid;grid-template-columns:1.2fr repeat(6,1fr) 1fr 1.25fr repeat(5,1fr);gap:2px}
+#nav.flight :is(a,[aria-current]){
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:62px;gap:6px;border:1px solid transparent;border-radius:5px;
+  color:#e1effb;font:500 clamp(12px,1.03vw,16px)/1.2 system-ui,sans-serif;
+  letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  transition:color .2s,background-color .2s,border-color .2s;
+}
+#nav.flight a{cursor:pointer}
+.flight svg{display:block;fill:none;width:22px;height:22px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;color:#85daf9;transition:transform .2s}
+#nav.flight .insignia{border-radius:0;border-right-color:#95cbe041;padding-right:12%}
+.flight .insignia svg{width:clamp(42px,4vw,60px);height:auto;color:#ffd380;filter:drop-shadow(0 0 7px #ffca602e)}
+#nav.flight [aria-current] {background:linear-gradient(#ecb94e06,#f6bd5024);color:#ffda93;border-color:#efbe6659}
+.flight [aria-current] svg{color:inherit}
+.flight .routes>*:after{content:"";position:absolute;bottom:-1px;width:42%;height:2px;background:currentColor;box-shadow:0 0 9px currentColor;transform:scaleX(0);transition:transform .2s}
+.flight .routes :is([aria-current],a:hover,a:focus-visible):after{transform:scaleX(1)}
+#nav.flight a:is(:hover,:focus-visible){color:#b3f3ff;background-color:#49d6ff16;border-color:#91f0ff66}
+#nav.flight a:focus-visible{outline:2px solid #c4f5ff;outline-offset:1px}
+.flight a:is(:hover,:focus-visible) svg{transform:translateY(-2px);filter:drop-shadow(0 0 5px #5bdfff91)}
+#rapper-new .portal{display:block;width:fit-content;margin:0 auto;cursor:pointer}
+#rapper-new .portal span{font:inherit;color:inherit}
+#rapper-new .portal .destination,#rapper-new .portal:is(:hover,:focus-visible) .origin{display:none}
+#rapper-new .portal:is(:hover,:focus-visible) .destination{display:inline;color:#b7f1ff;text-shadow:0 0 16px #42d7ff8a}
+@media(max-width:1100px){
+  .flight .rail{grid-template-columns:56px 1fr;column-gap:4px;padding-inline:9px}
+  .flight .routes{gap:0}
+}
+@media(prefers-reduced-motion:reduce){#nav.flight *{transition:none!important}}
+/* January / Delta Halo */
+:root{--ice:#b7f4ff;--sun:#ffe2a2;--panel:rgba(6,31,63,.84)}
+html{background:#16436a;scroll-padding-top:22px}
+body{background:none;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(#0c396269,#13224733 45%,#05184370),url('/static/img/tr.jpg') center 58% /cover no-repeat}
+#rapper-new,#rapper-new *{box-sizing:border-box}
+#rapper-new{width:min(1150px,90%);margin:auto;padding-bottom:38px}
+#rapper-new a:hover{cursor:pointer}
+#rapper-new :focus-visible{outline:3px solid #f4ba45;outline-offset:4px}
+#heading{margin:20px 0 28px;padding:0;background:transparent;text-align:left}
+#heading .skyline{
+  isolation:isolate;position:relative;overflow:hidden;min-height:clamp(300px,26vw,365px);display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;padding:32px 5%;border-radius:24px 24px 0 0;background:linear-gradient(115deg,#082954,#14648a);
+  border:1px solid #ffffff59;border-bottom:none
+}
+.skyline:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/static/img/tr.jpg') right 23% / 56% auto no-repeat;mask-image:linear-gradient(90deg,transparent 44%,#000 60%)}
+.skyline:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#051b3e80 0%,transparent 70%),linear-gradient(0deg,#08193470,transparent 24%)}
+#heading .portal{margin:0}
+#heading .portal h1,#rapper-new>.royal h1{display:flex;align-items:center;gap:13px;color:var(--sun);margin:0;font:650 13px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.25em}
+.portal h1:before{content:"";width:31px;height:1px;background:currentColor}
+#heading .month-name{font:italic clamp(78px,8vw,118px)/1.17 Georgia,serif;letter-spacing:-.065em;color:#fffafa;margin:2px 0 24px;text-shadow:0 4px 22px #02255059}
+#heading .years{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#heading .years a{font:550 14px/1.5 system-ui,sans-serif;color:#e4faff;border:1px solid #ade5ff47;padding:6px 11px;border-radius:6px;background:#082e5082}
+#heading .years a:hover{color:#092040;background:#bcf2ff}
+.months,#rapper-new>.royal{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-evenly;gap:4px;background:var(--panel);padding:12px 10px;border:1px solid #98f5ff69;border-radius:0 0 19px 19px;box-shadow:0 12px 25px #071c422e;backdrop-filter:blur(14px)}
+#heading .month,.royal .month,.months .here{display:block;padding:6px 7px;font:500 clamp(13px,1.04vw,16px)/1.5 system-ui,sans-serif;text-align:center;color:#d9f6ff;border-radius:6px}
+.months .here{color:var(--sun);box-shadow:inset 0 -2px #ffcf76;background:#eec06a14}
+#heading .month:hover,.royal .month:hover{background:#a3e8ff23}
+@keyframes elam{0%,100%{color:#e4fcff}30%{color:#ffe0a7}65%{color:#9cdfff}85%{color:#e3caff}}
+#rapper-new>.royal{border-radius:18px}
+.royal .portal{width:100%;padding:10px}
+.royal h1{justify-content:center}
+.royal h1:after{content:"";width:31px;height:1px;background:currentColor}
+/* Each entry keeps its own palette. */
+#blog>div{
+  --ink:#f3f5ff;--accent:#ffdc98;--link:#b8edff;--tint:#aea2ff18;--rim:#bad8ff69;
+  --start:#213b96f7;--end:#11295afa;
+  position:relative;display:flow-root;float:none;clear:both;max-width:none;width:100%;margin:0 auto clamp(24px,3vw,42px);
+  border-radius:23px;background:linear-gradient(130deg,var(--start),var(--end));color:var(--ink);
+  border:1px solid var(--rim);box-shadow:0 14px 42px #03183246,inset 0 1px #ffffff1f;
+  padding:clamp(26px,4vw,58px) clamp(28px,5vw,74px);
+  font:400 clamp(17px,1.33vw,20px)/1.73 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere
+}
+#blog>div:is(.post2advanced,.dark){--start:#401d48f7;--end:#180f27fa;--link:#ffe1a9;--accent:#ffc6ed;--tint:#edaae914}
+#blog>div.dark3{--start:#06555cf7;--end:#062f44fa}
+#blog>div.post2{--start:#841f42fa;--end:#421227fa}
+#blog>div.post4advanced{--start:#403eaff9;--end:#1b224efa}
+#blog>div:is(.whitepost,.whitegold,.rainbowpost){--start:#fdfffff5;--end:#d2edfff5;--ink:#102e51;--link:#005593;--accent:#166298;--rim:#ffffffbf;--tint:#348fe318}
+#blog>div.whitegold:nth-child(even){--end:#fff1d3fa;--accent:#825416}
+#blog>div :is(p,b,i,a,em,strong,span,li,ol,ul,small,blockquote){font-size:inherit;font-family:inherit;line-height:inherit}
+#blog>div :is(h2,h3,h4,h5){color:var(--ink);text-align:left;background:none;letter-spacing:-.035em;margin:0 auto 24px;font:400 clamp(32px,3.6vw,54px)/1.12 Georgia,serif;text-wrap:balance}
+#blog>div :is(h4,h5){font-size:1.42em;margin:26px 0 14px;color:var(--accent)}
+#blog>div h3{font:600 14px/1.5 ui-monospace,monospace;letter-spacing:.09em;margin:20px 0 0;text-align:right;padding:12px 0 0;border-top:1px solid var(--rim);color:var(--accent);clear:both}
+#blog>div h3:not(:last-child){margin:12px 0 18px;border:none;padding:0}
+#blog>div p{color:inherit;background:none;margin:0 auto 1.1em;padding:0;display:block;float:none;max-width:78ch;border:0;border-radius:0;text-align:left}
+#blog>div>p:nth-of-type(5n+1),#blog>div p.profound{
+  background:var(--tint);padding:.88em 1.12em;border-radius:5px 20px 20px;display:flow-root
+}
+#blog>div p.profound{font-style:italic;border-inline-start:2px solid var(--accent)}
+#blog>div p:empty{display:none}
+#blog>div :is(ol,ul){padding:1em 1.3em 1em 2.4em;margin:1em auto;max-width:78ch;background:var(--tint);color:inherit;border-radius:16px}
+#blog>div li{padding:.16em 0;color:inherit}
+#blog>div a:not(.load-blog-player){color:var(--link);padding:0;background:none;text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:1px}
+#blog>div a:hover{font-weight:inherit;color:var(--accent)}
+#blog :is(img,iframe,video,audio){max-width:100%}
+#blog img{height:auto;object-fit:contain;border-radius:14px}
+#blog img:is([class*="float"],.pic){float:left;width:auto;max-width:42%;max-height:530px;margin:0 26px 18px 0;padding:0}
+#blog>div:nth-child(even) img[class*="float"]{float:right;margin:0 0 18px 26px}
+#blog img.picfloatsmall{max-width:28%}
+#blog img.picfloatverysmall{max-width:18%}
+#blog .vid,#blog .vidbit{float:left;width:49%;height:auto;margin:0 24px 18px 0;padding:0;max-width:100%}
+#blog .vid+.vid{float:none;display:flow-root;width:auto;margin:0 0 18px}
+#blog iframe{border-radius:12px;display:block}
+#blog a.load-blog-player{font:600 16px/1.5 system-ui,sans-serif;border-radius:12px;color:#deefff;background:linear-gradient(130deg,#102347ee,#14142bee);border:1px solid #96d8ff75;gap:12px;text-decoration:none}
+#blog a.load-blog-player:before{content:"▶";font-size:14px;color:var(--sun)}
+#blog a.load-blog-player:hover{color:var(--sun);border-color:var(--sun)}
+/* Opening note and player */
+#blog>.whitepost{display:grid;grid-template-columns:1fr auto;gap:14px 36px;align-items:center;padding-block:clamp(26px,3.1vw,46px)}
+#blog>.whitepost h2{margin:0;grid-area:1/1}
+#blog>.whitepost p:first-of-type{grid-area:2/1;margin:0;max-width:58ch;padding:0;background:none}
+#blog>.whitepost h3{grid-column:1/-1;margin:4px 0 0;border-color:#17386530}
+#audioPlayer{grid-area:1/2/3/3;margin:0}
+#playButton{display:flex;align-items:center;gap:12px;color:#123354;border:1px solid #8ab6d0;border-radius:40px;overflow:hidden;background:#fff9;font:650 15px system-ui,sans-serif;padding:10px 18px 10px 10px}
+#playButton:after{inset:auto 0 0;height:3px}
+#playButton:before{content:"▶";background:#123354;color:#cff5ff;font:14px/36px system-ui;width:36px;border-radius:50%}
+#playButton[aria-pressed=true]:before{content:"Ⅱ"}
+#playButton:hover{background:#fff}
+#blog>.boards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#blog>.boards :is(h2,h3){grid-column:1/-1;width:100%;margin:0}
+#blog>.boards .load-blog-player{background:repeating-conic-gradient(#ffffff09 0 25%,transparent 0 50%) center/58px 58px,#101c44;position:relative;text-align:center}
+#blog>.boards .load-blog-player:before{content:"♞";font-size:32px}
+#blog>.boards .load-blog-player:after{content:attr(data-game);font:500 12px monospace;color:#a3dfff}
+/* Context notes are independent of the post colors. */
+#blog ai-shield{clear:both;--ink:#f3f8ff;--tint:#91d7ff10;--link:#bdeeff;--accent:#f9d78a;background:#081832f7;color:var(--ink);border:1px solid #8edfff4d;border-inline-start:3px solid #85dcff;border-radius:5px 18px 18px 18px;font:400 17px/1.65 system-ui,sans-serif;margin:22px auto;padding:20px 24px;gap:10px;max-width:81ch}
+#blog ai-shield .shield-label{font:700 12px/1.5 system-ui,sans-serif;color:var(--ice);letter-spacing:.13em;text-transform:uppercase}
+#blog ai-shield :is(.shield-note,details){font:inherit}
+#blog ai-shield summary{font:600 15px/1.5 system-ui,sans-serif;color:#ffdd9f}
+#blog ai-shield details[open] summary{margin-bottom:16px}
+#blog ai-shield p:last-child{margin-bottom:0}
+@media(max-width:1040px){
+  .months,.royal{display:grid!important;grid-template-columns:repeat(6,1fr)}
+  .royal .portal{grid-column:1/-1}
+  #heading .month-name{font-size:76px}
+  .skyline:before{background-size:61% auto;mask-image:linear-gradient(90deg,transparent 39%,#000 60%)}
+}
+@media(max-width:760px){
+  #rapper-new{width:94%}
+  #heading{margin:10px 0 20px}
+  #heading .skyline{min-height:0;padding:clamp(165px,48vw,260px) 20px 18px;align-items:center;text-align:center}
+  .skyline:before{background-size:cover;background-position:center 23%;mask-image:none}
+  .skyline:after{background:linear-gradient(0deg,#062448 0%,#08274dcf 24%,transparent 58%)}
+  #heading .portal h1:after{content:"";width:31px;height:1px;background:currentColor}
+  #heading .month-name{font-size:clamp(54px,13vw,70px);margin:0 0 12px}
+  #heading .years a{padding:6px 9px;font-size:13px}
+  .months,.royal{grid-template-columns:repeat(4,1fr);gap:3px;padding:10px 5px}
+  #heading .month,.royal .month,.months .here{font-size:13px;padding:7px 0}
+  #blog>div{padding:24px 20px;border-radius:18px}
+  #blog>.whitepost,#blog>.boards{display:block}
+  #blog>.whitepost h2,#blog>.boards h2{margin-bottom:14px}
+  #blog>.whitepost h3,#blog>.boards h3{margin-top:16px}
+  #audioPlayer{margin-top:18px}
+  #blog>.boards :is(.load-blog-player,iframe){margin-bottom:14px}
+  #blog img:is([class*="float"],.pic),#blog>div:nth-child(even) img[class*="float"]{float:none;display:block;margin:0 auto 20px;max-width:100%;max-height:470px}
+  #blog .vid,#blog .vidbit,#blog .vid+.vid{width:100%;float:none;margin:0 0 18px}
+  #blog .vid iframe[src*="youtube"]{height:auto;aspect-ratio:16/9}
+  #blog ai-shield{padding:16px;font-size:16px}
+}
+@media(max-width:365px){.months,.royal{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){#heading .month,#playButton:after{animation:none}}
 </style>
 </head>
-<div id="nav">
-    <div class="option"><a href="/ali3n/">DJ Aliens</a></div>
-    <div class="option"><span class="current">Blog</span></div>
-    <div class="option"><a href="/story.html">Story</a></div>
-    <div class="option"><a href="/chess.html">Chess</a></div>
-    <div class="option"><a href="/articles.html">Articles</a></div>
-    <div class="option"><a href="/shop.html">Shop</a></div>
-    <div class="option"><a href="/welcome.html">Welcome</a></div>
-    <div class="option"><a href="/music.html">Music</a></div>
-    <div class="option"><a href="/education.html">Education</a></div>
-    <div class="option"><a href="/poem.html">Poem</a></div>
-    <div class="option"><a href="/home.html">Reviews</a></div>
-    <div class="option"><a href="/videos.html">Videos</a></div>
-    <div class="option"><a href="/art.html">Art</a></div>
-    <div class="option"><a href="/game.html">Games</a></div>
-</div>
 <body>
-    
-    <div id="rapper-new">
-        <div id="mobileheading">
-            <a href="/index.html"><span id="wonderful">Back</span></a>
+<nav id="nav" class="flight" aria-label="Main navigation">
+    <div class="rail">
+        <a class="insignia" href="/index.html" aria-label="Max Jann home">
+            <svg viewBox="0 0 60 50" aria-hidden="true">
+                <path stroke-width="2.5" d="M3 45 25 5l22 40Z"/>
+                <ellipse cx="37" cy="21" rx="19" ry="6.7" transform="rotate(-9 37 21)"/>
+                <path stroke="#ffebba" stroke-width="2.5" d="m30 14 4 7"/>
+            </svg>
+        </a>
+        <div class="routes">
+            <a href="/ali3n/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12v1m4-6v11m5-15v18m5-14v10m4-7v4"/></svg>DJ Aliens</a>
+            <span aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h12v18H4zM8 7h5M8 11h4m7-6h2v13l-1 2-1-2z"/></svg>Blog</span>
+            <a href="/story.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Story</a>
+            <a href="/chess.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h15v2H4zM6 17c0-5 7-5 6-9l-5 3-3-2 5-5V2l4 2q6 1 6 13ZM10 7h.3"/></svg>Chess</a>
+            <a href="/shop.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3ZM9 10V6a3 3 0 0 1 6 0v4"/></svg>Shop</a>
+            <a href="/articles.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 7h6M9 11h6M9 15h4"/></svg>Articles</a>
+            <a href="/welcome.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h16v17M2 21h20M9 20V6l7 2v12M13 14h.1"/></svg>Welcome</a>
+            <a href="/music.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v11M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M20 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0"/></svg>Music</a>
+            <a href="/education.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>Education</a>
+            <a href="/poem.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v15H6a2 2 0 0 0 0 4h13M4 20V5a2 2 0 0 1 2-2M9 3v9l2-2 2 2V3"/></svg>Poem</a>
+            <a href="/home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>Reviews</a>
+            <a href="/videos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM10 9l5 3-5 3z"/></svg>Videos</a>
+            <a href="/art.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c4 0-2-6 4-6 8 0 6-12-4-12ZM7 11h.6M10 7h.6M15 8h.6M6 15h.6"/></svg>Art</a>
+            <a href="/game.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 0l-2-2H9l-2 2q-5 5-5 0l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.4m2-2h.4"/></svg>Games</a>
         </div>
-        <div id="heading" class="post3">
-            <a href="/blog/may/" onmouseover="april()" onmouseout="blog()" ><h1 id="switch">Blog</h1></a>
-            <p>JANUARY</p>
+    </div>
+</nav>
+    <div id="rapper-new">
+        <header id="heading">
+            <div class="skyline">
+                <a class="portal" href="/index.html" aria-label="Blog · Teleport home"><h1><span class="origin">Blog</span><span class="destination">Teleport</span></h1></a>
+                <div class="month-name">January</div>
+                <nav class="years" aria-label="Jump to a year">
+                    <a href="#year-2026">2026</a>
+                    <a href="#year-2025">2025</a>
+                    <a href="#year-2024">2024</a>
+                    <a href="#year-2022">2022</a>
+                    <a href="#year-2021">2021</a>
+                </nav>
+            </div>
+            <nav class="months" aria-label="Blog months">
+            <span class="here" aria-current="page">January</span>
             <a href="/blog/february/" class="month">February</a>
             <a href="/blog/march/" class="month">March</a>
             <a href="/blog/april/" class="month">April</a>
@@ -1167,13 +1426,14 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
             <a href="/blog/november/" class="month">November</a>
             <a href="/blog/december/" class="month">December</a>
 
-        </div>
+            </nav>
+        </header>
         <div id="blog">
             
             <div class="whitepost">
                 <h2>I might be wrong</h2>
                 <p>
-                    For the record, I may be wrong about everything I say in this blog.  I'm just a guy trying to make <a target="_blank" href="/videos.html">sense of the world</a>.
+                    For the record, I may be wrong about everything I say in this blog.  I'm just a guy trying to make <a target="_blank" rel="noopener" href="/videos.html">sense of the world</a>.
                 </p>
                 
                 <div id="audioPlayer" class="audio-player">
@@ -1187,13 +1447,13 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <h3>1.3.22</h3>
                 
             </div>
-            <div class="post1advanced">
+            <div id="year-2026" class="post1advanced boards">
                 <h2>Chess</h2>
-                <a class="load-blog-player" style="--player-height:150px" href="https://www.chess.com/emboard?id=14500087">Open chess board</a><template><iframe id="14500087" allowtransparency="true" frameborder="0" style="width:100%;border:none;" src="https://www.chess.com/emboard?id=14500087"></iframe></template><script nonce="chesscom-diagram">window.addEventListener("message",e=>{e['data']&&"14500087"===e['data']['id']&&document.getElementById(`${e['data']['id']}`)&&(document.getElementById(`${e['data']['id']}`).style.height=`${e['data']['frameHeight']+37}px`)});</script>
+                <a class="load-blog-player" data-game="01" aria-label="Open chess board 01" style="--player-height:150px" href="https://www.chess.com/emboard?id=14500087">Open chess board</a><template><iframe id="14500087" allowtransparency="true" frameborder="0" style="width:100%;border:none;" src="https://www.chess.com/emboard?id=14500087"></iframe></template><script nonce="chesscom-diagram">window.addEventListener("message",e=>{e['data']&&"14500087"===e['data']['id']&&document.getElementById(`${e['data']['id']}`)&&(document.getElementById(`${e['data']['id']}`).style.height=`${e['data']['frameHeight']+37}px`)});</script>
                 <!-- <p>
                     A nice game with Black
                 </p> -->
-                <a class="load-blog-player" style="--player-height:150px" href="https://www.chess.com/emboard?id=14500105">Open chess board</a><template><iframe id="14500105" allowtransparency="true" frameborder="0" style="width:100%;border:none;" src="https://www.chess.com/emboard?id=14500105"></iframe></template><script nonce="chesscom-diagram">window.addEventListener("message",e=>{e['data']&&"14500105"===e['data']['id']&&document.getElementById(`${e['data']['id']}`)&&(document.getElementById(`${e['data']['id']}`).style.height=`${e['data']['frameHeight']+37}px`)});</script>
+                <a class="load-blog-player" data-game="02" aria-label="Open chess board 02" style="--player-height:150px" href="https://www.chess.com/emboard?id=14500105">Open chess board</a><template><iframe id="14500105" allowtransparency="true" frameborder="0" style="width:100%;border:none;" src="https://www.chess.com/emboard?id=14500105"></iframe></template><script nonce="chesscom-diagram">window.addEventListener("message",e=>{e['data']&&"14500105"===e['data']['id']&&document.getElementById(`${e['data']['id']}`)&&(document.getElementById(`${e['data']['id']}`).style.height=`${e['data']['frameHeight']+37}px`)});</script>
                 <!-- <p>
                     A nice game with White
                 </p> -->
@@ -1236,7 +1496,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 </p>
                 <h3>1.29.26</h3>
             </div>
-            <div class="whitegold">
+            <div id="year-2025" class="whitegold">
                 <h2>2025</h2>
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:315px" href="https://www.youtube.com/watch?v=GL-ZoNhUFmc">Open YouTube player</a><template><iframe width="100%" height="315" src="https://www.youtube.com/embed/GL-ZoNhUFmc?si=zEiMSr_yemFEOl0u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
@@ -1250,7 +1510,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 </p>
                 <h3>1.10.25</h3>
             </div>
-            <div class="rainbowpost">
+            <div id="year-2024" class="rainbowpost">
                 <img class="pic" src="/static/img/tr.jpg" alt="perfectpyramid">
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:315px" href="https://www.youtube.com/watch?v=MoN9ql6Yymw">Open YouTube player</a><template><iframe width="100%" height="315" src="https://www.youtube.com/embed/MoN9ql6Yymw?si=3YDnPzJ0-TexaPQ4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></template>
@@ -1260,37 +1520,37 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 </p>
                 <p>
                     I got it to work!
-                    <a target="_blank" href="/mewthree.html">Click h3re</a> - 1.31.24
+                    <a target="_blank" rel="noopener" href="/mewthree.html">Click h3re</a> - 1.31.24
                 </p>
-                <a target="_blank" href="https://youtu.be/fSFS50W7WJY?si=LsPK-NmhIW_bP5cS">
+                <a target="_blank" rel="noopener" href="https://youtu.be/fSFS50W7WJY?si=LsPK-NmhIW_bP5cS">
                     <img src="/static/img/aurorafilm.png" alt="film">
                 </a>
 
                 <img class="picfloat" src="/static/img/Aurora and Tigon.png" alt="aurora">
                 <p>
-                    Also, I wrote a screenplay with A.I. today on <a target="_blank" href="/rainbow.html">/rainbow</a>
+                    Also, I wrote a screenplay with A.I. today on <a target="_blank" rel="noopener" href="/rainbow.html">/rainbow</a>
                 </p>
                 <h3>1.17.24</h3>
             </div>
             <div class="post1advanced">
                 <h2>Pokedex App with Chat GPT Plus!</h2>
-                <a target="_blank" href="/art.html">
+                <a target="_blank" rel="noopener" href="/art.html">
                     <img class="pic" src="/static/img/butterflyman.png" alt="butterflyman">
                 </a>
-                <a target="_blank" href="/mewthree.html">
+                <a target="_blank" rel="noopener" href="/mewthree.html">
                     <img src="/static/img/dex.png" alt="pokemon">
                 </a>
                 <p>
-                    I've spent the past couple of days coding a <a target="_blank" href="/mewthree.html">Pokedex</a> app using an API.  Chat GPT plus has been helping me.  Eventually I want the app to use chatGPT to generate a dynamic intelligent summary of your pokemon team of 6 starters.  I might also generate an A.I. image of your team battling an opponent. 
+                    I've spent the past couple of days coding a <a target="_blank" rel="noopener" href="/mewthree.html">Pokedex</a> app using an API.  Chat GPT plus has been helping me.  Eventually I want the app to use chatGPT to generate a dynamic intelligent summary of your pokemon team of 6 starters.  I might also generate an A.I. image of your team battling an opponent. 
                 </p>
                 <p>
                     Ultimately, I'm doing this so I can get better with APIs and ChatGPT until I can create my own CustomGPT called MaxGPT to power this website with my own artificial intelligence.  
                 </p>
                 <p>
-                    I could also eventually do another iteration of my <a target="_blank" href="/ali3n/">DJ Aliens</a> app and make it so ChatGPT's brain analyzes the user's music and sorts them into masculine and feminine and shuffles them depending on which dj you want.  A.I. and managing user input and both crucial steps to bringing my apps into the next generation.
+                    I could also eventually do another iteration of my <a target="_blank" rel="noopener" href="/ali3n/">DJ Aliens</a> app and make it so ChatGPT's brain analyzes the user's music and sorts them into masculine and feminine and shuffles them depending on which dj you want.  A.I. and managing user input and both crucial steps to bringing my apps into the next generation.
                 </p>
                 <h3>1.15.24</h3>
-                <a target="_blank" href="/mewthree.html">
+                <a target="_blank" rel="noopener" href="/mewthree.html">
                     <h3>1.31.24 Update ==  Mewthree!!!!  I got a.i. to work!</h3>
                 </a>
             </div>
@@ -1311,12 +1571,12 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;"> <a class="load-blog-player" style="--player-height:100%;position:absolute;inset:0" href="https://www.dailymotion.com/video/x1tyfbr">Open Dailymotion player</a><template><iframe style="width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden" frameborder="0" type="text/html" src="https://www.dailymotion.com/embed/video/x1tyfbr" width="100%" height="100%" allowfullscreen > </iframe></template> </div>
                 </div>
                 <p>
-                    This was the first video where I heard Jonathan Adampants.  Later on I decided I wanted to hear more and discovered his <a target="_blank" href="https://youtu.be/xYT6rRliNjs">full videos</a>.  This is just a provacative montage.  This video is no longer allowed on youtube, so you know it's good.  Enjoy.
+                    This was the first video where I heard Jonathan Adampants.  Later on I decided I wanted to hear more and discovered his <a target="_blank" rel="noopener" href="https://youtu.be/xYT6rRliNjs">full videos</a>.  This is just a provacative montage.  This video is no longer allowed on youtube, so you know it's good.  Enjoy.
                 </p>
                 <p class="profound"> Adampants is still my favorite voice -1.5.22</p>
 
             </div>
-            <div class="post2advanced">
+            <div id="year-2022" class="post2advanced">
                 <h2>Joe Rogan for President</h2>
                 <img class="picfloat" src="/static/img/joejp.jpg" alt="joe">
                 <p>
@@ -1356,9 +1616,18 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/hhpieuf9OILt/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/hhpieuf9OILt/"></iframe></template>
                 </div>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read Max’s interpretation of the label</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     Perfect example of the insanity of masking children when the box of the masks from costco specifically says they don't stop the spread of diseases.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max reads a warning on a box as an answer to a much bigger question about school policy. The post doesn’t identify the product or reproduce its full instructions.</div>
+                </ai-shield>
             </div>
             <div class="post2advanced">
                 <div class="vid">
@@ -1511,18 +1780,32 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     I don't think it'd be possible to write a health blog every day for 2 years and stay over 400 lbs the whole time, for example.  That's my theory and we'll see if it works.
                 </p>
                 <h4>Coding the Metaverse</h4>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the recruitment theory</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
-                    I also want to mention that my <a target="_blank" href="/recruitment.html">"recruitment theory"</a>  is relevant in my life right now.
+                    I also want to mention that my <a target="_blank" rel="noopener" href="/recruitment.html">"recruitment theory"</a>  is relevant in my life right now.
                 </p>
                 <p>
                     The Big 3 of Google, Amazon, and Meta have all attempted to recruit me.  I think it's possible that they don't want me using my code to spread truth.  They would rather me use my code to lock you into a metaverse and get rich off your misery.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max was practicing for a technical interview while wondering why several large companies had contacted him. He offers a theory about their motives here. Only the companies could confirm why they reached out.</div>
+                </ai-shield>
                 <p>
                     Also, Meta mandates vaccinations so it's pretty much dead in the water even if I pass the technical interview which I probably won't be able to because I care more about algorithms I can actually use for my site rather than theoretical ones to pass a test.
                 </p>
                 <p>
-                    I've been practicing.  Obviously I should practice, but if you really wanna know<a target="_blank" href="/recruitment.html"> how this shit works</a>, I'm telling you they're recruiting me specifically to get me to "switch teams" and profit on you instead of helping you for free.
+                    I've been practicing.  Obviously I should practice, but if you really wanna know<a target="_blank" rel="noopener" href="/recruitment.html"> how this shit works</a>, I'm telling you they're recruiting me specifically to get me to "switch teams" and profit on you instead of helping you for free.
                 </p>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the transplant discussion</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     I saw a video today where an unvaccinated man was taken off the the kidney transplant list because of his vacinnation status.  He calls the doctor and the doctor says, "Do you want to move forward [with the vaccination?]"  and the man replies, "I'd rather die of kidney failure."
                 </p>
@@ -1532,6 +1815,10 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     Meta could offer me 200K a year and I would literally say No if it required vaccination.  I'm sorry but NO.  You don't get to decide what is injected into my body.  No one does.  See, my friend gets on me about eating McDonalds but not getting vaccinated.  This demonstrates a lack of understanding of how the body works.  When you inject aluminum, for example, intraveniously it will go mostly to the brain.  However, if you were to eat it, 90+% of it would be not a problem, and it wouldn't cross the blood-brain barrier the way it would if you injected it.  Your body is designed to digest harmful stuff and you have acid in your stomach, etc.  But injecting things into yourself that have mRNA of a virus of a spike protein created in a lab to kill people?  No thanks.  First of all I know the people doing it are evil, secondly even if they weren't evil, the idea that we have the body mapped to the point where we can confidently say how the mRNA Vaccines are going to affect the body is just arrogant to me.  It spits in the face of God who is an infintely more sophisicated designer than we are able to comprehend.  So there's a million perfect things about your body right now that we don't understand.  And don't ever let anyone tell you they have it all mapped out.  They wanna map it out, get rid of the soul, cause they don't have one but you do.  Stay Human.  Stay Frosty.  - Killjoy Out
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">A recorded phone call prompts Max to ask what he would give up to keep control of a medical decision. His response includes claims about children’s deaths that the call cannot establish.</div>
+                </ai-shield>
                 <h3 class="purplespecial">
                     1.23.22
                 </h3>
@@ -1551,15 +1838,24 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
             </div>
             <div class="post2advanced">
                 <h2>Perfect Picture</h2>
-                <a target="_blank" href="https://www.bitchute.com/video/Cb49VGt66wQr/">
+                <a target="_blank" rel="noopener" href="https://www.bitchute.com/video/Cb49VGt66wQr/">
                     <img class="picfloat" src="/static/img/portugal.jpg" alt="portugal">
                 </a>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read Max’s reading of the graph</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     I've been waiting to find a graph like this.  See there was a point of time where covid was allegedly out there but no one was vaccinated yet.  This should theoretically be the deadliest time.  But then, after the heroic vaccines are mass-injected into the populations, then the covid deaths get real.  I would argue all those Covid death increases are actually just people dying from the vaccine.  Because the symptoms are basically the same because you have the same spike protein involved.
                 </p>
                 <p>
                     They cover-up the increase in vaccine deaths by pretending people are dropping due to Covid.  The hospitals are not overwhelmed with unvaccinated people.  That doesn't make any sense mathematically as 70% of the world is fully vaccinated.  The hospitals are now filling up with fully vaccinated people, sometimes 90% of the hospital patients are fully vaccinated because the vaccine rips apart the immune system and causes problems in the heart and brain.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max sees a pattern in the timing of two events in Portugal. The chart alone cannot establish what caused the deaths or support the allegation of a cover-up.</div>
+                </ai-shield>
                 <h3>1.23.22</h3>
             </div>
             <div class="post">
@@ -1570,23 +1866,50 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/TBRLUGMeBL4/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/TBRLUGMeBL4/"></iframe></template>
                 </div>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the account of an injury</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     Here's a poor gentleman trying to get justice for his lack of informed consent and his debilitating injuries from the vaccine and the 10 people he saw per day as a pharmacist who were also vaccine-injured.  He also mentions how it's a religion now and he's not allowed to question the side-effects and no doctor has the balls to tell him what's wrong with him when his foot is paralyzed by the vaccines effects.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max is moved by a pharmacist’s account. The numbers in this passage come from the speaker’s recollection, with no records linked here to check them against.</div>
+                </ai-shield>
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/wNNUYZbE8Fie/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/wNNUYZbE8Fie/"></iframe></template>
                 </div>
                 <h3>1.23.22</h3>
                 
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the family’s account</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <h4>
                     Unfortunately, He's another story of a healthy young boy dying shortly after the vaccine and the coroner said his death cause is unaccertained.  However the parents got a second opinion from a pathologist who has to remain anonymous for fear of losing his job but that pathologist said the vaccine did kill the boy.
                 </h4>
+                        </div>
+                    </details>
+                    <div class="shield-note">This passage discusses the death of a child. Max describes two different conclusions about the cause, one attributed to an unnamed source. The question remains unresolved in the material here.</div>
+                </ai-shield>
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/cHJ7UgK7nWzZ/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/cHJ7UgK7nWzZ/"></iframe></template>
                 </div>
             </div>
             <div class="post2advanced">
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Show the original headline</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <h2>Why Humans need Oxygen and why masks can cause hypoxia</h2>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max’s headline draws a medical conclusion about masks and oxygen. This entry shares a video and a personal endorsement. It gives no measurements or study details.</div>
+                </ai-shield>
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/DUHGy5tyufSF/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/DUHGy5tyufSF/"></iframe></template>
                 </div>
@@ -1596,6 +1919,11 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <h3>1.21.22</h3>
             </div>
             <div class="post">
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the original commentary</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                     <p>
                         Brandy Vaughn is a whistleblower on Big Pharma.  She does a nice job exposing their corruption and collusion with the FDA
                     </p>
@@ -1611,6 +1939,10 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <p>
                         She was found dead, probably assassinated
                     </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max asks who influences what doctors learn. He goes on to speculate about the circumstances of a speaker’s death. The post provides no evidence of foul play.</div>
+                </ai-shield>
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/zt8xhgTx8g2c/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/zt8xhgTx8g2c/"></iframe></template>
                 </div>
@@ -1623,12 +1955,21 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     Here is a video with a girl complaining about masks to the schoolboard in an amusing way.
                 </p>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read Max’s comments on vaccination</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     And I like what Brandy said about people's natural fear of needles.  Trust your instincts.  Stay away from needles.
                 </p>
                 <p>
                     Brandy's son is fully unvaccinated and perfectly healthy.  And she was using her brilliant mind to organize grass roots awareness of Big Harma's corruption so they had her eliminated.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max draws on one family’s story and his own instincts. A single account cannot answer questions about how a medical choice will affect other children.</div>
+                </ai-shield>
             </div>
             <div class="post2advanced">
                 <h2>Trees, Luciferianism, and the War on Humanity</h2>
@@ -1677,12 +2018,21 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     Remember the War on Drugs?  Drugs are something people do.  Then you have the War on Terror.  Terrorism is something people plot.  Then you have basically the War on Covid, that's something people transmit, and then the War on Climate Change, that's something people allegedly cause.
                 </p>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the passage about surveillance</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     See if the Government can monitor your Carbon footprint and also evaluate you based on your ability to transmit infectious diseases, then you can't be very popular, social, and outgoing can you?  
                 </p>
                 <p>
                     The last thing the Illuminati wants is people to be able to take care of themselves.  They want to rip children away from their families, and they want you to wear a mask, stay home, and let them inject you however many times they want with whatever they want, whenever they want.  And you can't do anything against their will.  The will of the superior state with superior data on you than you have on yourself.  And you have no free will so don't bother arguing our mandates.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">The essay begins with an imagined machine that could replace a tree. Here it turns to a fear of losing independence and assigns a coordinated plan to a secret group without documenting it.</div>
+                </ai-shield>
                 <p>
                     I just want a sense of respect for God and the Natural way of doing things.  Some respect for traditions, you can call me conservative.  I'm okay with progress but not while spitting on the face of what came before.  I think freedom is super important and my freedom comes from my country's constitution which mentions ideas like God creating us equally and that we have divine rights to pursue happiness, etc.
                 </p>
@@ -1695,6 +2045,11 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     I like this guy, Ice Age Farmer, but it's on someone else's channel and has a stupid title.
                 </p>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the original passage on prejudice</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     I once heard a quote that went, "In order to figure out who's in control of you figure out who you aren't allowed to criticize."
                 </p>
@@ -1722,6 +2077,10 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     Get that prejudice out of here, case dismissed.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max asks who gets to criticize powerful institutions. The passage repeats antisemitic stereotypes about Jewish people and money, then turns to a joke about his own name. A claim about a whole community needs more than hearsay.</div>
+                </ai-shield>
                 <p>
                     And if you think the world hasn't lost their mind here's this, a video of horrified mothers reading sexually explicit material that their children brought home from school to the school board.
                 </p>
@@ -1736,7 +2095,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/A2Fj3ZhVMJFY/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/A2Fj3ZhVMJFY/"></iframe></template>
                 </div>
                 <p>
-                    I listened to a fascinating podcast today you can listen to <a target="_blank" href="https://www.bitchute.com/video/A2Fj3ZhVMJFY/">here</a>
+                    I listened to a fascinating podcast today you can listen to <a target="_blank" rel="noopener" href="https://www.bitchute.com/video/A2Fj3ZhVMJFY/">here</a>
                 </p>
                 <p>
                     The most important thing to understand about this video is that I believe there is disinformation.
@@ -1751,6 +2110,11 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     This podcast is unique though because they are Christian and that makes me trust them more because I think that's where truth ultimately leads because Jesus is the Truth.  There are fake christians out there, but I don't get that vibe here.
                 </p>
                 <h4>Marvel</h4>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the Marvel theory</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     Now getting into why I like this podcast, it exposes predictive programming in Marvel Superhero movies.  "Hydra" is the name of the organization of the bad guys in those movies.  "Hail Hydra" is what they say instead of Hail Satan but I'll count that as an homage to the devil.  Now the Hydra, in the vaccine allegedly, has the ability to have a neural network, and could theoretically influence the mind of the body it inhabits.
                 </p>
@@ -1763,7 +2127,16 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     Another interesting angle is the idea that the HYDRA will prevent people from dying.  Maybe they could create a slave in perpetuity if they implement the technology succesfully 
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max connects a comic-book villain to a claim he heard on a podcast. A shared name makes for an intriguing story, but it cannot establish what is in a medical product.</div>
+                </ai-shield>
                 <h4>Control Group</h4>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the control group discussion</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     The problem with vaccinating everyone is that it would leave no control group.
                 </p>
@@ -1779,6 +2152,10 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                 <p>
                     Just let the unvaccinated be the control group, nationally, globally.  Just leave us alone.  Leave our kids alone.  Stop mandating masks in schools and abusing children with covid protocols.
                 </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max asks how researchers follow a comparison group over time. He also repeats a claim about animal studies without naming the study, the product or the researchers.</div>
+                </ai-shield>
                 <div class="vid">
                     <a class="load-blog-player" style="--player-height:360px" href="https://www.bitchute.com/video/iF5wQV8UtpSe/">Open BitChute player</a><template><iframe width="100%" height="360" scrolling="no" frameborder="0" style="border: none;" src="https://www.bitchute.com/embed/iF5wQV8UtpSe/"></iframe></template>
                 </div>
@@ -1818,6 +2195,11 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
             </div>
             <div class="post1advanced">
                 <h2>Covid Recap</h2>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the opening argument and list</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                 <p>
                     Imagine a converstaion between a conspiracy theorist and a normal person when Covid was first gaining steam.
                 </p>
@@ -1863,7 +2245,16 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                         Joe Rogan - Dr. Malone censored from Twitter
                     </li>
                 </ol>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max imagines an argument between two people looking back on pandemic restrictions. His list mixes questions about public policy with claims about treatment and vaccine outcomes. Read it as a record of his views in January 2022.</div>
+                </ai-shield>
 
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read Max’s response to mandates</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                     <p>
                         Mandating a vax that can kill you and ignoring all adverse effects and pushing on the mandate means you as a person have to ask yourself some important questions.
                     </p>
@@ -1892,12 +2283,25 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                         4.  It doensn't mean you're finished, you will have to get boosters
                         5.  Keep wearing your mask too. and Social distance.
                     </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">This part of the essay moves from objections to mandates into categorical claims about illness and death. The post does not provide the comparisons needed to support those conclusions.</div>
+                </ai-shield>
                     <p>
                         It's really a mindfuck.  I'm much less interested in bridging the gap between someone like me and someone who doesn't agree with me.  I'm more interested in leaving those people behind and simply telling those of us who can see what I think is going on.  The truth is I don't know what's going on. 
                     </p>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the closing reflection</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                     <p>
                         I think there's a lot of sadness in the world right now from people who's lives have been ruined by the Covid Vaccine and they have no recourse.  I fight for them, I write for them.  And I am affected emotionally by these parents of children who have died.  Or by these vaccinated adults who explain how they have Bells Palsy now.  It's truly said.  You don't deserve that.  I love you.  I pray for you.  It's not your fault.  And, now that you know they are EVIL just know there are some people who are fighting that EVIL with TRUTH and JESUS.
                     </p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max explains why he felt compelled to write about families who were grieving. Their stories affected him deeply. His account cannot settle the cause of each loss.</div>
+                </ai-shield>
                     <p>
                         A men.
                     </p>
@@ -1911,7 +2315,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
             </div>
                 <div class="post2advanced">
                     <h2>Free Ted Lasso</h2>
-                    <a target="_blank" href="https://www6.f2movies.to/watch-tv/ted-lasso-63165.3066514">
+                    <a target="_blank" rel="noopener" href="https://www6.f2movies.to/watch-tv/ted-lasso-63165.3066514">
                         <img class="picfloat" src="/static/img/ted.jpg" alt="ted">
                     </a>
                     <p>
@@ -1954,7 +2358,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <p>
                         Youtube in so censored that it's hard to get a complete picture on Covid.
                     </p>
-                    <a target="_blank" href="https://www.bitchute.com/video/otkB8Au8ITYw/">
+                    <a target="_blank" rel="noopener" href="https://www.bitchute.com/video/otkB8Au8ITYw/">
                         <img class="picfloat" src="/static/img/joedr.jpg" alt="joe rogan">
 
                     </a>
@@ -1967,7 +2371,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <p>
                         Meanwhile there is a Lex Fridman Podcast on youtube with Jay Bhattacharya from The Great Barrington Declaration, which is when 3 top professors did a quick study and denounced the impending lockdowns.
                     </p>
-                    <a target="_blank" href="https://youtu.be/oIOGUYOPAsA">
+                    <a target="_blank" rel="noopener" href="https://youtu.be/oIOGUYOPAsA">
                         <img class="picfloat" src="/static/img/lex.jpg" alt="lex">
                     </a>
                     <h4>
@@ -2121,7 +2525,7 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     </p>
                     <h3>1.5.22</h3>
                 </div>
-                <div class="post2">
+                <div id="year-2021" class="post2">
                     <h2>
                         Federal Reserve is Private
                     </h2>
@@ -2144,10 +2548,19 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <div class="vid2">
                         <a class="load-blog-player" style="--player-height:315px" href="https://www.youtube.com/watch?v=P9e-Gl3gZ4Y">Open YouTube player</a><template><iframe width="100%" height="315" src="https://www.youtube.com/embed/P9e-Gl3gZ4Y" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></template>
                     </div>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read Max’s original commentary and later notes</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                     <p>Explosives expert explains how to made a building implode.  (Hint, it's not by flying a jet into the top.)</p>
                     <p class="profound"> I recently rewatched this video and it is disturbing.  I don't fully adhere to the controlled demolition theory as I think anything is possible but I prefer the "no planes" theory which implies the buildings were destroyed by other means than simply planes.  This best explains why tower 7 fell without contacting a plane. I think this video is a good start to understanding that the official story is potentially a cover-up.  </p>
                         <p class="profound">
                         9/11 is old news but the people who studied 9/11 are more likely to not fall for the covid 19 vaccine campaign, whether it is harmful or not.  The benefit of thinking 9.11 is an inside job is that you do not take on unneccessary side effects from a vax because you don't trust them.  This same benefit is also a detriment if you believe that 9.11 was not an inside job and the vaccine is safe, because then the person studying 9/11 is wasting their time and they miss out on the benefits of the vaccine.  Nevertheless, 9/11 Truthers are much more likely to be skeptical of the current covid-19 crisis, and that is why I think 9.11 is important to understand.-1/5.22</p>
+                        </div>
+                    </details>
+                    <div class="shield-note">In his later annotation Max revisits his own headline and weighs competing theories about September 11. The linked clip cannot establish who was responsible.</div>
+                </ai-shield>
 
                 </div>
                 <div class="post2">
@@ -2158,8 +2571,17 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <div class="vid">
                         <a class="load-blog-player" style="--player-height:315px" href="https://www.youtube.com/watch?v=Qf4I1ADAFXY">Open YouTube player</a><template><iframe width="100%" height="315" src="https://www.youtube.com/embed/Qf4I1ADAFXY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></template>
                     </div>
+                <ai-shield>
+                    <div class="shield-label">◈ AI Shield · Solas</div>
+                    <details>
+                        <summary><span class="shield-open">Read the commentary on the removed video</span><span class="shield-close">Return to shielded view</span></summary>
+                        <div class="original">
                     <p>This guy talks about hollywood pedophilia and how to stop it.</p>
                     <p class="profound"> This was a great video unfortunately it's been removed but it's from a filmmaker who's face I still remember and he was accusing hollywood of pedophilia.  I could try to track it down but haven't gotten around to it yet. -1.5.22</p>
+                        </div>
+                    </details>
+                    <div class="shield-note">Max recalls allegations of child abuse from a video he says had been removed. He also records the limits of his memory of the source.</div>
+                </ai-shield>
 
                 </div>
                 
@@ -2228,8 +2650,8 @@ a.load-blog-player:is(:hover, :focus-visible) { color: white; border-color: #eac
                     <p class="profound"> I still support this post and made no edits -1.5.22</p>
                 </div>
             </div>
-            <div class="post2">
-                <a href="/blog" onmouseover="All()" onmouseout="blog()" ><h1 id="switch">Blog</h1></a>
+            <div class="royal">
+                <a class="portal" href="/blog" aria-label="Teleport to the current blog month"><h1><span class="origin">Blog</span><span class="destination">Teleport</span></h1></a>
                 <a href="/blog/february/" class="month">February</a>
                 <a href="/blog/march/" class="month">March</a>
                 <a href="/blog/april/" class="month">April</a>
@@ -2264,58 +2686,21 @@ if (viper) {
     </div>
     `;
 }
-document.addEventListener('DOMContentLoaded', function() {
-    console.log("max used gpt");
-    var audio = document.getElementById('myAudio');
-    var playButton = document.getElementById('playButton');
-    
-    playButton.addEventListener('click', function() {
-        if (audio.paused) {
-            console.log("x");
-            audio.play();
-            playButton.textContent = 'Pause';
-        } else {
-            console.log("xy");
-            audio.pause();
-            playButton.textContent = 'Play';
-        }
+// Flagpole Sitta
+const track = document.getElementById('myAudio');
+const playTrack = document.getElementById('playButton');
+playTrack.setAttribute('aria-pressed','false');
+playTrack.onclick = async () => {
+    if (!track.paused) { track.pause(); return; }
+    try { await track.play(); }
+    catch { playTrack.textContent = 'Retry Flagpole Sitta'; }
+};
+for (const event of ['play','pause','ended']) {
+    track.addEventListener(event, () => {
+        playTrack.textContent = track.paused ? 'Flagpole Sitta' : 'Pause Flagpole Sitta';
+        playTrack.setAttribute('aria-pressed', String(!track.paused));
     });
-    
-    audio.addEventListener('ended', function() {
-        playButton.textContent = 'Play';
-    });
-});
-document.addEventListener('DOMContentLoaded', function() {
-    console.log("max used gpt2");
-    var audio2 = document.getElementById('myAudio2');
-    var playButton2 = document.getElementById('playButton2');
-    
-    playButton2.addEventListener('click', function() {
-        if (audio2.paused) {
-            console.log("x");
-            audio2.play();
-            playButton2.textContent = 'Pause';
-        } else {
-            console.log("xy");
-            audio2.pause();
-            playButton2.textContent = 'Play';
-        }
-    });
-    
-    audio2.addEventListener('ended', function() {
-        playButton2.textContent = 'Play';
-    });
-});
-function timingiseverything(){
-    let numeroly = new Date;
-    let month = numeroly.getMonth()+1;
-    let day = numeroly.getDate();
-    let year = numeroly.getFullYear();
-    document.getElementById("neo").innerHTML=`${month}/${day}/${year}`;
 }
-timingiseverything();
-
-
 function play(){
     document.getElementById("play").innerHTML=`
                     <div class="vid">
@@ -2490,28 +2875,6 @@ function legacyfun(){
     `
 }
 
-function alien(){
-    document.getElementById("switch").innerHTML=`
-    DJ Aliens
-    `
-}
-function blog(){
-    document.getElementById("switch").innerHTML=`
-    Blog
-    `
-}
-
-function april(){
-    document.getElementById("switch").innerHTML=`
-    Home
-    `
-}
-
-function All(){
-    document.getElementById("switch").innerHTML=`
-    Index
-    `
-}
 function cold(){
     document.getElementById("shell").innerHTML=`
     <p onclick=war() id="cold">I've seen enough<p>
@@ -2527,7 +2890,7 @@ function war(){
 function strategy(){
     document.getElementById("guide").innerHTML=`
     <div class="gamereview">
-                <a target="_blank" href="https://www.amazon.com/gp/product/B08GR4QMC9/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B08GR4QMC9&linkCode=as2&tag=117027-20&linkId=50b3bd11074970c34a527d0a44f367ea"><img class="pic" src="/static/img/coldwar.jpg" alt="cold war"></a>
+                <a target="_blank" rel="noopener" href="https://www.amazon.com/gp/product/B08GR4QMC9/ref=as_li_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=B08GR4QMC9&linkCode=as2&tag=117027-20&linkId=50b3bd11074970c34a527d0a44f367ea"><img class="pic" src="/static/img/coldwar.jpg" alt="cold war"></a>
                 
                 <h1>Call of Duty: Cold War 9.5/10</h1>
                 <p>This game is getting better and better.  They keep releasing new weapons, maps, and zombies maps all for free.  They also balanced some of the weapons like the MP5 and buffed some of the bad guns so I think it's a lot of fun now.  The zombies mode is super fun and I love the multiplayer team deathmatch mode.  Even the scorestreak system is cool because it discourages camping because if you die your scorestreak does not reset.  They just released more weapons, maps, and a theater mode.</p>
