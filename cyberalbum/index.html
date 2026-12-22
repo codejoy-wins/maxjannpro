@@ -21,6 +21,55 @@
 #ca-release img{width:24px;height:24px;object-fit:contain}
 @media(max-width:740px){#ca-release{margin-bottom:14px;gap:6px 10px}#ca-release time{font-size:11px}#ca-release a{font-size:14px;padding:7px 12px;min-height:44px}}
 #ca-release a[hidden]{display:none!important}
+/* Evolution • visual layer only */
+body:before{
+ background-image:radial-gradient(ellipse at 24% 46%,#31ad9919,transparent 48%),
+ linear-gradient(#c0eeff07 1px,transparent 1px),linear-gradient(90deg,#c0eeff07 1px,transparent 1px)
+}
+#notes{background:#101819;color:#d5e2df;border:1px solid #384846;border-radius:9px;box-shadow:none}
+#notes svg,#notes:hover{color:var(--ice)}
+#notes:hover,#notes:focus-visible{border-color:var(--ice);box-shadow:none}
+h1{color:#f6f5eb}
+h1 span{color:#b5ceca;background:linear-gradient(165deg,#eef9f5,#96b9b6);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mast .rail{background:linear-gradient(90deg,#65dcca99,var(--edge) 52%)}
+.mast .rail:before{display:none}
+#ca-release time,#number,.time{color:#c2cfcc}
+#ca-release a{color:#eef7f4;background:#121e1dd9;border-color:#46625f;gap:10px;font-size:14px}
+#ca-release a:hover,#ca-release a:focus-visible{background:#1a302d;color:white;border-color:var(--ice)}
+#ca-release a svg{width:16px;height:16px;color:var(--ice)}
+.sleeve{padding:5px;border-radius:14px;border:1px solid transparent;overflow:hidden;
+ background:linear-gradient(#0c1213,#101515) padding-box,linear-gradient(140deg,#8eb5ad,#213535 35%,#253230 70%,#79968d) border-box;
+ box-shadow:0 18px 36px #0005,0 0 60px #38d5b80d}
+.sleeve img{border-radius:9px}
+.sleeve i{display:none}
+.sleeve:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 28%,#fff1 48%,#fff2 49%,transparent 66%);transform:translateX(-120%)}
+.sides [data-side="original"]{--disc:var(--ice);--tint:105,239,218}
+.sides [data-side="afterglow"]{--disc:var(--gold);--tint:255,203,104}
+.sides button{position:relative;border-radius:10px;color:#edf2ef;background:#0e1617;border-color:#33413f}
+.sides svg,.sides small{color:var(--disc);opacity:1}
+.sides button[aria-pressed=true],.sides button[aria-pressed=true]:hover{
+ color:var(--disc);border-color:var(--disc);
+ background:linear-gradient(160deg,rgba(var(--tint),.19),rgba(var(--tint),.048) 75%),#0c1112;
+ box-shadow:inset 0 1px #ffffff20,inset 0 -2px rgba(var(--tint),.28);filter:none}
+.sides button[aria-pressed=true]:after{content:"";position:absolute;right:12px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--disc);box-shadow:0 0 10px var(--disc)}
+.sides button:hover{border-color:var(--disc);background-color:#192223}
+.play{background:linear-gradient(155deg,#ffffff5c,transparent 48%,#0001),var(--accent);box-shadow:inset 0 1px #fff8,0 5px 20px #0005}
+#gain{accent-color:#c4d5d2}
+#labels span:nth-child(4){color:var(--ice)}
+#labels span:nth-child(5){color:var(--gold)}
+@media(max-width:740px){
+ #ca-release{justify-content:space-between;gap:4px}
+ #ca-release time{font-size:10px;letter-spacing:.04em}
+ #ca-release a{font-size:13px;padding:7px 10px;gap:5px}
+ .sides button[aria-pressed=true]:after{right:7px;top:7px;width:4px;height:4px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .sleeve:hover:after{animation:ca-glass 1.15s ease-out}
+ .play:hover{transform:translateY(-2px)}
+ .play:active{transform:scale(.97)}
+ @keyframes ca-glass{to{transform:translateX(120%)}}
+}
 </style>
 </head>
 <body>
@@ -47,7 +96,7 @@
 </div>
 <div id="ca-release" role="group" aria-label="Cyberalbum release">
   <time datetime="2027-01-17">January 17, 2027</time>
-  <a data-store="hyperfollow" href="https://distrokid.com/hyperfollow/maxjann/cyberalbum" target="_blank" rel="noopener noreferrer"><img src="art/delta-halo.png" alt=""><span>Pre-save on Spotify</span> ↗</a>
+  <a data-store="hyperfollow" href="https://distrokid.com/hyperfollow/maxjann/cyberalbum" target="_blank" rel="noopener noreferrer"><span>Pre-save on Spotify</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   <a data-store="purchase" target="_blank" rel="noopener noreferrer" hidden></a>
 </div>
 <script>

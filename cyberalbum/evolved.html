@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c0d">
+<meta name="description" content="Max Jann’s Cyberalbum. Hear each original recording alongside its Afterglow studio interpretation and switch between them mid-song.">
+<title>Cyberalbum · Max Jann</title>
+<link rel="icon" href="art/delta-halo.png">
+<link rel="stylesheet" href="cyber.css?v=chrono41">
+<script defer src="album.js?v=rose7"></script>
+<script defer src="new-tracks.js?v=2"></script>
+<script defer src="player.js?v=chrono41"></script>
+<script defer src="listener.js?v=release1"></script>
+<style>
+#deck .mast{padding-bottom:14px}
+#ca-release{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:0 0 22px}
+#ca-release time{font:600 12px/1.5 Mono,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+#ca-release a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #99763e;border-radius:24px;padding:8px 16px;min-height:42px;color:#ffda94;font:600 15px/1.25 Space,sans-serif;background:#ffcb680a}
+#ca-release a:hover,#ca-release a:focus-visible{background:var(--gold);color:#080c0d}
+#ca-release img{width:24px;height:24px;object-fit:contain}
+@media(max-width:740px){#ca-release{margin-bottom:14px;gap:6px 10px}#ca-release time{font-size:11px}#ca-release a{font-size:14px;padding:7px 12px;min-height:44px}}
+#ca-release a[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+
+<symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4L20 12 6 20Z"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="M5 5v14l11-7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+<symbol id="disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 7-7m7 7a7 7 0 0 1-7 7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h14l-3-3m3 3-3 3m4 4v2a3 3 0 0 1-3 3H4l3 3m-3-3 3-3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header class="line">
+<a class="brand" href="https://maxjann.com/"><img src="art/delta-halo.png" width="52" height="52" alt="">MAX JANN</a>
+<nav><button id="notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8V3h5m10 0h5v5m0 8v5h-5M7 21H2v-5M7 11v2m3-6v10m4-8v6m3-4v2"/></svg>Player guide</button></nav>
+</header>
+<main>
+<section id="deck" aria-label="Album player">
+<div class="mast line">
+<h1>CYBER<span>ALBUM</span></h1><div class="rail"></div><span class="micro" id="count"></span>
+</div>
+<div id="ca-release" role="group" aria-label="Cyberalbum release">
+  <time datetime="2027-01-17">January 17, 2027</time>
+  <a data-store="hyperfollow" href="https://distrokid.com/hyperfollow/maxjann/cyberalbum" target="_blank" rel="noopener noreferrer"><img src="art/delta-halo.png" alt=""><span>Pre-save on Spotify</span> ↗</a>
+  <a data-store="purchase" target="_blank" rel="noopener noreferrer" hidden></a>
+</div>
+<script>
+(() => {
+  // Paste a confirmed HTTPS album purchase URL here. Leave blank until available.
+  const purchaseURL = "";
+  const bar = document.getElementById('ca-release');
+  const date = bar.querySelector('time');
+  const launch = new Date(date.dateTime+'T00:00:00');
+  const hub = bar.querySelector('[data-store="hyperfollow"]');
+  const buy = bar.querySelector('[data-store="purchase"]');
+  if (purchaseURL.startsWith('https://') && purchaseURL !== hub.href) {
+    buy.href = purchaseURL;
+    buy.hidden = false;
+  }
+  let previous;
+  function render() {
+    const released = Date.now() >= launch.getTime();
+    if (previous === released) return;
+    previous = released;
+    bar.dataset.phase = released ? 'released' : 'upcoming';
+    date.textContent = released ? 'Available now' : 'January 17, 2027';
+    hub.querySelector('span').textContent = released ? 'Listen on streaming services' : 'Pre-save on Spotify';
+    buy.textContent = released ? 'Buy album ↗' : 'Pre-order album ↗';
+  }
+  render();
+  setInterval(render,15000);
+  window.addEventListener('pageshow',render);
+  document.addEventListener('visibilitychange',render);
+})();
+</script>
+<div class="player">
+<div class="sleeve"><img id="cover" src="art/eternalized.webp" alt="Eternalized cover" fetchpriority="high"><i></i><i></i><i></i><i></i></div>
+<div class="panel">
+<div class="line micro"><span id="number"></span><span id="state" role="status">Ready</span></div>
+<div aria-live="polite" aria-atomic="true"><h2 id="title">Eternalized</h2><p id="credit"></p></div>
+<div class="sides" role="group" aria-label="Switch recording at the same section">
+<button data-side="original" aria-pressed="false"><svg><use href="#disc"/></svg><span><small>Disc 01 · Human</small>Original</span></button>
+<button data-side="afterglow" aria-pressed="true"><svg><use href="#disc"/></svg><span><small>Disc 00 · AI</small>Afterglow</span></button>
+</div>
+<div class="wave"><canvas aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="10000" value="0" aria-label="Seek in recording"></div>
+<div class="line time"><span id="elapsed">0:00</span><button id="cue"></button><span id="duration"></span></div>
+<div class="controls line">
+<div class="volume"><button id="mute" aria-label="Mute"><svg><use href="#sound"/></svg></button><input id="gain" aria-label="Volume" type="range" min="0" max="1" step="0.01" value="1"></div>
+<div class="transport">
+<button data-step="-1" aria-label="Previous song"><svg><use href="#forward"/></svg></button>
+<button class="play" aria-label="Play"><svg><use href="#triangle"/></svg></button>
+<button data-step="1" aria-label="Next song"><svg><use href="#forward"/></svg></button>
+</div>
+<div class="utilities"><button id="reverse" class="cycle" aria-pressed="false" title="Reverse repeat · previous track" aria-label="Reverse repeat"><svg><use href="#repeat"/></svg></button><button id="loop" class="cycle" aria-pressed="false" title="Repeat album · next track" aria-label="Repeat album"><svg><use href="#repeat"/></svg></button><a id="save" download aria-label="Download current recording" title="Download current recording"><svg><use href="#download"/></svg></a></div>
+</div>
+<div id="mode" role="status"></div><div id="error" role="alert"></div>
+</div>
+</div>
+</section>
+<section id="tracks">
+<div class="line listhead"><h3>Tracklist</h3><div class="rail"></div><button id="auto" aria-pressed="true">Autoplay <i></i></button></div>
+<p class="hint">Play either recording by tapping its time. Switch between Original and Afterglow to hear the same passage.</p>
+<div id="labels" class="row micro"><span>#</span><span>Title</span><span>Style</span><span>Original</span><span>Afterglow</span></div>
+<div id="queue"></div>
+<div class="row totals micro"><span></span><span>Total time</span><span></span><span id="origTime"></span><span id="glowTime"></span></div>
+</section>
+<noscript>Enable JavaScript for the double album or <a href="audio/eternalized-afterglow.mp3">play Eternalized directly</a>.</noscript>
+</main>
+<footer class="line micro"><span>MAX JANN × SOLAS</span><a href="#deck">Back to player ↑</a></footer>
+<div id="mini" hidden>
+<div class="line">
+<button id="back"><img alt="" width="44" height="44"><span></span></button>
+<button id="flip" title="Switch recording"></button>
+<div class="transport"><button data-step="-1" aria-label="Previous song"><svg><use href="#forward"/></svg></button><button class="play" aria-label="Play"><svg><use href="#triangle"/></svg></button><button data-step="1" aria-label="Next song"><svg><use href="#forward"/></svg></button></div>
+</div><div id="rainbow"><div id="spectrum"></div><i></i>
+<input type="range" id="compactSeek" aria-label="Seek in current recording" min="0" max="10000" value="0">
+</div>
+</div>
+<dialog aria-labelledby="about"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="micro">Max Jann / Cyberalbum</div><h3 id="about">Player guide</h3>
+<h4>Choose a recording</h4>
+<p>Press Play or pick a song below. Tap either time on a track’s row to hear that version. Drag the waveform to seek. Scroll down and the mini player follows you.</p>
+<h4>Switch discs mid-song</h4>
+<p><b>01 · Original</b> is Max Jann’s own recording. <b>00 · Afterglow</b> is the AI studio version Max and Solas made with Suno. Tap the other disc to hear the closest matching passage. New verses and longer solos can shift the timing.</p>
+<h4>Travel through time</h4>
+<p>Autoplay moves forward and stops at the last song. Turn it off to stop after the current song.</p>
+<p class="direction"><svg><use href="#repeat"/></svg><span><b>Repeat album</b> continues from the last song to the first.</span></p>
+<p class="direction"><svg class="reverse"><use href="#repeat"/></svg><span><b>Reverse repeat</b> goes from 01 to <span id="last"></span>, then counts down. Each song plays normally.</span></p>
+<p>Either loop turns on Autoplay. Tap the glowing arrows again to leave the loop. Previous and Next always follow the track numbers.</p>
+<p class="credits">Original recording credits include “Intro” by The xx on alphaBet and “lovely” by Billie Eilish and Khalid on Lovely. God’s Street Park also includes third-party music.</p>
+</dialog>
+<audio id="audio" preload="metadata"></audio>
+</body>
+</html>
