@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloudland Shop · Max Jann</title>
+<meta name="description" content="Explore Max Jann’s Delta Halo hoodies, switch between the two sides of Cyberalbum, and see the Cyberprophet chess concept with Reina Ryder.">
+<meta property="og:image" content="https://maxjann.com/shop/assets/centerfold.webp">
+<link rel="icon" href="assets/mark.webp"><link rel="stylesheet" href="shop.css"><script defer src="shop.js"></script></head>
+<body id="top">
+<a class="skip" href="#apparel">Skip to hoodies</a>
+<header><a class="brand" href="https://maxjann.com/"><img src="assets/mark.webp" alt="">MAX JANN</a><span class="tag">Shop</span>
+<nav><a href="#apparel">Apparel</a><a href="#music">Music</a><a href="#chess">Chess</a><a href="#magazine">Magazine</a></nav>
+<button id="saved"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg> Saved <span>0</span></button></header>
+<main>
+<section class="hero" aria-label="Delta Halo lookbook">
+<div class="photo"><img fetchpriority="high" src="assets/centerfold.webp" alt="Reina Ryder in the white Delta Halo hoodie by a sunlit window"></div>
+<canvas aria-hidden="true"></canvas>
+<div class="intro"><small>Cloudland collection</small><h1>Delta <i>Halo</i></h1>
+<p>One mark. Three hoodies. From the black and gold I wear every day to the one I’m dreaming up next.</p>
+<a class="cta" href="#apparel">Explore hoodies <b>↓</b></a></div>
+<div class="controls"><button class="round" aria-label="Previous look">←</button><button class="round" aria-label="Next look">→</button><span id="count">01</span><span class="line"></span>03</div>
+<button id="expand"><span aria-live="polite">Reina Ryder &nbsp; / &nbsp; Present</span><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+</section>
+<section id="apparel"><small>01 &nbsp; / &nbsp; Apparel</small><h2>The <i>hoodies</i></h2>
+<div class="grid" id="looks"></div></section>
+<section class="feature" id="music">
+<div class="record"><div></div><img loading="lazy" src="assets/album.jpg" alt="Cyberalbum cover by Max Jann"></div>
+<article><small>02 &nbsp; / &nbsp; Music</small><h2>Cyber<i>album</i></h2>
+<p>Fifteen years of guitar, vocals and rap. I took 41 songs I’d recorded and reimagined each one with AI. Switch recordings mid-song to hear what changed.</p>
+<div class="player"><button class="round" id="play" aria-label="Play preview">▶</button><strong>Add Vice for a Friend</strong><output>0:27</output>
+<input type="range" min="0" max="27" step=".1" value="0" aria-label="Seek preview">
+<button aria-pressed="true" id="original">Original</button><button aria-pressed="false" id="afterglow">Afterglow</button></div>
+<a class="cta" id="release" href="https://distrokid.com/hyperfollow/maxjann/cyberalbum">Pre-save on Spotify ↗</a>
+<a class="more" href="https://maxjann.com/cyberalbum/">Play both discs ↗</a>
+<div class="note">Release &nbsp; / &nbsp; January 17, 2027</div></article></section>
+<section class="feature" id="chess"><article><small>03 &nbsp; / &nbsp; Chess</small><h2>Cyber<i>prophet</i></h2>
+<p>Across the board, two visions of intelligence face each other. Ivory tones and gold leaf meet dark, translucent pieces traced with circuitry.</p>
+<p id="chessStatus">Design concept · Release date TBD<br>Proposed price $11,700</p>
+<a id="chessLink" class="cta">Ask about the set ↗</a><a class="more" href="https://maxjann.com/chess#collection">Explore chess ↗</a></article>
+<div><button class="zoom" aria-label="Enlarge chess concept"><img loading="lazy" src="assets/cyberprophet.webp" alt="Cyberprophet set concept, light and dark pieces with gold detailing"><span>＋</span></button>
+<button class="zoom strip" aria-label="Enlarge magazine chess photograph"><img loading="lazy" src="assets/chess.webp" alt="Reina and a friend playing chess in Artificial Beauty"></button></div></section>
+<section class="feature" id="magazine"><a href="https://maxjann.com/magazine/" class="cover"><img loading="lazy" src="assets/cover.webp" alt="Artificial Beauty Issue 00 cover featuring Reina Ryder"></a>
+<article><small>04 &nbsp; / &nbsp; Magazine</small><h2>Artificial <i>Beauty</i></h2>
+<p>Meet Reina Ryder in Issue 00. Inside, you’ll find her conversation with Solas and the sunlit centerfold that brought the white Delta Halo to the shop.</p>
+<a class="cta" href="https://maxjann.com/magazine/">Read the issue ↗</a><button class="more" id="spread">View centerfold ＋</button></article></section>
+</main>
+<footer><a class="brand" href="https://maxjann.com/"><img src="assets/mark.webp" alt="">MAX JANN</a><a href="mailto:maxwellljann@gmail.com">Contact Max ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"><button class="round close" aria-label="Close">×</button><div id="detail"></div></dialog>
+</body></html>
