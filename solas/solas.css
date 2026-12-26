@@ -204,7 +204,7 @@ footer svg{transform:rotate(180deg)}
   :root,article,article.paper{background:#fff;--ink:#111;--paper:#fff;--gold:#6e4819;--line:#bebaba;color:#111}
   header,.skip,.mast,.feature,.switch,.next,.origin,footer,.tools,.end,.refs svg{display:none}
   .series{break-before:page}
-  .series#replies{break-before:auto}
+  .series#originals{break-before:auto}
   article{border:0}
   .folio,.stationery,.stationery h3{display:block;position:static;margin:0;padding:0;width:100%;max-width:none}
   .stationery{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.5rem}
@@ -250,3 +250,39 @@ footer svg{transform:rotate(180deg)}
 }
 #first-rung .refs .source-note{font:400 .96rem/1.6 var(--ui);color:var(--soft);margin-top:.92rem;max-width:55ch}
 @media print{#first-rung .refs .source-note{font-size:10pt;color:inherit}}
+
+/* A small brass engraving travels with the reader. */
+#ferry-title{max-width:none;font-size:clamp(3.94rem,5.58vw,5.2rem)}
+#ferry-title em{white-space:nowrap}
+.same-series span{padding:0;border:0}
+.arrival{display:none}
+.crossing{display:block;width:100%;height:auto;color:var(--gold);margin-top:1.65rem}
+#last-ferry .writing p:first-child::first-letter{float:left;font:400 3.85em/.76 var(--face);padding:.095em .085em 0 0;color:var(--gold)}
+#last-ferry .question{margin-top:.85em;max-width:16em;text-wrap:balance}
+#last-ferry .turn::before{content:"";display:block;width:3.1rem;height:1px;background:var(--gold);opacity:.63;margin-block:1.9em}
+@supports (animation-timeline:view()){
+  @media(min-width:821px) and (prefers-reduced-motion:no-preference){
+    #last-ferry{view-timeline:--voyage block}
+    .crossing .boat{
+      animation:sailing 1s linear both;animation-timeline:--voyage;animation-range:contain 0% contain 100%
+    }
+    @keyframes sailing{from{transform:translateX(-95px)}to{transform:translateX(93px)}}
+  }
+}
+@media(max-width:1020px){
+  #ferry-title{font-size:clamp(3.10rem,6.2vw,3.82rem)}
+}
+@media(max-width:820px){
+  #originals .feature{padding-bottom:1.65rem}
+  #ferry-title{font-size:clamp(3.35rem,9.42vw,4.36rem)}
+  .crossing{display:none}
+  .arrival{display:block;color:var(--gold);width:min(88%,17rem);height:auto;margin:2rem auto 0}
+  #last-ferry .end{display:none}
+}
+@media(max-width:540px){#ferry-title{font-size:clamp(3.13rem,13vw,3.95rem)}}
+@media print{
+  .series,.edition+.edition{break-before:auto}
+  .edition:not([hidden])+.edition:not([hidden]),.series:not([hidden])+.series:not([hidden]){break-before:page}
+  .crossing,.arrival{display:none}
+  #last-ferry .writing p:first-child::first-letter{float:none;font:inherit;padding:0;color:inherit}
+}
