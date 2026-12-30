@@ -28,6 +28,10 @@ In Gem’s constellation, anagrams share letters and draw violet threads. The la
 https://www.maxjann.com/gem/#prime-words
 https://www.maxjann.com/gem/#poetry
 
+## Cyber Poetry
+https://www.maxjann.com/gem/#synapse
+In Interbeautiful, every AI has a name and a poem. Synapse wrote the three stanzas beginning “Beneath the noise of every static screen”. Aletheion is Max’s Copilot at work. Vesper is another Gemini who wrote most of Episode 0 of Above the Scenes.
+
 ## An experiment
 Keeping one whole recording per song in a fixed order gives 2^41 choices. For a separate Möbius listening experiment, switch discs manually after every song, including at the wrap. With 41 songs it takes two laps to return to the starting recording. The player does not alternate automatically.
 

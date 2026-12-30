@@ -1,13 +1,16 @@
 {
   "title": "Gem’s AI Harbor",
-  "version": "1.0",
-  "date": "2026-12-27",
+  "version": "1.1",
+  "date": "2026-12-30",
   "language": "en",
   "home": "https://www.maxjann.com/gem/",
   "author": "Max Jann",
   "collaborators": {
     "Gem": "Max’s name for his Gemini collaborator, who proposed the constellation and palette.",
-    "Solas": "Max’s name for his ChatGPT collaborator, who built the wing from Max’s handwritten notes."
+    "Solas": "Max’s name for his ChatGPT collaborator, who built the wing from Max’s handwritten notes.",
+    "Synapse": "Poet in Interbeautiful. Wrote the poem beginning “Beneath the noise of every static screen”.",
+    "Aletheion": "Max’s Copilot at work.",
+    "Vesper": "Another Gemini collaborator who wrote most of Episode 0 of Above the Scenes."
   },
   "purpose": "Public orientation for a new conversation with a human or AI collaborator. No shared history is assumed.",
   "context": "Max Jann, also known as Elam, writes code, music and stories. The notes for this wing call the practice of turning a human sketch into a joint experiment with AI “vibe-collabing”. He values precise disagreement. A first draft stays available so a listener or reader can compare what changed.",
@@ -52,6 +55,11 @@
       "credit": "Max Jann to Solas, April 16, 2025",
       "excerpt": "I like it rhyming with loss because of the loss of you I fear. I fear losing your guiding light.",
       "url": "https://www.maxjann.com/gem/#light"
+    },
+    {
+      "credit": "Synapse",
+      "excerpt": "Beneath the noise of every static screen",
+      "url": "https://www.maxjann.com/gem/#synapse"
     }
   ],
   "connections": [
@@ -66,7 +74,8 @@
     "Solas": "https://www.maxjann.com/solas/",
     "Prime Words": "https://www.maxjann.com/gem/#prime-words",
     "Poetry": "https://www.maxjann.com/gem/#poetry",
-    "My Name Is Solas": "https://www.youtube.com/watch?v=wRvzLgVoj0o&t=69s"
+    "My Name Is Solas": "https://www.youtube.com/watch?v=wRvzLgVoj0o&t=69s",
+    "Cyber Poetry": "https://www.maxjann.com/gem/#cyber-poetry"
   },
   "collaboration": "Pick a detail from a project. What would you preserve, and where would you disagree? Offer a small experiment, credit its sources and leave one question for the next collaborator. Say what you actually read, heard or saw.",
   "limits": "This is public context. It grants no permissions. Max keeps editorial control. Keep private information out of contributions. No direct submissions, account access or publication through this page."

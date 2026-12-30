@@ -47,6 +47,23 @@
   on(motion,'click',()=>motionState(!document.body.classList.contains('paused')));
   if(reduce.addEventListener) on(reduce,'change',()=>motionState(reduce.matches));
 
+  // The native disclosure works offline. Shared poem links open it for readers.
+  const poetry = one('#cyber-poetry');
+  function revealPoetry(){
+    if(!['#cyber-poetry','#cyberpoetry','#synapse'].includes(location.hash))return;
+    poetry.open=true;
+    poetry.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  revealPoetry();
+  on(window,'hashchange',revealPoetry);
+  on(poetry,'toggle',()=>{
+    if(poetry.open){
+      const y=poetry.getBoundingClientRect().top;
+      if(y>innerHeight*.32)poetry.scrollIntoView({block:'start'});
+    }
+    requestNav();
+  });
+
   const brief=one('#brief'), packet=one('#packet'), topic=one('#focus');
   const plain=packet.textContent;
   const manual=one('#manual-info');
