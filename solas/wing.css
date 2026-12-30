@@ -215,3 +215,12 @@ body:has(#theater[open]){overflow:hidden}
  #resume{font-size:.92rem}
 }
 @media print{.experiment{display:none}}
+
+#music .play-all{font-size:.95rem;white-space:nowrap;color:var(--gold)}
+#music .play-all span{margin-right:1em;color:var(--mist)}
+#music .play-all svg{width:.87em;height:.87em}
+#music .play-all:hover{color:var(--white)}
+#music .work{container-type:inline-size}
+#music .work:first-child h3{font-size:min(10.1cqw,2.15rem)}
+@media(max-width:690px){#music .play-all span{display:none}}
+@media(max-width:480px){#music .shelf-head{gap:.6rem}#music .shelf-head h2{font-size:clamp(1.95rem,9vw,2.45rem)}}

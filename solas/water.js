@@ -7,7 +7,7 @@
     b.type = 'button';
     b.innerHTML = link.innerHTML;
     b.setAttribute('aria-controls','frame');
-    b.setAttribute('aria-pressed', String(i === 0));
+    b.setAttribute('aria-pressed', String(i === 0 && $('still').src === link.querySelector('img').src));
     b.onclick = () => selectScene(i, true);
     link.replaceWith(b);
     return b;
@@ -20,7 +20,7 @@
     $('still').alt = link.dataset.alt;
     $('scene-name').textContent = link.querySelector('span').textContent;
     $('film-link').href = link.href;
-    $('film-link').setAttribute('aria-label', 'Play Living Water on YouTube from '+time);
+    $('film-link').setAttribute('aria-label', 'Play '+$('title').textContent.trim()+' on YouTube from '+time);
     $('when').textContent = 'Play from '+time;
     buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === index)));
     const frame = $('frame').getBoundingClientRect();
@@ -29,6 +29,7 @@
     }
   }
   const toggle = $('find');
+  if (!toggle) return;
   toggle.hidden = false;
   toggle.onclick = () => {
     const zoom = toggle.closest('.lens').classList.toggle('enlarged');
