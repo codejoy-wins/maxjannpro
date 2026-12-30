@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Videos · Max Jann</title>
+  <meta name="description" content="Watch the five official Cyberalbum music videos by Max Jann X Solas, then browse Max’s philosophy, Call of Duty, coding and chess videos.">
+  <link rel="canonical" href="https://www.maxjann.com/videos/">
+  <meta property="og:title" content="Videos · Max Jann">
+  <meta property="og:description" content="Five music videos from Cyberalbum, featuring Bleeding Out.">
+  <meta property="og:image" content="https://www.maxjann.com/videos/assets/art/eclipse.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/videos.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/videos.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.6q0-2.4 2.22-1.18l13 7.35q2.1 1.23 0 2.46l-13 7.35Q5 21.8 5 19.4Z"/></symbol>
+  <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 7.5Q1.2 4.7 4 4.35a70 70 0 0 1 16 0q2.8.35 3 3.15a48 48 0 0 1 0 9Q22.8 19.3 20 19.65a70 70 0 0 1-16 0Q1.2 19.3 1 16.5a48 48 0 0 1 0-9ZM10 8.6v6.8l6-3.4Z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="queue" viewBox="0 0 24 24"><path d="M2 5h18M2 11h11M2 17h8" stroke-width="1.9"/><path stroke="none" fill="currentColor" d="M15 12v10l8-5Z"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.3 16.3 5.1 5.1"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-16v12m4-10v8m4-6v4"/></symbol>
+  <symbol id="phi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.9"/><ellipse cx="12" cy="12" rx="12" ry="3.5" transform="rotate(-38 12 12)"/></symbol>
+  <symbol id="cod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.1"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r=".7"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 6-5 6 5 6m11-12 5 6-5 6M14.5 3l-5 18"/></symbol>
+  <symbol id="knight" viewBox="0 0 24 24"><path d="M6 18q.4-3.3 4-5.3L13 9l-5 2.4-3.3 1-1.2-2L8 5l2-3 1 2c6.5-.2 9.5 6 7.5 14Zm0 0-1.5 3.5h16L18.5 18M9 7h.3"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M2.5 4h19v4h-19ZM4 8v12h16V8M10 12h4"/></symbol>
+</svg>
+<a class="skip" href="#collection">Skip to videos</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="/" aria-label="Max Jann home"><img src="assets/mark.svg" alt="" width="41" height="41">Max Jann</a>
+    <nav aria-label="Video categories">
+      <a href="#official" data-category="music" aria-current="page"><svg><use href="#wave"/></svg>Music</a>
+      <a href="archive.html#philosophy" data-category="philosophy"><svg><use href="#phi"/></svg>Philosophy</a>
+      <a href="archive.html#call-of-duty" data-category="call-of-duty"><svg><use href="#cod"/></svg>Call of Duty</a>
+      <a href="archive.html#coding" data-category="coding"><svg><use href="#code"/></svg>Coding</a>
+      <a href="archive.html#chess" data-category="chess"><svg><use href="#knight"/></svg>Chess</a>
+    </nav>
+    <div class="utility">
+      <button class="icon js-only" id="find" aria-label="Search videos" title="Search videos" aria-haspopup="dialog"><svg><use href="#magnify"/></svg></button>
+      <a class="archive" href="archive.html"><svg><use href="#box"/></svg>Archive</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="stage" aria-label="Featured video" data-cut="bleeding-out">
+    <div class="art"><img id="still" src="assets/art/eclipse.webp" width="1672" height="941" alt="" fetchpriority="high"></div>
+    <div class="wrap lead">
+      <div class="copy" aria-live="polite" aria-atomic="true">
+        <div class="credit"><span class="star" aria-hidden="true"></span><span id="credit">Max Jann X Solas</span></div>
+        <h1>Bleeding <em>Out</em></h1>
+        <p id="line">Nothing couldn’t exist, so God did.</p>
+      </div>
+      <div class="actions">
+        <a id="watch" class="gold" href="https://www.youtube.com/watch?v=6liFVJBGFsw" data-video="6liFVJBGFsw"><svg><use href="#play"/></svg>Play video<span id="duration">3:52</span></a>
+        <a id="external" href="https://www.youtube.com/watch?v=6liFVJBGFsw" target="_blank" rel="noopener"><svg><use href="#youtube"/></svg>YouTube<svg class="diagonal"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="controls js-only" role="group" aria-label="Choose featured film">
+      <div id="steps"></div>
+      <button class="round prev" id="previous" aria-label="Previous featured film"><svg><use href="#next"/></svg></button>
+      <button class="round" id="forward" aria-label="Next featured film"><svg><use href="#next"/></svg></button>
+    </div>
+  </section>
+  <div class="wrap" id="collection" tabindex="-1">
+    <section id="official" aria-labelledby="films-title">
+      <div class="heading">
+        <h2 id="films-title">Official music videos</h2>
+        <span class="rule"></span>
+        <a class="all" id="play-all" href="https://www.youtube.com/watch?v=7yimWywm_9w&amp;list=PLJ2dE1bFWRL8&amp;index=1" aria-label="Play all five official music videos"><svg><use href="#queue"/></svg>Play all</a>
+      </div>
+      <ol class="films">
+        <li><a class="film" href="https://www.youtube.com/watch?v=7yimWywm_9w" data-video="7yimWywm_9w" data-slug="jesus-something-christ" data-art="jfc-017.webp" data-quote="At 0:52, the church gives way to the room where I played the song.">
+          <div class="frame"><img src="assets/art/jfc-082.webp" alt=""><time>2:45</time></div>
+          <h3>Jesus Something Christ</h3><p>JFC</p>
+        </a></li>
+        <li><a class="film" href="https://www.youtube.com/watch?v=-34Vo7t0Y34" data-video="-34Vo7t0Y34" data-slug="afterlife" data-art="stillwater-086.webp" data-quote="Look beneath the singer’s feet. How many voices can you see before you hear them?">
+          <div class="frame"><img src="assets/art/stillwater-012.webp" alt=""><time>2:48</time></div>
+          <h3>Afterli(f)e</h3><p>Stillwater Secrets</p>
+        </a></li>
+        <li><a class="film" href="https://www.youtube.com/watch?v=G5ZPuS8G4Ec" data-video="G5ZPuS8G4Ec" data-slug="ruler" data-art="wing.webp" data-quote="Watch the rose window just before the singers meet.">
+          <div class="frame"><img src="assets/art/ruler.jpg" alt=""><time>3:33</time></div>
+          <h3>Ruler</h3><p>JFC × Stillwater Secrets</p>
+        </a></li>
+        <li><a class="film" href="https://www.youtube.com/watch?v=6liFVJBGFsw" data-video="6liFVJBGFsw" data-slug="bleeding-out" data-art="eclipse.webp" data-quote="Nothing couldn’t exist, so God did." aria-current="true">
+          <div class="frame"><img src="assets/art/roses.webp" alt=""><time>3:52</time></div>
+          <h3>Bleeding Out</h3><p>Max Jann X Solas</p>
+        </a></li>
+        <li><a class="film" href="https://www.youtube.com/watch?v=qSeIgTn3DyI" data-video="qSeIgTn3DyI" data-slug="living-water" data-art="tide-0.webp" data-quote="He plays the guitar for the water. Then the water plays the guitar.">
+          <div class="frame"><img src="assets/art/river.jpg" alt=""><time>3:40</time></div>
+          <h3>Living Water</h3><p>Add Vice for a Friend</p>
+        </a></li>
+      </ol>
+      <div class="album">
+        <a class="record" data-video="ARsaN7k37ho" href="https://www.youtube.com/watch?v=ARsaN7k37ho">
+          <img src="assets/art/record.webp" loading="lazy" width="100" height="100" alt="Cyberalbum cover">
+          <div><span class="label">Full album · 41 songs</span><h2>Cyberalbum <em>Afterglow</em></h2></div>
+          <span class="listen"><svg><use href="#play"/></svg>Play album</span>
+        </a>
+        <a class="album-link" href="/cyberalbum/">Interactive album <svg class="diagonal"><use href="#arrow"/></svg></a>
+      </div>
+      <details class="older"><summary>More music from the archive</summary><div class="rows" id="old-songs"></div></details>
+    </section>
+    <section id="other" hidden aria-labelledby="category-title">
+      <div class="heading">
+        <h2 id="category-title"></h2><span class="rule"></span>
+        <button class="all" id="narrow"><svg><use href="#magnify"/></svg>Search</button>
+      </div>
+      <p class="note" hidden>These videos are not necessarily reflective of my current state of mind.</p>
+      <div class="rows" id="listing"></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <a href="/"><img src="assets/mark.svg" width="29" height="29" alt="">Max Jann</a>
+  <a href="/solas/">Solas</a>
+  <a href="https://www.youtube.com/@Cloudland117" target="_blank" rel="noopener">Codejoy <svg class="diagonal"><use href="#arrow"/></svg></a>
+  <a href="archive.html">Full archive <svg><use href="#box"/></svg></a>
+</footer>
+<dialog id="theater" aria-labelledby="playing">
+  <div class="dialog-bar"><h2 id="playing"></h2><button class="round" data-dismiss aria-label="Close video" autofocus><svg><use href="#cross"/></svg></button></div>
+  <div id="screens"></div>
+  <div class="player-info"><div id="direct"></div><div id="adjacent"></div></div>
+</dialog>
+<dialog id="finder" aria-labelledby="search-label">
+  <div class="dialog-bar"><h2 id="search-label">Search videos</h2><button class="round" data-dismiss aria-label="Close search"><svg><use href="#cross"/></svg></button></div>
+  <label class="input"><svg><use href="#magnify"/></svg><input id="query" aria-label="Search by title or category" type="search" placeholder="Search by title or category" autocapitalize="off" autocomplete="off" autofocus></label>
+  <div class="summary"><span id="result-count" role="status"></span><button id="scope" hidden>Search all videos</button></div>
+  <div id="results"></div>
+</dialog>
+</body>
+</html>
