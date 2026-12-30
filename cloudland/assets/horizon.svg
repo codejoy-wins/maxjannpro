@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="320" fill="none" viewBox="0 0 1600 320">
+<defs>
+ <linearGradient id="h" x2="0" y2="1"><stop stop-color="#97768c" stop-opacity=".09"/><stop offset=".95" stop-color="#a3779b" stop-opacity=".22"/></linearGradient>
+ <linearGradient id="k"><stop stop-color="#e0b483" stop-opacity=".49"/><stop offset=".58" stop-color="#edb5bf" stop-opacity="0"/><stop offset="1" stop-color="#edb5bf" stop-opacity=".32"/></linearGradient>
+ <path id="ridge" d="M-45 119Q18 124 84 159T190 188L257 207L320 212Q390 240 463 226T646 208L713 197L799 213L941 198L1193 239L1363 195L1422 200L1496 162L1550 150L1645 124"/>
+ <path id="valley" d="M-40 190L58 211L93 238L131 247L165 262L287 269L387 263L450 246L505 240L543 227L565 223L622 199L653 208L718 207L776 221L849 238L1006 269L1267 253L1397 235L1550 194L1640 160"/>
+</defs>
+<path fill="url(#h)" d="M-45 119Q18 124 84 159T190 188L257 207L320 212Q390 240 463 226T646 208L713 197L799 213L941 198L1193 239L1363 195L1422 200L1496 162L1550 150L1645 124V321H-45Z"/>
+<g stroke="url(#k)" stroke-width=".9"><use href="#ridge"/><use href="#ridge" y="6" opacity=".53"/><use href="#ridge" y="11" opacity=".29"/></g>
+<path fill="#100b1e" opacity=".57" d="M-40 190L58 211L93 238L131 247L165 262L287 269L387 263L450 246L505 240L543 227L565 223L622 199L653 208L718 207L776 221L849 238L1006 269L1267 253L1397 235L1550 194L1640 160V322H-40Z"/>
+<g stroke="url(#k)" stroke-width=".8"><use href="#valley"/><use href="#valley" y="4" opacity=".5"/></g>
+<path d="M-2 264Q79 255 160 287T424 288L571 263Q737 249 937 282T1275 324L1570 258L1610 234V324H-2Z" fill="url(#h)"/>
+</svg>

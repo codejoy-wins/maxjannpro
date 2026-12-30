@@ -630,23 +630,22 @@ body:has(#ev-full[open]){overflow:hidden}
 
 <button type="button" class="burger" aria-expanded="false" aria-controls="rainbow-navigation" aria-label="Menu"><i></i></button>
 <ul id="rainbow-navigation" class="nav-links super right" aria-label="Main navigation">
-                <li><a href='/about.html' rel='noopener' target='_blank'>About</a></li>
+                <li><a href='/about' rel='noopener' target='_blank'>About</a></li>
                 <li><a aria-label='Blog — Asha, the real truth' class='blog-portal' href='/blog' rel='noopener' target='_blank'><span class="blog-label" aria-hidden="true"><span class="blog-default">Blog</span><span class="blog-secret">Asha</span></span></a></li>
                 <li><a href='/cyberalbum/' rel='noopener' target='_blank'>Cyberalbum</a></li>
                 <li><a href='/Ali3n/' rel='noopener' target='_blank'>DJ Ali3ns</a></li>
-                <li><a href='/projects.html' rel='noopener' target='_blank'>Projects</a></li>
-                <li><a href="/education">Education</a></li><li><a href="/game">Game Design</a></li><li><a href='/games.html' rel='noopener' target='_blank'>Games</a></li>
-                <li><a href='/visual/' rel='noopener' target='_blank'>Hypnosis</a></li>
-                <li><a href='/art.html' rel='noopener' target='_blank'>Art</a></li>
-                <li><a href='/book.html' rel='noopener' target='_blank'>Book</a></li>
-                <li><a href='/chess.html' rel='noopener' target='_blank'>Chess</a></li>
-                <!-- <li><a href='/articles.html' rel='noopener' target='_blank'>Articles</a></li> -->
+                <li><a href='/projects' rel='noopener' target='_blank'>Projects</a></li>
+                <li><a href="/education">Education</a></li>
+                <li><a href="/game">Game Design</a></li>
+                <li><a href='/visual/' rel='noopener' target='_blank'>Anti-Hypnosis</a></li>
+                <li><a href='/art' rel='noopener' target='_blank'>Art</a></li>
+                <li><a href='/book' rel='noopener' target='_blank'>Book</a></li>
+                <li><a href='/chess' rel='noopener' target='_blank'>Chess</a></li>
                 <li><a href='/meme/' rel='noopener' target='_blank'>Meme Creator</a></li>
-                <li><a href='/music.html' rel='noopener' target='_blank'>Music</a></li>
-                <li><a href='/resume.html' rel='noopener' target='_blank'>Resume</a></li>
-                <li><a href='/story.html' rel='noopener' target='_blank'>Stories</a></li>
-                <li><a href='/videos.html' rel='noopener' target='_blank'>Videos</a></li>
-                <li><a href='/contact.html' rel='noopener' target='_blank'>Contact</a></li>
+                <li><a href='/resume' rel='noopener' target='_blank'>Resume</a></li>
+                <li><a href='/story' rel='noopener' target='_blank'>Stories</a></li>
+                <li><a href='/videos' rel='noopener' target='_blank'>Videos</a></li>
+                <li><a href='/contact' rel='noopener' target='_blank'>Contact</a></li>
                 <li><a href='/solas/' rel='noopener' target='_blank' class="ev-wing-nav">Solas <span aria-hidden="true">✦</span></a></li>
                 <li><a href='/gem/' rel='noopener' target='_blank' class="ev-wing-nav">Gem <span aria-hidden="true">◈</span></a></li>
                 <li><a href='/shop/' rel='noopener' target='_blank'>Shop</a></li>
@@ -667,19 +666,19 @@ body:has(#ev-full[open]){overflow:hidden}
 <section id="sound" class="glow" aria-label="Music player">
 <audio id="player" preload="metadata"></audio>
 <div class="between"><a class="album" href="/cyberalbum/">Cyberalbum <span class="full">Full player</span><span>↗</span></a><button id="browse" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 11h18M3 17h10m4-2 5 3-5 3z"/></svg>Tracks</button></div>
-<div class="record"><img id="art" src="cyberalbum/art/bleeding-out-rose.webp" alt="">
-<div><div class="eyebrow" id="trackno">14 / 41</div><h2 id="descsong2" aria-live="polite">Bleeding Out</h2></div>
+<div class="record"><img id="art" alt="">
+<div><div class="eyebrow" id="trackno"></div><h2 id="descsong2" aria-live="polite"></h2></div>
 <div id="versions"><button id="human" aria-pressed="false">Original</button><button id="ai" aria-pressed="true">Afterglow</button></div></div>
 <div class="timeline"><time id="now">0:00</time><div class="rail"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" step="1" aria-label="Seek in track" type="range" min="0" max="10000" value="0"></div><time id="duration"></time></div>
 <div class="between controls">
-<button id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
+<button id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg></button>
 
 <button id="reverse" aria-pressed="false" title="Reverse repeat" aria-label="Reverse repeat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1m4 11-4-4 4-4M3 18h14a4 4 0 0 0 4-4v-1"/></svg></button>
 <div class="photos">
 <button id="water" aria-label="Previous song"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
 <button id="treeternal" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5h4v14H6ZM14 5h4v14h-4Z"/></svg></button>
 <button id="air" aria-label="Next song"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button></div>
-<button id="repeat" aria-pressed="true" title="Repeat album" aria-label="Repeat album"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1m4 11-4-4 4-4M3 18h14a4 4 0 0 0 4-4v-1"/></svg></button><button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="slash" d="M3 3l18 18"/></svg></button>
+<button id="repeat" aria-pressed="false" title="Repeat album" aria-label="Repeat album"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1m4 11-4-4 4-4M3 18h14a4 4 0 0 0 4-4v-1"/></svg></button><button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="slash" d="M3 3l18 18"/></svg></button>
 </div><div class="between extra"><button id="jump"></button><input type="range" min="0" max="100" value="100" id="volume" aria-label="Volume"></div><div id="error" role="status"></div>
 </section>
 </div></section>
@@ -779,7 +778,7 @@ body:has(#ev-full[open]){overflow:hidden}
   </div>
 </div>
 <div><a class="eyebrow" href="/blog">About me</a><h2>Call me <em>Elam.</em></h2><p>I hand-coded the skeleton of this website. Now AI is helping with the nervous system.</p><p>People used to say this website is all over the place, but I prefer the term “omnipresent.”</p>
-<div class="links"><a href="/about">About Max ↗</a><a href="/resume">Résumé ↗</a><a href="fly.html">Fly through it ↗</a></div></div></div>
+<div class="links"><a href="/about">About Max ↗</a><a href="/resume">Résumé ↗</a><a href="/fly">Fly through it ↗</a></div></div></div>
 <details id="story"><summary>Why I built Cloudland</summary><article><div class="innertextx">
             
             <p>
@@ -810,10 +809,10 @@ body:has(#ev-full[open]){overflow:hidden}
                 I reimagined the <a href='/unreal/' target='_blank'>Shock Rifle from Unreal Tournament in Unreal Engine</a> , but I accidentally deleted the whole project!  Then I tried making an RTS, and got pretty far with that, but then I messed it up the other day trying to delete print statements.  Making a video game has always been a dream of mine, because you can fit so many different types of art into one playable experience, and I think that's a really exciting way to bring all my skills together.
             </p>
             
-            <p class="perplex">I coded a <a href="mewthree.html">pokemon web application</a>  that lets you choose your pokemon team and challenge the A.I. Mewthree, who responds using ChatGPT
+            <p class="perplex">I coded a <a href="/mewthree">pokemon web application</a>  that lets you choose your pokemon team and challenge the A.I. Mewthree, who responds using ChatGPT
             </p>
             
-            <p>I have a <a href="education.html">philosophy degree</a> from UC Santa Cruz and I went to coding bootcamp at Coding Dojo.</p>
+            <p>I have a <a href="/education">philosophy degree</a> from UC Santa Cruz and I went to coding bootcamp at Coding Dojo.</p>
             <p>
                 After graduating from UCSC and Coding Dojo, I decided to write (not send) a letter to google declining their job offer, claiming that I was doing more important work at <a href="https://maxjann.com">maxjann.com</a> and with my company Jann Software.  After I wrote this letter and entered the mindspace of being the kind of guy who says No to google, google recruited me within a month.  I think this is a clue as to how the universe works, and manifestation.
             </p>
@@ -824,7 +823,7 @@ body:has(#ev-full[open]){overflow:hidden}
                 A few years ago, I moved to Texas and I had a job for 6 months as a junior software engineer intern, but it was temporary and part-time, and I was focusing on my other job as a Test Technician of computer servers.  My current role as an Engineering Tech in the semiconductor business gives me the financial flexibility to do software development for myself with AI.  It's starting to become cost-effective to build and manage websites for others.
             </p>
             <p>
-                I play <a href="chess.html">chess</a> in the 99.8th percentile online, and I feel like in order to reach the next level I have to take better care of my physical body.  
+                I play <a href="/chess">chess</a> in the 99.8th percentile online, and I feel like in order to reach the next level I have to take better care of my physical body.  
             </p>
             <p>
                 Some of my opinions are controversial, and my hope is that by providing the full context of who I am, you can see that I'm a multidimensional person.  I'm also intentionally hiding some of my best content in plain sight, only available for those who seek it for the right reasons.  This website is like a portal. &nbsp; <a href='/projects' target='_blank'>Jump in.</a>
@@ -1007,7 +1006,7 @@ body:has(#ev-full[open]){overflow:hidden}
                 I've tried writing some <a href='/code' target='_blank'>code</a> to bring about superintelligent AI using a <a href='/runaway-revision' target='_blank'>metalearning algorithm</a>
             </p>
             <p class="code">
-                Try my free-to-use and ad-free cyberprophet apps <a href="/numerology.html">Numerology</a> and <a href='/astrology.html' target='_blank'>Astrology</a>
+                Try my free-to-use and ad-free cyberprophet apps <a href="/numerology">Numerology</a> and <a href='/astrology' target='_blank'>Astrology</a>
             </p>
 
             <p class="secret">Thank you for using your laptop</p>
@@ -1095,7 +1094,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.classList.con
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const player=$('player'),album=window.CYBERALBUM||[],library=$('library'),songs=$('songs');
 // let archive=!album.length,view=archive,side='original',idx=Math.max(0,album.findIndex(s=>s.id==='alphabet'||s.title==='alphaBet'));
-let archive=!album.length,view=archive,side='afterglow',idx=Math.max(0,album.findIndex(s=>s.id==='bleeding-out'));
+let archive=!album.length,view=archive,side='afterglow',idx=Math.floor(Math.random()*album.length);
 let pending=null,bag=[],past=[],forward=[],started=false,offscreen=false,generation=0;
 const tracks=()=>archive?smartSongs:album,track=()=>tracks()[idx],take=()=>archive?track():track()[side];
 const pad=n=>String(n).padStart(2,'0'),time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
