@@ -10,8 +10,46 @@ const play = byId('play');
 const canvas = byId('spectrum');
 const brush = canvas.getContext('2d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = byId('motion');
 let host = 'Vesper', track = null, selection = 0, logged = false;
 let context, analyser, gain, bins, frame;
+let bassGlow = 0, activeHost = null;
+let onAir = false, motionEnabled = !reducedMotion.matches, stageVisible = true;
+
+// Only the music element owns transport. Muted DJ loops follow actual playback,
+// never a click alone. A slow, blocked, or missing video leaves the portrait up.
+function wantsLoop(button) {
+  return onAir && !audio.paused && !audio.ended && !audio.error &&
+    button.dataset.dj === host && motionEnabled && stageVisible && !document.hidden;
+}
+
+function syncHosts() {
+  hosts.forEach(button => {
+    const clip = button.querySelector('video');
+    button.classList.toggle('on-air', onAir && button.dataset.dj === host);
+    if (!clip) return;
+    if (!wantsLoop(button)) {
+      button.classList.remove('performing');
+      if (!clip.paused) clip.pause();
+    } else if (clip.paused && !clip.error) {
+      clip.muted = true;
+      if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
+      clip.play().catch(() => {
+        // An older play() may reject after the user has already switched back.
+        if (clip.paused) button.classList.remove('performing');
+      });
+    }
+  });
+}
+
+function setMotion(enabled) {
+  motionEnabled = enabled;
+  document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+  motion.setAttribute('aria-pressed', String(enabled));
+  motion.title = enabled ? 'Turn motion off' : 'Turn motion on';
+  syncHosts();
+  visualize();
+}
 
 function drawTrack(name) {
   const bag = remaining[name];
@@ -66,8 +104,16 @@ function visualize() {
   }
   brush.setTransform(ratio, 0, 0, ratio, 0, 0);
   brush.clearRect(0, 0, w, h);
-  const live = analyser && !audio.paused && !audio.ended && !reducedMotion.matches;
-  if (live) analyser.getByteFrequencyData(bins);
+  const live = analyser && onAir && motionEnabled;
+  if (live) {
+    analyser.getByteFrequencyData(bins);
+    if (activeHost && stageVisible && activeHost.classList.contains("performing")) {
+      // A softened reflection on the vinyl follows low frequencies in the current song.
+      const low = (bins[1] + bins[2] + bins[3] + bins[4]) / (4 * 255);
+      bassGlow += (low ** 3 * .28 - bassGlow) * .24;
+      activeHost.style.setProperty("--bass", bassGlow.toFixed(3));
+    }
+  }
   const bars = Math.max(2, Math.floor(w / 5));
   for (let i = 0; i < bars; i++) {
     const u = i / (bars - 1);
@@ -86,6 +132,7 @@ function message(text) {
 }
 
 function showError() {
+  onAir = false;
   byId('state').textContent = host + ' / Unavailable';
   message('This track could not be loaded. Press play to retry, or tap the DJ for another pick.');
   syncTransport();
@@ -93,9 +140,9 @@ function showError() {
 
 function syncTransport() {
   const action = audio.paused || audio.ended || audio.error ? 'Play' : 'Pause';
-  play.textContent = action === 'Play' ? '▶' : 'Ⅱ';
   play.setAttribute('aria-label', action + ' music');
   play.title = action + ' music';
+  syncHosts();
   visualize();
 }
 
@@ -109,13 +156,19 @@ async function startAudio() {
   } catch (err) {
     if (selection !== ticket || err.name === 'AbortError') return;
     if (err.name === 'NotAllowedError') {
+      onAir = false;
       byId('state').textContent = host + ' / Ready';
       message('Press play to start this track.');
+      syncTransport();
     } else showError();
   }
 }
 function pick(name) {
+  onAir = false;
   host = name;
+  activeHost = hosts.find(button => button.dataset.dj === name);
+  bassGlow = 0;
+  activeHost.style.removeProperty("--bass");
   track = drawTrack(name);
   selection++;
   logged = false;
@@ -129,6 +182,7 @@ function pick(name) {
   art.removeAttribute('src');
   if (track.picture) art.src = '/static/img/' + encodeURIComponent(track.picture);
   audio.src = '/static/audio/' + encodeURIComponent(track.song) + '.mp3';
+  syncTransport();
   updateTime();
   startAudio();
 }
@@ -146,6 +200,15 @@ function updateTime() {
 hosts.forEach(button => {
   button.querySelector('.count').textContent = decks[button.dataset.dj].length + ' tracks';
   button.onclick = () => pick(button.dataset.dj);
+  const clip = button.querySelector('video');
+  if (!clip) return;
+  clip.onplaying = () => {
+    if (!wantsLoop(button)) clip.pause();
+    button.classList.toggle('performing', wantsLoop(button) && !clip.paused && !clip.error);
+  };
+  clip.onpause = clip.onwaiting = clip.onerror = () => {
+    if (clip.paused || clip.error || clip.readyState < 3) button.classList.remove('performing');
+  };
 });
 play.onclick = () => {
   if (!track) pick(host);
@@ -157,7 +220,10 @@ byId('art').onload = () => { byId('art').hidden = false; };
 byId('art').onerror = () => { byId('art').hidden = true; };
 volume.oninput = setVolume;
 seek.oninput = () => { if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(seek.value) / 100; };
-audio.onplaying = () => {
+audio.onplay = syncTransport;
+audio.onplaying = audio.onseeked = () => {
+  if (!track || audio.paused || audio.ended || audio.error || audio.seeking || audio.readyState < 3) return;
+  onAir = true;
   message('');
   byId('state').textContent = host + ' / On air';
   if (!logged) {
@@ -171,14 +237,29 @@ audio.onplaying = () => {
   syncTransport();
 };
 audio.onpause = () => {
-  if (track && !audio.ended && !audio.error && audio.readyState) byId('state').textContent = host + ' / Paused';
+  if (!audio.paused) return;
+  onAir = false;
+  if (track && !audio.ended && !audio.error) byId('state').textContent = host + ' / Paused';
   syncTransport();
 };
-audio.onended = () => pick(host);
-audio.onerror = showError;
+audio.onwaiting = () => {
+  if (audio.paused || audio.ended || audio.error) return;
+  onAir = false;
+  byId('state').textContent = host + (logged ? ' / Buffering' : ' / Cueing');
+  syncTransport();
+};
+audio.onended = () => { if (audio.ended) pick(host); };
+audio.onerror = () => { if (audio.error) showError(); };
 audio.ontimeupdate = audio.ondurationchange = updateTime;
-document.addEventListener('visibilitychange', visualize);
-reducedMotion.addEventListener('change', visualize);
+motion.onclick = () => setMotion(!motionEnabled);
+document.addEventListener('visibilitychange', syncTransport);
+reducedMotion.addEventListener('change', event => setMotion(!event.matches));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    stageVisible = entry.isIntersecting;
+    syncHosts();
+  }).observe(document.querySelector('.hosts'));
+}
 window.addEventListener('resize', visualize);
 setVolume();
-visualize();
+setMotion(motionEnabled);
