@@ -1,68 +1,108 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="off">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0a11">
-  <title>DJ ALI3N · Jann Software</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e16">
+  <title>DJ ALI3N · Cloudland Orbital Radio</title>
+  <meta name="description" content="A window seat in Cloudland. Pick Vesper or Vector and listen to a shuffled set aboard DJ ALI3N.">
   <link rel="icon" href="assets/mj3.png">
-  <link rel="stylesheet" href="alien.css">
+  <link rel="stylesheet" href="alien.css?v=orbit1">
   <script src="tracks.js" defer></script>
-  <script src="player.js" defer></script>
+  <script src="player.js?v=orbit1" defer></script>
 </head>
 <body>
+  <div class="cabin" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/loft.webp">
+      <img src="assets/lounge.webp" alt="" fetchpriority="high">
+    </picture>
+    <canvas id="stars"></canvas>
+  </div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="start" viewBox="0 0 24 24"><path d="M6 4.7a1 1 0 0 1 1.55-.85l12 7.31a1 1 0 0 1 0 1.68l-12 7.31A1 1 0 0 1 6 19.3z"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1.55-.83l10.5 7a1 1 0 0 1 0 1.66l-10.5 7A1 1 0 0 1 4 19zM18 4h2.6v16H18z"/></symbol>
+    <symbol id="disc" viewBox="0 0 26 26"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="13" cy="13" r="8.6"/><path d="M6.2 10.2C-8 22.6 13.3 14 21 10.6s1-4.4-2.8-3.7"/></g><path d="M6 1v6M3 4h6" stroke="currentColor" stroke-width="1.2"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7m7-4v8l5-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="m4 16 12-12M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   </svg>
   <header>
-    <a href="/" class="brand"><img src="assets/mj3.png" width="30" height="30" alt="">Jann Software</a>
-    <a class="archive" href="/alien">Original DJ Aliens <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a href="/" class="brand"><img src="assets/mj3.png" width="34" height="34" alt="">Jann Software</a>
+    <div class="options">
+      <button type="button" id="motion" aria-pressed="false" aria-label="DJ and cabin motion"><span class="switch" aria-hidden="true"></span>Motion</button>
+      <button type="button" id="window" aria-pressed="false" aria-controls="booth" title="Look out the window"><svg aria-hidden="true"><use href="#disc"/></svg><span>Window seat</span></button>
+    </div>
   </header>
   <main>
-    <div class="mast">
-      <h1>DJ ALI<b>3</b>N</h1>
-      <p>Tap a DJ to shuffle their tracks.<br> Tap again to skip.</p>
-      <button id="motion" aria-pressed="false" aria-label="DJ motion">
-        <span class="switch" aria-hidden="true"></span>Motion
-      </button>
+    <div id="booth">
+      <div class="mast">
+        <h1>
+          <span class="sr">DJ ALI3N</span>
+          <svg class="mark" viewBox="0 0 434 60" aria-hidden="true">
+            <defs>
+              <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#fffdf4"/><stop offset=".58" stop-color="#fff2d6"/><stop offset="1" stop-color="#ebd0a3"/>
+              </linearGradient>
+              <linearGradient id="amber" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#ffeab4"/><stop offset=".57" stop-color="#ffd084"/><stop offset="1" stop-color="#e79443"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(14 5) skewX(-14)" fill="url(#ivory)" fill-rule="evenodd">
+              <path d="M0 0H42Q61 0 61 18V32Q61 50 42 50H0V16H14V39H39Q47 39 47 31V19Q47 11 39 11H0Z"/>
+              <path d="M68 29H82V33Q82 39 88 39H102Q108 39 108 33V0H122V34Q122 50 106 50H84Q68 50 68 34Z"/>
+              <path d="M137 50 164 0H183L210 50H194L189 40H161L167 29H183L173 10L152 50Z"/>
+              <path d="M215 0H229V38H264V50H215Z M271 0H285V50H271Z"/>
+              <path fill="url(#amber)" d="M293 0H334Q349 0 349 13V16Q349 23 342 25Q349 27 349 34V37Q349 50 334 50H293V39H330Q335 39 335 35Q335 30 330 30H301V20H330Q335 20 335 15Q335 11 330 11H293Z"/>
+            </g>
+            <path transform="translate(14 5) skewX(-14) scale(.90 1)" fill="url(#ivory)" d="M397 50V0H418L449 37V0H463V50H443L411 13V50Z"/>
+          </svg>
+        </h1>
+        <p>Cloudland Orbital Radio</p>
+      </div>
+      <section class="hosts" aria-label="Choose your DJ">
+        <button type="button" class="host" data-dj="Vesper" aria-label="Shuffle Vesper’s tracks">
+          <span class="scene">
+            <img src="assets/dj-0.webp" alt="Vesper at a gold and violet orbital turntable" fetchpriority="high">
+            <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" data-src="assets/dj-0.mp4?v=orbit1"></video>
+          </span>
+          <span class="channel"><i></i><span>CH 01</span><em>On air</em></span>
+          <span class="caption"><strong>Vesper</strong><span class="count"></span></span>
+          <span class="pick" aria-hidden="true"><svg><use href="#start"/></svg><svg><use href="#next"/></svg></span>
+        </button>
+        <button type="button" class="host" data-dj="Vector" aria-label="Shuffle Vector’s tracks">
+          <span class="scene">
+            <img src="assets/dj-1.webp" alt="Vector mixing at an emerald-lit console" fetchpriority="high">
+            <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" data-src="assets/dj-1.mp4"></video>
+          </span>
+          <span class="channel"><i></i><span>CH 02</span><em>On air</em></span>
+          <span class="caption"><strong>Vector</strong><span class="count"></span></span>
+          <span class="pick" aria-hidden="true"><svg><use href="#start"/></svg><svg><use href="#next"/></svg></span>
+        </button>
+      </section>
     </div>
-    <section class="hosts" aria-label="Choose your DJ">
-      <button class="host" data-dj="Vesper" aria-label="Shuffle Vesper’s tracks">
-        <span class="scene">
-          <img src="assets/dj-0.webp" alt="Vesper at a gold and violet orbital turntable" fetchpriority="high">
-          <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" data-src="assets/dj-0.mp4"></video>
-        </span>
-        <span class="channel"><i></i><span>Channel A</span><em>On air</em></span>
-        <span class="caption"><strong>Vesper</strong><span class="count"></span></span>
-        <span class="pick" aria-hidden="true"><svg><use href="#start"/></svg><svg><use href="#next"/></svg></span>
-      </button>
-      <button class="host" data-dj="Vector" aria-label="Shuffle Vector’s tracks">
-        <span class="scene">
-          <img src="assets/dj-1.webp" alt="Vector mixing at an emerald-lit console" fetchpriority="high">
-          <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" data-src="assets/dj-1.mp4"></video>
-        </span>
-        <span class="channel"><i></i><span>Channel B</span><em>On air</em></span>
-        <span class="caption"><strong>Vector</strong><span class="count"></span></span>
-        <span class="pick" aria-hidden="true"><svg><use href="#start"/></svg><svg><use href="#next"/></svg></span>
-      </button>
-    </section>
     <section class="deck" aria-label="Music player">
-      <canvas id="spectrum" aria-hidden="true"></canvas>
       <div class="console">
         <div class="record">
           <div id="sleeve" aria-hidden="true"><span></span><img id="art" hidden alt=""></div>
-          <div class="meta" aria-live="polite">
-            <span id="state" class="label">Standby</span>
+          <div class="meta" aria-live="polite" aria-atomic="true">
+            <span id="state" class="label">Welcome aboard</span>
             <h2 id="title">Choose your DJ</h2>
-            <p id="artist"></p>
+            <p id="artist">Tap to play. Tap again to skip.</p>
           </div>
         </div>
         <div class="transport">
-          <button id="play" aria-label="Play music" title="Play music"><svg aria-hidden="true"><use href="#start"/></svg></button>
-          <button id="skip" title="Shuffle next track" aria-label="Shuffle next track"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button type="button" id="back" title="Previous track" aria-label="Previous track" disabled><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button type="button" id="play" aria-label="Play music" title="Play music"><svg aria-hidden="true"><use href="#start"/></svg></button>
+          <button type="button" id="skip" title="Shuffle next track" aria-label="Shuffle next track"><svg aria-hidden="true"><use href="#next"/></svg></button>
         </div>
-        <label class="volume"><span class="label">Volume</span><input id="volume" aria-label="Volume" type="range" min="0" max="100" value="75"></label>
+        <div class="output">
+          <canvas id="spectrum" aria-hidden="true"></canvas>
+          <div class="volume">
+            <button type="button" id="mute" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#speaker"/><path id="sound" d="M15 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path id="silent" d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="1.8"/></svg></button>
+            <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="75">
+          </div>
+        </div>
       </div>
       <div class="timeline">
         <time id="elapsed">0:00</time>
@@ -71,7 +111,13 @@
       </div>
       <p id="message" role="status" hidden></p>
     </section>
-    <details id="log"><summary>Session history</summary><ol id="history"><li>Your played tracks appear here.</li></ol></details>
+    <div class="lower">
+      <details id="log">
+        <summary><svg aria-hidden="true"><use href="#list"/></svg>Session history <span id="played"></span><svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 8 11 13 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <ol id="history"><li>Played tracks will appear here. Select one to hear it again.</li></ol>
+      </details>
+      <a class="archive" href="/alien">Original DJ Aliens <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
   </main>
   <audio id="music" preload="none"></audio>
   <noscript>Enable JavaScript to play the DJ sets.</noscript>

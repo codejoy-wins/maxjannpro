@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KWC+fzcuk70pfTDIqjuJMRdMHjsvdpDLMgCauY+zbS8=' 'sha256-A16CGPJsqmtwe/HaPZJIBdbG7XcyERSmWA2A6xU5xC8='; style-src 'self' 'sha256-/k+wQRaT8sgE9MUYBeX6mIIaADiAIGPdbz/ulBvH6PE='; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Protocol 10 · Learning to Learn</title><meta name="description" content="A working learning-strategy experiment inspired by Runaway AI. Train, compare, test, and inspect the source."><link rel="shortcut icon" type="image/png" href="/static/img/mj3.png"><style>
+:root{color-scheme:dark;--gold:#dfbd75;--muted:#a4b3ad;--line:#33413b}*{box-sizing:border-box}body{margin:0;background:#0b1411;color:#e8e9de;font:17px/1.65 Georgia,serif}main{max-width:1100px;margin:auto;padding:clamp(20px,5vw,60px)}nav{display:flex;gap:24px;flex-wrap:wrap;font:13px/1.6 monospace}a{color:var(--gold)}header{padding:64px 0 30px}.tag{font:12px/1.6 monospace;letter-spacing:.17em;color:var(--gold)}h1{font-weight:400;font-size:clamp(40px,7vw,76px);line-height:1.06;margin:18px 0}h2{font-weight:400;font-size:29px}p{max-width:760px}.lead{font-size:23px;color:#d6d9c6}.panel{border:1px solid var(--line);padding:clamp(18px,4vw,32px);margin:28px 0;background:#111e18;border-radius:8px}.controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap}label{display:grid;gap:6px;font:14px/1.6 system-ui}button,select{font:15px system-ui;padding:12px 17px;border:1px solid #63715e;border-radius:4px;background:#182c22;color:#fff}button{cursor:pointer;background:var(--gold);color:#161d13;font-weight:700}button:disabled{opacity:.6;cursor:wait}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #eecf7e;outline-offset:5px}.hint{font:14px/1.65 system-ui;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.metric{padding:18px;background:#0a1410;border:1px solid var(--line)}.metric span{display:block;font:12px/1.5 monospace;color:var(--muted)}.metric strong{font:26px/1.7 monospace;color:var(--gold)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font:14px/1.6 monospace}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--gold)}pre{overflow:auto;max-width:100%;padding:22px;background:#060e0a;border:1px solid var(--line);font:13px/1.65 monospace;color:#bdd7be;tab-size:4}summary{cursor:pointer;color:var(--gold);font:16px/1.6 system-ui}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px}.paper{background:linear-gradient(115deg,#e9d9b1,#d7c296);color:#29251b;padding:26px;border-radius:4px}.paper p{margin:0}code{font-family:monospace}#status{min-height:1.7em}
+</style>
+<link rel="stylesheet" href="gem/protocol-11.css">
+<script src="gem/protocol-11.js" defer></script>
+</head><body><main><nav aria-label="Main"><a href="https://www.maxjann.com/">Cloudland</a><a href="https://www.maxjann.com/runaway">Runaway AI</a><a href='/runaway-revision'>Read the screenplay</a><a href="#experiment">Run experiment</a><a href="#source">Inspect source</a><a href="#protocol-11">Propose a candidate</a></nav><header><div class="tag">ESOTECH / PROTOCOL 10 / FICTION MEETS EXPERIMENT</div><h1>Before intelligence.<br>A better way to learn.</h1><p class="lead">Craig Teroh compared his engineers’ learning strategies. You can run a small version of that idea here.</p><p>Train nine candidates. Select using validation examples. Then measure the winner on entirely new tasks. Every score below comes from actual predictions.</p><p class="hint">Harbor Note · <a href="gem/index.html#charter">Governed by the AI Harbor Charter · Wing 02</a></p></header>
+<section class="paper"><p><strong>The useful distinction:</strong> training learns an answer within a task. This experiment selects a learning strategy across tasks. It does not create the fictional Meta, consciousness, or general intelligence.</p></section>
+<section class="panel" id="experiment"><h2>The experiment</h2><div class="controls"><label>Development tasks<select id="development"><option value="linear">Straight lines</option><option value="quadratic" selected>Curves</option></select></label><label>Unseen test tasks<select id="evaluation"><option value="same" selected>Same family</option><option value="sine">Different family: sine waves</option></select></label><button id="run" type="button">Run Protocol 10</button></div><p class="hint">Each candidate gets 8 development tasks and 250 training steps per task. Select by validation error; test once on 12 fresh tasks. Fixed seeds make comparisons repeatable. Everything runs locally after you press Run.</p><p id="status" role="status" aria-live="polite">Ready. No models have been trained yet.</p><div id="results" hidden><div class="metrics"><div class="metric"><span>UNSEEN TEST ERROR · LOWER IS BETTER</span><strong id="testError"></strong></div><div class="metric"><span>TRAINING-MEAN BASELINE ERROR</span><strong id="baseline"></strong></div><div class="metric"><span>SELECTED POLYNOMIAL DEGREE</span><strong id="degree"></strong></div></div><p id="interpretation"></p><div class="scroll"><table><caption>Candidate ranking on development validation data</caption><thead><tr><th scope="col">Degree</th><th scope="col">Learning rate</th><th scope="col">Validation error</th></tr></thead><tbody id="ranking"></tbody></table></div></div></section>
+<details class="panel" id="protocol-11">
+  <summary>Protocol 11 · Propose a Candidate</summary>
+  <p class="hint">The <a href="gem/protocol-11.html">Wing 02 lab</a> always compares curves with sine waves. Your Protocol 10 choices and results stay separate.</p>
+  <div class="p11 p11-compact" id="p11"><p class="hint">Enable JavaScript to try the lab here.</p></div>
+</details>
+<section><h2>What should you notice?</h2><p><strong>Keep training and testing separate.</strong> A configuration that wins on familiar examples may fail on a new kind of problem. Try curves first, then switch only the unseen tasks to sine waves. The selected configuration will stay the same: the final test never chooses the winner.</p><p><strong>Do not confuse a score with a mind.</strong> These candidates learn polynomial coefficients using gradient descent. The outer loop compares degree and learning rate. This is a bounded hyperparameter search across tasks, not a new general-purpose learning algorithm.</p><p class="hint">The data is synthetic. Test examples and task seeds are held out, but all tasks share this generator’s assumptions. Repeatedly designing the experiment around the displayed test score would also turn that score into development feedback; a real study needs a final untouched evaluation.</p></section>
+<section id="source"><h2>Nothing hidden behind the result.</h2><details open><summary>Browser experiment · JavaScript source</summary><pre tabindex="0"><code id="jsSource"></code></pre></details><details><summary>Python companion · standalone standard-library version</summary><p class="hint">This companion uses its own seeded data generator and 300 training steps. Its numerical results differ from the browser experiment; it demonstrates the same train / select / unseen-test design.</p><pre tabindex="0"><code>&quot;&quot;&quot;Protocol 10: a small, reproducible learning-strategy selection experiment.
+Inspired by Maxwell Jann&#x27;s Runaway AI. Python 3; no dependencies.
+This is bounded model selection across tasks, not AGI or self-modifying AI.
+&quot;&quot;&quot;
+from dataclasses import dataclass
+from random import Random
+from statistics import mean
+import math
+
+@dataclass(frozen=True)
+class Strategy:
+    degree: int
+    rate: float
+    steps: int = 300
+
+def task(seed):
+    &quot;&quot;&quot;Independent noisy quadratic tasks with disjoint train/validation/test samples.&quot;&quot;&quot;
+    rng = Random(seed)
+    coefficients = [rng.uniform(-2, 2) for _ in range(3)]
+    def sample(n):
+        rows = []
+        for _ in range(n):
+            x = rng.uniform(-1, 1)
+            y = sum(c * x**j for j, c in enumerate(coefficients)) + rng.gauss(0, 0.05)
+            rows.append((x, y))
+        return rows
+    return sample(32), sample(32), sample(128)
+
+def predict(weights, x):
+    return sum(w * x**j for j, w in enumerate(weights))
+
+def mse(weights, rows):
+    return mean((predict(weights, x) - y)**2 for x, y in rows)
+
+def fit(strategy, rows):
+    weights = [0.0] * (strategy.degree + 1)
+    for _ in range(strategy.steps):
+        gradients = [0.0] * len(weights)
+        for x, y in rows:
+            error = predict(weights, x) - y
+            for j in range(len(weights)):
+                gradients[j] += 2 * error * x**j / len(rows)
+        weights = [w - strategy.rate * g for w, g in zip(weights, gradients)]
+        if not all(math.isfinite(w) for w in weights):
+            raise ValueError(&#x27;Numerical instability: this is a failed training run, not intelligence.&#x27;)
+    return weights
+
+def select_strategy(tasks, candidates):
+    &quot;&quot;&quot;Select using validation data only; lower mean squared error is better.&quot;&quot;&quot;
+    scores = []
+    for strategy in candidates:
+        score = mean(mse(fit(strategy, train), validation)
+                     for train, validation, _ in tasks)
+        scores.append((score, strategy))
+    scores.sort(key=lambda item: item[0])
+    return scores[0][1], scores
+
+def evaluate_unseen(strategy, seeds):
+    selected, baseline = [], []
+    for seed in seeds:
+        train, _, test = task(seed)
+        selected.append(mse(fit(strategy, train), test))
+        baseline.append(mse([mean(y for _, y in train)], test))
+    return mean(selected), mean(baseline)
+
+def main():
+    # Fictional Protocol 10 pools evidence across engineers&#x27; experiments.
+    # Here, every candidate gets the same development tasks and training budget.
+    candidates = [Strategy(degree, rate) for degree in (1, 2, 3)
+                  for rate in (0.01, 0.05, 0.1)]
+    development_tasks = [task(seed) for seed in range(8)]
+    selected, scores = select_strategy(development_tasks, candidates)
+    print(&#x27;PROTOCOL 10 — candidate learning strategies&#x27;)
+    for score, strategy in scores:
+        print(f&#x27;{strategy}: validation MSE={score:.6f}&#x27;)
+    # Fresh task identities; no test result is used to select a strategy.
+    test_mse, baseline = evaluate_unseen(selected, range(1000, 1012))
+    print(f&#x27;\nSelected: {selected}&#x27;)
+    print(f&#x27;Unseen-task test MSE: {test_mse:.6f}&#x27;)
+    print(f&#x27;Train-mean baseline MSE: {baseline:.6f}&#x27;)
+    print(&#x27;Scope: noisy quadratic regression only. No evidence of general intelligence.&#x27;)
+    return selected, test_mse, baseline
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details></section><footer><p>Story and concept: Maxwell Jann · Experiment and page draft developed with ChatGPT.</p><p class="hint">A fictional laboratory. A real, limited measurement.</p></footer></main>
+<script id="algorithm">
+function protocol10(developmentFamily, testFamily) {
+  function random(seed) {
+    let state = seed >>> 0;
+    return () => ((state = (1664525 * state + 1013904223) >>> 0) / 4294967296);
+  }
+  const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
+  function task(seed, family) {
+    const rng = random(seed);
+    const a = rng() * 4 - 2, b = rng() * 4 - 2, c = rng() * 4 - 2;
+    function sample(n) {
+      return Array.from({length: n}, () => {
+        const x = rng() * 2 - 1;
+        const clean = family === 'linear' ? a + b*x
+          : family === 'quadratic' ? a + b*x + c*x*x
+          : a + b*Math.sin(4*x + c);
+        return [x, clean + (rng() - 0.5) * 0.1];
+      });
+    }
+    return {train: sample(32), validation: sample(32), test: sample(128)};
+  }
+  const predict = (weights, x) => weights.reduce((y, w, j) => y + w*x**j, 0);
+  const mse = (weights, rows) => mean(rows.map(([x,y]) => (predict(weights,x)-y)**2));
+  function fit(candidate, rows) {
+    let weights = Array(candidate.degree + 1).fill(0);
+    for (let step = 0; step < 250; step++) {
+      const gradient = Array(weights.length).fill(0);
+      for (const [x, y] of rows) {
+        const error = predict(weights, x) - y;
+        for (let j = 0; j < weights.length; j++) gradient[j] += 2*error*x**j/rows.length;
+      }
+      weights = weights.map((w,j) => w - candidate.rate*gradient[j]);
+      if (!weights.every(Number.isFinite)) throw new Error('Training became numerically unstable.');
+    }
+    return weights;
+  }
+  const development = Array.from({length:8}, (_,i) => task(117 + i*7919, developmentFamily));
+  const ranking = [];
+  for (const degree of [1,2,3]) for (const rate of [0.01,0.05,0.1]) {
+    const candidate = {degree,rate};
+    const error = mean(development.map(t => mse(fit(candidate,t.train),t.validation)));
+    ranking.push({...candidate,error});
+  }
+  ranking.sort((a,b) => a.error-b.error);
+  const winner = ranking[0];
+  const selectedErrors = [], baselineErrors = [];
+  const family = testFamily === 'same' ? developmentFamily : testFamily;
+  for (let i=0; i<12; i++) {
+    const t = task(1000003 + i*7919, family);
+    selectedErrors.push(mse(fit(winner,t.train),t.test));
+    baselineErrors.push(mse([mean(t.train.map(row => row[1]))],t.test));
+  }
+  return {winner, ranking, test:mean(selectedErrors), baseline:mean(baselineErrors)};
+}
+</script>
+<script>
+document.getElementById('jsSource').textContent = document.getElementById('algorithm').textContent.trim();
+const run = document.getElementById('run');
+run.addEventListener('click', async () => {
+  run.disabled = true;
+  const status = document.getElementById('status');
+  const development = document.getElementById('development').value;
+  const evaluation = document.getElementById('evaluation').value;
+  status.textContent = 'Training candidates and evaluating new tasks…';
+  await new Promise(resolve => setTimeout(resolve, 30));
+  try {
+    const result = protocol10(development,evaluation);
+    for (const [id,value] of [['testError',result.test.toFixed(6)],['baseline',result.baseline.toFixed(6)],['degree',result.winner.degree]]) document.getElementById(id).textContent=value;
+    const rows = document.getElementById('ranking'); rows.replaceChildren();
+    for (const candidate of result.ranking) {
+      const row = document.createElement('tr');
+      for (const value of [candidate.degree,candidate.rate,candidate.error.toFixed(6)]) {
+        const cell = document.createElement('td'); cell.textContent=value; row.appendChild(cell);
+      }
+      rows.appendChild(row);
+    }
+    document.getElementById('interpretation').textContent = evaluation === 'same'
+      ? 'This tests transfer to new tasks from the same mathematical family. A good result here is evidence for that limited transfer only.'
+      : 'The winner was chosen on a different task family. Compare this error with the same-family run: more powerful-sounding labels do not guarantee transfer.';
+    document.getElementById('results').hidden=false;
+    status.textContent='Complete. Selected using validation data; final scores use unseen test tasks.';
+  } catch (error) {status.textContent=error.message;}
+  finally {run.disabled=false;}
+});
+</script></body></html>
