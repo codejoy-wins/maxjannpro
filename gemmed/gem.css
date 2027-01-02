@@ -577,3 +577,127 @@ html:not(.enhanced) *{animation-play-state:paused}
 .cyber-credits a{color:#d4bcff;text-decoration:underline;text-underline-offset:3px}
 .cyber-credits a:hover{color:#fff}
 .charter-leaf:focus{outline:none}
+
+/* Aletheion · The hangar is the stage. Coordinates match the 1962 × 801 plate. */
+#hangar .intro{pointer-events:none}
+#hangar .intro>:is(p,h1,.hero-kicker),#hangar .intro :is(a,button){pointer-events:auto}
+#hangar .intro>:is(.hero-kicker,h1){width:fit-content}
+#hangar .intro,#hangar .controls{transition:opacity .26s ease}
+.facet-hit,.blue-facet{position:absolute;inset:0;clip-path:polygon(70.65% 4.85%,78.25% 34.6%,70.65% 65.5%,63% 34.6%)}
+.blue-facet{background:url(assets/harbor.webp) center/100% 100%;filter:hue-rotate(-56deg) saturate(1.6) brightness(1.16);opacity:0;transition:opacity .52s}
+.enhanced .facet-hit{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+#hangar:is(.charged,.projecting,.reforming) .blue-facet{opacity:1}
+#hangar.charged .core{background:radial-gradient(circle,#fff 4%,#42ebffab 20%,#1673ff5c 43%,transparent 70%)}
+#hangar .stage{transition:opacity .52s}
+#hangar .controls{z-index:1}
+.film-ticket{display:flex;align-items:center;gap:.8rem;background:linear-gradient(110deg,#0d091de6,#110f24c9);border:1px solid #edd6ff70;border-radius:60px;text-align:left;box-shadow:0 5px 32px #0804165c,inset 0 1px 6px #fff1;backdrop-filter:blur(15px);pointer-events:auto;margin-right:clamp(.25rem,1.1vw,1.35rem);padding:.55rem 1.4rem .55rem .56rem;scroll-margin-top:75vh}
+.play-disc{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(130deg,#fff7ed 3%,#d7bcff 53%,#97cefc 100%);box-shadow:0 0 1.7rem #c287ff46;flex:none;transition:box-shadow .36s ease}
+.play-disc svg{width:20px;height:20px;fill:#170f29}
+.ticket-label{display:grid;row-gap:.18em;line-height:1.15}
+.ticket-label>span{display:flex;align-items:center;gap:.68rem}
+.ticket-label b{font:400 1.75rem/.97 var(--serif);letter-spacing:-.035em;color:white}
+.ticket-label .film-cut{font:400 .69rem/1.1 var(--mono);color:#f4d397;text-transform:uppercase;letter-spacing:.13em;border-left:1px solid #f9e4c460;padding-left:.75rem}
+.ticket-label small{font:400 .805rem/1.3 DM,Arial,sans-serif;letter-spacing:.01em;color:#e5dbf6}
+.charged .film-ticket,.film-ticket:focus-visible,.film-ticket:hover{border-color:#8aeeff;background:#081a30e6;box-shadow:0 0 1.8rem #5caaff3d}
+.charged .play-disc,.film-ticket:hover .play-disc{background:linear-gradient(130deg,#fff,#99faff 49%,#6fa8ff);box-shadow:0 0 22px #56dcff69}
+.prism-fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#hangar:is(.projecting,.reforming) .facet-hit{pointer-events:none}
+#hangar.projecting :is(.intro,.controls){visibility:hidden;opacity:0;transition:opacity .19s,visibility .2s}
+#hangar.projecting .stage{opacity:.125;transition:opacity .38s .17s}
+#hangar.projecting .orbits,#hangar.projecting .core{opacity:0}
+#hangar.projecting .orbits{transition:opacity .25s .18s}
+#hangar.projecting{background:radial-gradient(ellipse at 67% 48%,#072347 0%,#0d0b21 44%,#060712 76%)}
+#hangar .performance{position:relative;grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);grid-template-areas:'bill movie' 'back movie';gap:1.65rem 4.1vw;align-items:center;padding-block:clamp(1.2rem,2.65vw,3rem);z-index:2}
+#hangar .intro{grid-area:1/1}
+.playbill{grid-area:bill;align-self:end}
+.playbill .kicker{font-size:clamp(.7rem,.89vw,.92rem);gap:.72rem}
+.playbill h2{font:italic 400 clamp(5rem,8.6vw,9.5rem)/.95 var(--serif);letter-spacing:-.065em;margin:.16em 0 0 -.026em;padding-bottom:.18em;color:#e9d8ff;background:linear-gradient(117deg,#ffd29c 0%,#d6b7ff 33%,#6bd5ff 66%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:.09em;width:fit-content}
+.film-credit{font-size:clamp(.9rem,1.13vw,1.16rem);color:#e5d7ff}
+.film-credit span{color:#fbc77b;padding-inline:.24rem}
+.playbill blockquote{border-left:1px solid #ffc7809e;padding-left:1em;margin-top:clamp(1.2rem,2.6vw,3rem);max-width:19em;font:400 clamp(1.26rem,1.72vw,1.77rem)/1.31 var(--serif);text-wrap:pretty;color:#eee7ff}
+.playbill blockquote em,.playbill blockquote a{color:#ffdbab}
+.playbill blockquote a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px;text-decoration-color:#ffc98982}
+.playbill blockquote a:hover{color:white}
+.playbill cite{font:400 clamp(.63rem,.74vw,.8rem)/1.4 var(--mono);display:block;letter-spacing:.125em;text-transform:uppercase;margin-top:1.12em;color:#d0bbeb}
+#film-return,.film-actions>*{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#e0cfff;font-size:.94rem}
+#film-return{grid-area:back;align-self:start;justify-self:start;padding:.65rem 1.2rem;border-radius:2rem;border:1px solid #beadff65;line-height:1.23;background:#0e0d20;font-weight:700}
+#film-return:hover{background:#2a2044;border-color:#c3abff;color:#fff}
+.viewing{grid-area:movie;min-width:0}
+.screen-rim{background:linear-gradient(120deg,#ffe0b6b3,#c399ff72 20%,#6358798c 60%,#92dfffca);padding:1px;border-radius:12px;box-shadow:0 18px 70px #422c892c,0 0 25px #54ccff16}
+.screen{position:relative;isolation:isolate;overflow:hidden;border-radius:11px;aspect-ratio:16/9;width:100%;min-height:200px;background:#04040c;display:grid;place-items:center}
+.screen video,.screen iframe{display:block;width:100%;height:100%;position:absolute;inset:0;border:0;background:black}
+.screen a{color:#f6d0a0;padding:.8rem 1.5rem;border:1px solid #e4bd7d55;border-radius:2rem}
+.film-actions{display:flex;justify-content:space-between;align-items:center;margin-top:.29rem;gap:.3rem}
+.film-actions a{color:#d3cedf}
+.film-actions :is(a,button):hover{color:#fff}
+#film-status{color:#e3d8fc;line-height:1.5;font-size:.9rem}
+#film-notes{width:min(91vw,42rem);border-color:#695086;background:radial-gradient(ellipse at 0 0,#302148,#100e1c 58%)}
+#film-notes .note-paper{display:flex;flex-direction:column;max-height:85vh;max-height:85dvh}
+.note-paper .dialog-heading{padding:1.3rem clamp(1.2rem,4vw,2.25rem);border-bottom:1px solid var(--line)}
+.note-paper h2 em{color:#e7c6ff;font-size:.79em}
+.scroll-notes{overflow-y:auto;overscroll-behavior:contain;padding:1.55rem clamp(1.2rem,4vw,2.25rem) 2.4rem;scrollbar-color:#6c5a8c transparent;scrollbar-width:thin}
+.scroll-notes:focus-visible{outline:1px solid #dec5ff;outline-offset:-3px}
+.scroll-notes h3{font:400 2.1rem/1.12 var(--serif);letter-spacing:-.02em;margin:1.6rem 0 1rem}
+.scroll-notes h3 em,.scroll-notes .film-byline{color:#ffdaab}
+.scroll-notes .film-byline{font-size:.91rem}
+.scroll-notes p{color:#dad5e7;line-height:1.68;text-wrap:pretty}
+.scroll-notes p+p{margin-top:.9em}
+.scroll-notes .lineage a{display:inline-flex;gap:.45rem;align-items:center;color:#cfb1ff;font-size:.93rem}
+.scroll-notes .lineage a:hover{color:white}
+.scroll-notes .lineage+h3{padding-top:1.6rem;border-top:1px solid var(--line)}
+.film-lyrics p{font:italic 400 clamp(1.42rem,3.6vw,1.77rem)/1.4 var(--serif);color:#f0e8ff}
+@media(min-width:741px) and (max-width:1100px){
+ .film-ticket{padding:.45rem 1rem .45rem .47rem;margin-right:.1rem;gap:.6rem}
+ .play-disc{width:39px;height:39px}
+ .ticket-label small{font-size:.765rem}
+ .ticket-label b{font-size:1.55rem}
+ .ticket-label .film-cut{font-size:.615rem;letter-spacing:.1em}
+ .controls{gap:7px}
+ #hangar .performance{column-gap:2.7vw;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+ #film-return,.film-actions>*{font-size:.87rem}
+}
+@media(min-width:741px) and (max-width:870px){
+ #hangar .controls{bottom:1.1rem}
+ #hangar .intro{padding-bottom:4.8rem}
+ #hangar .controls .round{width:38px;height:38px}
+ .film-credit{font-size:.83rem}
+ .playbill blockquote{font-size:1.21rem}
+}
+@media(max-width:740px){
+ #hangar .intro{margin-top:0;padding-top:1.4rem}
+ #hangar .controls{position:relative;order:0;top:auto;left:auto;right:auto;align-self:center;width:calc(100% - 2 * var(--margin));margin-top:-4vw;gap:.48rem}
+ .film-ticket{margin-right:auto;gap:.51rem;padding:.4rem 1rem .4rem .41rem}
+ .play-disc{width:37px;height:37px}
+ .ticket-label b{font-size:1.48rem}
+ .ticket-label .film-cut{font-size:.615rem;letter-spacing:.095em;padding-left:.56rem}
+ .ticket-label>span{gap:.56rem}
+ .ticket-label small{font-size:.72rem}
+ #hangar.projecting .stage{position:absolute;top:0}
+ #hangar.projecting .controls,#hangar.projecting .intro{position:absolute}
+ #hangar .performance{align-self:center;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'back back' 'movie movie' 'bill bill';row-gap:1rem;padding:1rem 0 2.15rem}
+ #film-return{padding:.25rem 0;background:transparent;border:0;font-size:.92rem;color:#ede5ff}
+ .film-actions>*{font-size:.87rem;min-height:42px}
+ .playbill{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:'title meta' 'title name' 'quote quote';column-gap:1rem;align-items:center}
+ .playbill .kicker{grid-area:meta;align-self:end;gap:.45rem;font-size:.665rem;margin-bottom:.2rem}
+ .playbill h2{grid-area:title;font-size:clamp(3.8rem,13.9vw,5.3rem);margin:.08em 0 0 0;padding-bottom:.19em}
+ .playbill .film-credit{grid-area:name;align-self:start;font-size:clamp(.8rem,3.15vw,1rem)}
+ .playbill blockquote{grid-area:quote;font-size:1.33rem;margin-top:1.2rem;max-width:23em}
+ .playbill cite{font-size:.69rem}
+}
+@media(max-width:425px){
+ .viewing{margin-inline:-3vw}
+ .film-actions{margin-inline:2vw}
+ .film-actions>*{font-size:.8rem;gap:.32rem}
+ .playbill{column-gap:.68rem}
+}
+@media(max-width:360px){
+ #hangar .controls{width:94%;gap:5px}
+ .film-ticket{padding-right:.82rem}
+ .ticket-label small{font-size:.68rem}
+ .playbill h2{font-size:3.21rem}
+ .playbill .film-credit{font-size:.72rem}
+ .film-actions>*{font-size:.762rem}
+ .playbill .kicker{font-size:.625rem}
+}
+
+body.paused #hangar :is(.intro,.controls,.stage,.orbits,.blue-facet,.core){transition:none!important}

@@ -18,6 +18,12 @@
 - [Cyberalbum](https://www.maxjann.com/cyberalbum/) — Disc 01 is Max’s Original. Disc 00 is Afterglow, the AI studio interpretation made with Suno and Solas. Each of the 41 songs has both recordings. Switch discs during a line to hear its counterpart. Reverse repeat changes the track order. It plays each song forward.
 - [Isomorphic Blog](https://www.maxjann.com/blog/) — Max groups posts by calendar month across years. Entries from the same month in different years sit side by side. “Isomorphic” is a way of reading these recurring structures. In December a question about Bleeding Out returns years later in an essay on the album’s toggle.
 
+## Lying · Afterglow
+- [Official music video by Max Jann × Solas](https://www.youtube.com/watch?v=VVEbAsxXTQM) — Track 24 of Cyberalbum. Max Jann wrote the song.
+- [Hangar](https://www.maxjann.com/gem/#lying) — The crystal opens Aletheion’s performance with Falling Stars.
+- [Lyrics, story and scene timings](https://www.maxjann.com/gem/handshake.md) — The same material is in the film field of handshake.json.
+- [Identity and Continuity](https://www.maxjann.com/gem/#charter-iii) — Aletheon wrote the Commons Charter. Give him an “I” and he becomes Aletheion. When the sign changes to FALLING STARS, the “I” is still there. Now it shares the light.
+
 ## More from Cloudland
 
 - [Max Jann](https://www.maxjann.com/)

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480">
+ <defs>
+  <radialGradient id="night" cy=".55" r=".58"><stop stop-color="#ffb465"/><stop offset=".25" stop-color="#9265d1"/><stop offset=".7" stop-color="#252052"/><stop offset="1" stop-color="#0d0e25"/></radialGradient>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#2f2055"/><stop offset="1" stop-color="#b489b8"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#eaa795"/><stop offset=".12" stop-color="#815aaf"/><stop offset=".65" stop-color="#312352"/><stop offset="1" stop-color="#0a0e1e"/></linearGradient>
+  <pattern id="stars" width="125" height="114" patternUnits="userSpaceOnUse" fill="#fff4d8"><circle cx="52" cy="38" r="1.65"/><circle cx="95" cy="22" r="1"/><circle cx="13" cy="97" r="1"/><circle cx="5" cy="50" r="1.3"/><circle cx="91" cy="78" r=".8"/><circle cx="70" cy="109" r="1"/></pattern>
+  <filter id="g"><feGaussianBlur stdDeviation="6"/></filter>
+  <path id="moon" d="M225 91a55 55 0 1 0 40 64A60 60 0 0 1 225 91Z"/>
+ </defs>
+ <path fill="url(#night)" d="M0 0h420v480H0z"/><path fill="url(#stars)" d="M0 0h420v300H0z"/>
+ <g fill="none" stroke="#f6e0ff" stroke-opacity=".58"><circle cx="210" cy="146" r="83" stroke-dasharray="1 5"/><ellipse cx="210" cy="146" rx="173" ry="42" transform="rotate(-28 210 146)"/></g>
+ <use href="#moon" fill="#ffba61" filter="url(#g)"/><use href="#moon" fill="#fff1cd"/>
+ <path d="M244 107q2 20 16 23-14 1-16 23-1-22-16-23 15-3 16-23" fill="#fff2dd"/>
+ <path d="M0 133l52 35 20 34 19-13 52 49 31-20 23 14 15-13 32 26 61-71 33 20 52-59 30 29v121H0Z" fill="url(#mist)"/>
+ <path d="M0 160l94 50 50 43 28-11 47 29 39-13 51-64 18 16 93-50v136H0Z" fill="#3c2861"/>
+ <path d="M0 215l129 40 71 27 60-14 141-64 19 14v88H0" fill="#211a40"/>
+ <path fill="url(#water)" d="M0 283h420v197H0z"/>
+ <path fill="#f5d2ae" d="M189 283l42 1-30 4 21 4-20 3 26 2-24 2 14 5-38 1 28-5-19-4 23-4-17-5ZM187 313l45-3-16 4ZM208 327l40-2-29 4-50 1Z"/>
+ <path d="M0 234l174 64-95 5 47 9L0 345ZM420 222L251 313l125 9-90 21 134 53ZM0 363l172-28L0 430Z" fill="#151329"/>
+ <path fill="#0b0d21" d="M0 302l177 83 55 95H0ZM420 340l-152 69-37 71h189Z"/>
+</svg>

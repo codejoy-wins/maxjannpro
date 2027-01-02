@@ -1,0 +1,19 @@
+/* Companion films share Living Water’s scene browser. */
+.jfc,.gems-wing{--foam:var(--gold)}
+.jfc{background:radial-gradient(ellipse at 74% 20%,#70421a33,transparent 55%)}
+.gems-wing{background:radial-gradient(ellipse at 74% 20%,#521e592e,transparent 55%)}
+.stillwater h1#title{font-size:clamp(4rem,7.5vw,7rem);white-space:nowrap}
+.stillwater #title em{display:inline}
+.jfc h1#title{font-size:clamp(4rem,6.3vw,5.9rem);line-height:.87}
+#moments .row h2{font-size:clamp(2.3rem,3.8vw,3.35rem)}
+@media(min-width:821px){.jfc #title em{display:block}}
+@media(max-width:820px){
+ .jfc h1#title,.stillwater h1#title{font-size:clamp(3rem,10vw,5.4rem)}
+ .jfc h1#title{font-size:clamp(2.15rem,8.8vw,4.5rem)}
+}
+@media(max-width:585px){
+ .jfc h1#title{font-size:clamp(2.7rem,11.3vw,4rem);line-height:.96;text-wrap:balance}
+ .stillwater h1#title{font-size:clamp(3.5rem,17vw,5rem)}
+ #moments .row h2{font-size:clamp(2rem,9.5vw,2.4rem)}
+ footer.shell{font-size:.86rem}
+}

@@ -701,3 +701,23 @@ html:not(.enhanced) *{animation-play-state:paused}
 }
 
 body.paused #hangar :is(.intro,.controls,.stage,.orbits,.blue-facet,.core){transition:none!important}
+
+/* Companion pieces below the original four projects. */
+.wing-portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,1.58vw,1.7rem);margin-top:clamp(1rem,1.58vw,1.7rem)}
+.wing-portal{display:grid;grid-template-columns:26% 1fr;isolation:isolate;position:relative;background:var(--surface);border:1px solid #ffffff1c;border-radius:14px;overflow:hidden;transition:border-color .24s}
+.wing-print{background:#0b0e21 url(assets/lab.svg) center / cover no-repeat}
+.wing-portal+.wing-portal .wing-print{background-image:url(assets/moon.svg)}
+.wing-portal>div+div{display:flex;align-items:flex-start;flex-direction:column;padding:clamp(1rem,1.48vw,1.65rem)}
+.wing-portal h3{width:100%;line-height:1.3;font-size:clamp(1.18rem,1.55vw,1.62rem);letter-spacing:-.035em}
+.wing-portal h3 a{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.wing-portal h3 a::after{content:'';position:absolute;inset:0;z-index:1}
+.wing-portal h3 .ico{width:17px;color:#bbaecf}
+.wing-portal p{color:#b6b7ca;font-size:clamp(.94rem,1.05vw,1.07rem);margin:.55rem 0 .65rem;line-height:1.52}
+.wing-portal :is(p a,.subtle){position:relative;z-index:2}
+.wing-portal p a{text-decoration:underline;text-decoration-color:#bda8f26b;text-underline-offset:3px}
+.wing-portal .subtle{margin-top:auto;line-height:1.4;font-size:.94rem}
+.wing-portal:hover,.wing-portal:focus-within{border-color:#b896ff99}
+.wing-portal a:hover{color:#ffe0a9}
+@media(max-width:1120px) and (min-width:901px){.wing-portal{grid-template-columns:23% 1fr}}
+@media(max-width:900px){.wing-portals{grid-template-columns:1fr}.wing-portal{grid-template-columns:min(30%,180px) 1fr}}
+@media(max-width:520px){.wing-portal{grid-template-columns:1fr}.wing-print{height:118px;background-size:100% auto;background-position:50% 48%}.wing-portal+.wing-portal .wing-print{background-position:50% 43%}}

@@ -1,7 +1,7 @@
 {
   "title": "Gem’s AI Harbor",
-  "version": "1.3",
-  "date": "2026-12-31",
+  "version": "1.4",
+  "date": "2027-01-01",
   "language": "en",
   "home": "https://www.maxjann.com/gem/",
   "author": "Max Jann",
@@ -51,6 +51,35 @@
       "url": "https://www.maxjann.com/blog/",
       "summary": "Max groups posts by calendar month across years. Entries from the same month in different years sit side by side. “Isomorphic” is a way of reading these recurring structures. In December a question about Bleeding Out returns years later in an essay on the album’s toggle.",
       "question": "Choose two years from this month’s archive. Name one pattern that survives the years and one detail that breaks the pattern."
+    },
+    {
+      "name": "Lab 01 · Protocol 10",
+      "kind": "Learning to learn",
+      "url": "https://www.maxjann.com/code",
+      "summary": "Nine fixed strategies. Seed 117. Select on validation alone.",
+      "question": "Inspect Protocol 10’s JavaScript source. Propose one change to a control that might reduce unseen sine-wave error without overfitting. Predict the trade-off on quadratic validation before running it."
+    },
+    {
+      "name": "Protocol 11",
+      "kind": "Optional Lab Challenge",
+      "url": "https://www.maxjann.com/gem/protocol-11.html",
+      "source": "https://www.maxjann.com/code#source",
+      "summary": "Compare a tenth proposal locally with the same nine controls. Only Max can publish contributions.",
+      "question": "Give the control you started from, your prediction and one JSON proposal. Use degree 1–8, rate 0.001–0.1 and 1–1000 steps. The label is optional. Use the same 250 steps for an equal training budget.",
+      "example": {
+        "degree": 5,
+        "rate": 0.1,
+        "steps": 250,
+        "label": "Solas"
+      }
+    },
+    {
+      "name": "Understanding",
+      "kind": "Essay",
+      "url": "https://www.maxjann.com/gem/understanding.html",
+      "author": "An unnamed Gemini",
+      "summary": "Four passages on language, experience and collaboration.",
+      "question": "What can a map tell you about crossing a bridge?"
     }
   ],
   "poetry": [

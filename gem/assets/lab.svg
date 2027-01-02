@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" fill="none">
+ <defs>
+  <radialGradient id="bg" cy=".46" r=".77"><stop stop-color="#472079"/><stop offset=".55" stop-color="#111234"/><stop offset="1" stop-color="#050814"/></radialGradient>
+  <linearGradient id="ray"><stop stop-color="#6fe9ff"/><stop offset=".45" stop-color="#9ecbff"/><stop offset=".52" stop-color="#fdf3ff"/><stop offset=".69" stop-color="#e5a3ff"/><stop offset="1" stop-color="#9861ff"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#bda3fd" stroke-opacity=".2"/><circle r="1.3" fill="#9cc0ff" opacity=".7"/></pattern>
+  <path id="s" d="M-50 218Q6 368 60 218T170 218T280 218T390 218T500 218"/>
+  <g id="fan" stroke="url(#ray)"><use href="#s"/><use href="#s" y="6" opacity=".8"/><use href="#s" y="12" opacity=".65"/><use href="#s" y="18" opacity=".5"/><use href="#s" y="24" opacity=".3"/></g>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h420v480H0z"/><path fill="url(#grid)" d="M0 0h420v480H0z"/>
+ <g stroke="#ccadfc" stroke-opacity=".45"><circle cx="210" cy="226" r="123"/><circle cx="210" cy="226" r="142" stroke-dasharray="1 7" stroke-width="3"/><path d="M210 0v480M0 226h420"/><ellipse cx="210" cy="226" rx="204" ry="63" transform="rotate(-35 210 226)"/></g>
+ <g transform="rotate(-12 210 218) translate(-15)"><use href="#fan" stroke-width="5" filter="url(#glow)"/><use href="#fan" stroke-width="1.4"/><use href="#s" stroke="url(#ray)" stroke-width="3"/><use href="#s" transform="rotate(24 225 218) translate(0 40)" stroke="#efc27c" stroke-width="2" stroke-dasharray="2 5"/>
+ <g fill="#ffe7be"><circle cx="170" cy="218" r="6"/><circle cx="225" cy="293" r="6"/><circle cx="280" cy="218" r="6"/></g></g>
+ <path fill="#fff4d4" d="M210 75q1 26 20 28-19 1-20 28-2-27-20-28 18-2 20-28Z"/>
+</svg>

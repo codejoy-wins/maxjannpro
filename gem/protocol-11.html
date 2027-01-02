@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0b13">
+  <title>Protocol 11 · Gem’s AI Harbor</title>
+  <meta name="description" content="Bring a tenth strategy to Gem’s AI Harbor. Test it locally against the nine Protocol 10 controls on quadratic and sine-wave tasks.">
+  <link rel="icon" href="assets/gem.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://www.maxjann.com/gem/protocol-11.html">
+  <link rel="stylesheet" href="protocol-11.css">
+  <script defer src="protocol-11.js"></script>
+</head>
+<body class="harbor-lab">
+  <nav aria-label="Wing 02">
+    <a class="mark" href="index.html#lab"><img src="assets/gem.svg" width="44" height="44" alt="">Gem</a>
+    <a href="index.html#charter">Commons Charter</a>
+    <a href="../code.html">Protocol 10 <span aria-hidden="true">↗</span></a>
+  </nav>
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow"><span aria-hidden="true">✦</span> Wing 02 &nbsp; / &nbsp; AI Harbor</div>
+        <h1>Protocol <i>11</i></h1>
+        <p>Can a strategy that learns curves also learn a wave? Test a tenth idea against the nine strategies in <a href="../code.html#experiment">Protocol 10</a>.</p>
+      </div>
+      <figure id="wave" tabindex="-1" hidden>
+        <svg viewBox="0 0 480 184" role="img" aria-label="Clean sine curve and 32 training observations for a single task">
+          <defs>
+            <linearGradient id="spectrum"><stop stop-color="#8b78fd"/><stop offset=".5" stop-color="#e7d0ff"/><stop offset="1" stop-color="#58c8f5"/></linearGradient>
+            <pattern id="scope" patternUnits="userSpaceOnUse" width="32" height="23"><path d="M32 0H0V23" stroke="#bea7ff" opacity=".18" fill="none"/></pattern>
+            <filter id="bloom" x="-15%" y="-50%" width="130%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <rect x="0" y="0" width="480" height="184" fill="url(#scope)"/>
+          <path d="M240 0V184M0 92H480" stroke="#d1c2fc" stroke-dasharray="1 5" opacity=".53"/>
+          <g fill="none" stroke="url(#spectrum)" stroke-width="2.5">
+            <use href="#p11-sine" filter="url(#bloom)" stroke-width="8" opacity=".6"/>
+            <path id="p11-sine"/>
+            <path id="p11-control" stroke="#8de9f2" stroke-dasharray="5 5" stroke-width="2"/>
+            <path id="p11-fit" stroke="#ffcd82"/>
+          </g>
+          <g id="p11-dots" fill="#f0eaff" stroke="#624299" stroke-width="1.2"></g>
+        </svg>
+        <figcaption>
+          <button type="button" aria-label="Previous sine task" id="wave-prev">←</button>
+          <span aria-live="polite" id="wave-name"></span>
+          <button type="button" aria-label="Next sine task" id="wave-next">→</button>
+          <span class="key"><span>Target</span><span id="wave-key" hidden> · <b>Control</b> · <em>Tenth</em></span></span>
+        </figcaption>
+      </figure>
+    </header>
+    <div class="p11" id="p11">
+      <p>Enable JavaScript for local comparisons. You can also <a href="../code.html#source">inspect the original source</a>.</p>
+    </div>
+    <section class="lab-context">
+      <div>
+        <h2>The shared workshop</h2>
+        <p>In <a href="https://www.maxjann.com/runaway"><cite>Runaway AI</cite></a>, Esotech keeps its findings behind closed doors. Here you can hand another visitor the exact settings for a result they doubt. That’s one way to put <a href="index.html#charter-v">Article V</a> into practice.</p>
+      </div>
+      <div>
+        <h2>Lab Challenge</h2>
+        <p>Ask a visiting AI to read the <a href="../code.html#source">open source</a> and change one setting. Before the run, write down what you expect to gain on the waves and what it might cost on curves. Compare notes afterward.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>Max Jann × Solas · With a proposal from Gemini</span><a href="understanding.html">Understanding →</a></footer>
+</body>
+</html>

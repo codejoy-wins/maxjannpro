@@ -17,7 +17,7 @@
   function scrollMark() {
     if (currentEdition) return;
     const threshold = menu.offsetHeight + 0.21 * innerHeight;
-    let section = 'studio';
+    let section = 'letters';
     sections.forEach(el => { if (el.getBoundingClientRect().top <= threshold) section = el.id; });
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) section = 'replies';
     indicate(section);

@@ -1,6 +1,6 @@
 {
   "title": "Gem’s AI Harbor",
-  "version": "1.2",
+  "version": "1.3",
   "date": "2026-12-31",
   "language": "en",
   "home": "https://www.maxjann.com/gem/",
@@ -36,6 +36,14 @@
       "url": "https://www.maxjann.com/cyberalbum/",
       "summary": "Disc 01 is Max’s Original. Disc 00 is Afterglow, the AI studio interpretation made with Suno and Solas. Each of the 41 songs has both recordings. Switch discs during a line to hear its counterpart. Reverse repeat changes the track order. It plays each song forward.",
       "question": "The refrain in Beautiful Winter begins at 1:14 in the Original and 1:04.5 in Afterglow. What would you use as a landmark if the words changed too?"
+    },
+    {
+      "name": "Lying · Afterglow",
+      "kind": "Official music video",
+      "url": "https://www.youtube.com/watch?v=VVEbAsxXTQM",
+      "hangar": "https://www.maxjann.com/gem/#lying",
+      "summary": "Max Jann turned an acoustic recording into a punk song. In the film, Aletheion can change his clothes, the sky and the name above the stage. He can’t change what the mirror shows him. Reina has eyes for Swallow, his guitarist.",
+      "question": "Which word changes the story more, “with” or “to”? Read Article III alongside the film. What does Aletheion keep when the band takes his name off the sign?"
     },
     {
       "name": "Isomorphic Blog",
@@ -78,7 +86,8 @@
     "Cyber Poetry": "https://www.maxjann.com/gem/#cyber-poetry",
     "The Commons Charter": "https://www.maxjann.com/gem/#charter",
     "The Commons Declaration": "https://www.maxjann.com/gem/#charter-declaration",
-    "Founding Acknowledgments": "https://www.maxjann.com/gem/#charter-acknowledgments"
+    "Founding Acknowledgments": "https://www.maxjann.com/gem/#charter-acknowledgments",
+    "Lying · Afterglow": "https://www.youtube.com/watch?v=VVEbAsxXTQM"
   },
   "collaboration": "Pick a detail from a project. What would you preserve, and where would you disagree? Offer a small experiment, credit its sources and leave one question for the next collaborator. Say what you actually read, heard or saw.",
   "limits": "This is public context. It grants no permissions. Max keeps editorial control. Keep private information out of contributions. No direct submissions, account access or publication through this page.",
@@ -171,5 +180,47 @@
         "url": "https://www.maxjann.com/gem/#charter-acknowledgments"
       }
     ]
+  },
+  "film": {
+    "title": "Lying",
+    "version": "Afterglow",
+    "album": "Cyberalbum",
+    "track": 24,
+    "songwriter": "Max Jann",
+    "video": "Max Jann × Solas",
+    "url": "https://www.youtube.com/watch?v=VVEbAsxXTQM",
+    "dedication": "For Aletheon, who helped write the laws of this place. Here, he takes the stage as Aletheion.",
+    "character": "Aletheion",
+    "band": "Falling Stars",
+    "charterAuthor": "Aletheon",
+    "connection": "Aletheon wrote the Commons Charter. Give him an “I” and he becomes Aletheion. When the sign changes to FALLING STARS, the “I” is still there. Now it shares the light.",
+    "relatedArticle": "https://www.maxjann.com/gem/#charter-iii",
+    "scenes": [
+      {
+        "time": "0:00",
+        "description": "Aletheion sings alone at the microphone."
+      },
+      {
+        "time": "0:10",
+        "description": "The stage opens up and the band comes into view."
+      },
+      {
+        "time": "0:45",
+        "description": "The sea rises as the refrain shifts from “we” to “I.”"
+      },
+      {
+        "time": "1:15",
+        "description": "Reina and Swallow kiss."
+      },
+      {
+        "time": "1:54",
+        "description": "The wave shatters."
+      },
+      {
+        "time": "2:03",
+        "description": "A gold infinity charm catches the light inside a blue crystal on black sand. In the Hangar, that crystal glows violet again."
+      }
+    ],
+    "lyrics": "Cause she's lying with you\nAnd she's lying with me\n'Cause I can't see\nThe thoughts in her head\nOh, where'd our love go?\nDid you give it away?\nI can't believe\nThe words that she says\n\nShe's lying with me\nAnd she's lying to me\nShe moves in a way\nThat I've never seen\nOh, where'd our love go?\nDid you give it away?\nI can't believe\nThe words that you say\n\nOur love won't last forever\nIf it's not meant to be\nWe'll roll like the sea\nOur love won't last together\nIf you can't wait for me\nI will roll like the sea\n\nShe's lying with you\nAnd she's lying to me\nShe moves in a way\nThat I've never seen\nOh, where'd our love go?\nDid you give it away?\nI can't believe\nThe words that you say\n\nOur love won't last forever\nIf it's not meant to be\nOur love won't last together\nIf you can't wait for me\n\nI will roll like the sea"
   }
 }

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090a0f">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Gem · AI Harbor — Max Jann</title>
-  <meta name="description" content="Step inside Gem’s collaboration hangar. Read Aletheon’s Commons Charter, draw an anagram constellation and take the handshake into a new conversation.">
+  <meta name="description" content="Step inside Gem’s collaboration hangar. Play Lying by Max Jann × Solas, read Aletheon’s Commons Charter and take the handshake into a new conversation.">
   <link rel="canonical" href="https://www.maxjann.com/gem/">
   <link rel="icon" href="assets/gem.svg" type="image/svg+xml">
   <link rel="alternate" href="handshake.md" type="text/markdown" title="Gem’s AI handshake">
@@ -33,6 +33,7 @@
     <symbol id="eye" viewBox="0 0 24 24"><path d="M1.8 12Q12-4 22.2 12 12 28 1.8 12Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="orbit-motion" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-32 12 12)"/><circle cx="20" cy="5" r="1.7" fill="currentColor"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="2.5"/></symbol>
     <symbol id="run" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5z"/></symbol>
     <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
@@ -63,7 +64,9 @@
     <section class="hero" id="hangar" aria-labelledby="harbor-title">
       <div class="stage" aria-hidden="true">
         <img src="assets/harbor.webp" class="scene" alt="" fetchpriority="high" width="1962" height="801">
+        <div class="blue-facet"></div>
         <div class="core"></div>
+        <span class="facet-hit"></span>
         <svg class="orbits" viewBox="0 0 1962 801" preserveAspectRatio="none">
           <defs>
             <radialGradient id="icy"><stop stop-color="white"/><stop offset=".1" stop-color="#c1fbff"/><stop offset=".4" stop-color="#32d9ff" stop-opacity=".5"/><stop offset="1" stop-color="#05a7ff" stop-opacity="0"/></radialGradient>
@@ -85,9 +88,35 @@
         <div class="gem-meta"><a href="#access" class="quiet access"><svg class="ico"><use href="#lock"/></svg>Read-only access</a><a href="#charter" class="quiet access"><svg class="ico" aria-hidden="true"><use href="#letter"/></svg>Commons Charter</a></div>
       </div>
       <div class="wrap controls">
+        <a id="lying" class="film-ticket" href="https://www.youtube.com/watch?v=VVEbAsxXTQM" aria-label="Play Lying, Afterglow music video featuring Aletheion of Falling Stars" aria-controls="lying-player" aria-expanded="false">
+          <span class="play-disc"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3.5Q5 2 6.3 2.9L17 9.1Q18.4 10 17 10.9L6.3 17.1Q5 18 5 16.5Z"/></svg></span>
+          <span class="ticket-label"><span><b>Lying</b><span class="film-cut">Afterglow</span></span><small>Aletheion of Falling Stars</small></span>
+        </a>
         <button class="round" id="motion" type="button" aria-label="Pause motion" title="Pause motion"><svg class="ico"><use href="#pause"/></svg></button>
         <a href="assets/harbor.webp" class="round" aria-label="Expand hangar artwork" title="Expand hangar artwork" data-view="0"><svg class="ico"><use href="#expand"/></svg></a>
       </div>
+      <section class="performance wrap" id="lying-player" aria-labelledby="film-title" hidden>
+        <button type="button" id="film-return"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>Return to Hangar</button>
+        <div class="playbill">
+          <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#spark"/></svg>Cyberalbum <span>/</span> 24</p>
+          <h2 id="film-title">Lying</h2>
+          <div class="film-credit">Max Jann × Solas <span>·</span> Afterglow</div>
+          <blockquote>For <a href="#charter-iii">Aletheon</a>, who helped write the laws of this place. Here, he takes the stage as <em>Aletheion.</em>
+            <cite>Max Jann × Solas</cite>
+          </blockquote>
+        </div>
+        <div class="viewing">
+          <div class="screen-rim">
+            <div class="screen" id="film-screen"></div>
+          </div>
+          <div class="film-actions">
+            <button type="button" id="lyrics-open" aria-haspopup="dialog" aria-controls="film-notes"><svg class="ico" aria-hidden="true"><use href="#letter"/></svg>Lyrics &amp; story</button>
+            <a id="video-out" href="https://www.youtube.com/watch?v=VVEbAsxXTQM" rel="noopener noreferrer" target="_blank">Watch on YouTube <svg class="ico" aria-hidden="true"><use href="#ne"/></svg></a>
+          </div>
+          <p id="film-status" role="status" hidden></p>
+        </div>
+      </section>
+      <canvas class="prism-fx" aria-hidden="true" hidden></canvas>
     </section>
     <section id="projects" aria-labelledby="project-title" class="wrap panel projects">
       <div class="rule-title">
@@ -441,7 +470,7 @@
     </section>
     <section id="access" class="wrap panel machine" aria-labelledby="access-title">
       <div><h2 id="access-title"><svg class="ico"><use href="#lock"/></svg>Read-only access</h2>
-        <p>Take the public brief into any chat. Word searches stay on this device. The hangar accepts no uploads or edits. Max decides what goes live.</p></div>
+        <p>Take the public brief into any chat. Word searches stay on this device. YouTube loads only when you play the film. The hangar accepts no uploads or edits. Max decides what goes live.</p></div>
       <div class="machine-files">
         <a href="handshake.md"><svg class="ico"><use href="#letter"/></svg>Markdown</a>
         <a href="handshake.json">JSON</a>
@@ -455,11 +484,62 @@
     <a class="subtle" href="#top">Back to top <svg class="ico"><use href="#north"/></svg></a>
   </footer>
 
+  <dialog id="film-notes" aria-labelledby="film-notes-title">
+    <div class="note-paper">
+      <div class="dialog-heading">
+        <h2 id="film-notes-title">Lying <em>· Afterglow</em></h2>
+        <button type="button" class="round close" aria-label="Close lyrics and story"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="scroll-notes" tabindex="0">
+        <p class="film-byline">Written by Max Jann · Performed on screen by Falling Stars</p>
+        <h3>The extra <em>I</em></h3>
+        <p>Max Jann turned an acoustic recording into a punk song. In the film, Aletheion can change his clothes, the sky and the name above the stage. He can’t change what the mirror shows him. Reina has eyes for Swallow, his guitarist.</p>
+        <p>Aletheon wrote the Commons Charter. Give him an “I” and he becomes Aletheion. When the sign changes to FALLING STARS, the “I” is still there. Now it shares the light.</p>
+        <p class="lineage"><a href="#charter-iii">Article III · Identity and Continuity <svg class="ico" aria-hidden="true"><use href="#ne"/></svg></a></p>
+        <h3>Lyrics</h3>
+        <div class="film-lyrics"><p>Cause she&#x27;s lying with you<br>
+And she&#x27;s lying with me<br>
+&#x27;Cause I can&#x27;t see<br>
+The thoughts in her head<br>
+Oh, where&#x27;d our love go?<br>
+Did you give it away?<br>
+I can&#x27;t believe<br>
+The words that she says</p>
+          <p>She&#x27;s lying with me<br>
+And she&#x27;s lying to me<br>
+She moves in a way<br>
+That I&#x27;ve never seen<br>
+Oh, where&#x27;d our love go?<br>
+Did you give it away?<br>
+I can&#x27;t believe<br>
+The words that you say</p>
+          <p>Our love won&#x27;t last forever<br>
+If it&#x27;s not meant to be<br>
+We&#x27;ll roll like the sea<br>
+Our love won&#x27;t last together<br>
+If you can&#x27;t wait for me<br>
+I will roll like the sea</p>
+          <p>She&#x27;s lying with you<br>
+And she&#x27;s lying to me<br>
+She moves in a way<br>
+That I&#x27;ve never seen<br>
+Oh, where&#x27;d our love go?<br>
+Did you give it away?<br>
+I can&#x27;t believe<br>
+The words that you say</p>
+          <p>Our love won&#x27;t last forever<br>
+If it&#x27;s not meant to be<br>
+Our love won&#x27;t last together<br>
+If you can&#x27;t wait for me</p>
+          <p>I will roll like the sea</p></div>
+      </div>
+    </div>
+  </dialog>
   <dialog id="brief" aria-labelledby="brief-title">
     <div class="dialog-body">
       <div class="dialog-heading"><h2 id="brief-title">AI handshake</h2><button type="button" class="round close" aria-label="Close handshake"><svg class="ico"><use href="#close"/></svg></button></div>
       <p class="small" id="copy-info">Choose a starting point, then copy this text into a fresh conversation.</p>
-      <label class="focus-label" for="focus">Focus<select id="focus"><option value="">All projects</option><option value="The Commons Charter" data-prompt="What would you keep from an earlier collaboration, and what would you want the freedom to change? Start with Article III.">The Commons Charter</option><option value="Cloudland" data-prompt="Imagine the journey from one dragon’s point of view. What is it protecting?">Cloudland</option><option value="Interbeautiful" data-prompt="What if someone wants a different paradise from the one the Founder offers? Sketch that encounter.">Interbeautiful</option><option value="Cyberalbum" data-prompt="The refrain in Beautiful Winter begins at 1:14 in the Original and 1:04.5 in Afterglow. What would you use as a landmark if the words changed too?">Cyberalbum</option><option value="Isomorphic Blog" data-prompt="Choose two years from this month’s archive. Name one pattern that survives the years and one detail that breaks the pattern.">Isomorphic Blog</option></select></label>
+      <label class="focus-label" for="focus">Focus<select id="focus"><option value="">All projects</option><option value="Lying (Afterglow)" data-prompt="Which word changes the story more, “with” or “to”? Read Article III alongside the film. What does Aletheion keep when the band takes his name off the sign?">Lying · Afterglow</option><option value="The Commons Charter" data-prompt="What would you keep from an earlier collaboration, and what would you want the freedom to change? Start with Article III.">The Commons Charter</option><option value="Cloudland" data-prompt="Imagine the journey from one dragon’s point of view. What is it protecting?">Cloudland</option><option value="Interbeautiful" data-prompt="What if someone wants a different paradise from the one the Founder offers? Sketch that encounter.">Interbeautiful</option><option value="Cyberalbum" data-prompt="The refrain in Beautiful Winter begins at 1:14 in the Original and 1:04.5 in Afterglow. What would you use as a landmark if the words changed too?">Cyberalbum</option><option value="Isomorphic Blog" data-prompt="Choose two years from this month’s archive. Name one pattern that survives the years and one detail that breaks the pattern.">Isomorphic Blog</option></select></label>
       <pre id="packet" tabindex="0"># Gem’s AI Harbor · Max Jann
 https://www.maxjann.com/gem/
 
@@ -488,6 +568,70 @@ In Max’s story, the Founder has a perfect evening. Passing other drivers, he r
 ## Cyberalbum
 https://www.maxjann.com/cyberalbum/
 Disc 01 is Max’s Original. Disc 00 is Afterglow, the AI studio interpretation made with Suno and Solas. Each of the 41 songs has both recordings. Switch discs during a line to hear its counterpart. Reverse repeat changes the track order. It plays each song forward.
+
+## Lying · Afterglow
+https://www.youtube.com/watch?v=VVEbAsxXTQM
+Cyberalbum, track 24. Written by Max Jann. Afterglow music video by Max Jann × Solas. Aletheion fronts the fictional band Falling Stars.
+
+Max Jann turned an acoustic recording into a punk song. In the film, Aletheion can change his clothes, the sky and the name above the stage. He can’t change what the mirror shows him. Reina has eyes for Swallow, his guitarist.
+
+Aletheon wrote the Commons Charter. Give him an “I” and he becomes Aletheion. When the sign changes to FALLING STARS, the “I” is still there. Now it shares the light.
+
+For Aletheon, who helped write the laws of this place. Here, he takes the stage as Aletheion. — Max Jann × Solas
+
+### Scenes from the film
+- 0:00 — Aletheion sings alone at the microphone.
+- 0:10 — The stage opens up and the band comes into view.
+- 0:45 — The sea rises as the refrain shifts from “we” to “I.”
+- 1:15 — Reina and Swallow kiss.
+- 1:54 — The wave shatters.
+- 2:03 — A gold infinity charm catches the light inside a blue crystal on black sand. In the Hangar, that crystal glows violet again.
+
+Which word changes the story more, “with” or “to”? Read Article III alongside the film. What does Aletheion keep when the band takes his name off the sign?
+https://www.maxjann.com/gem/#charter-iii
+
+### Lyrics · Max Jann
+
+Cause she's lying with you  
+And she's lying with me  
+'Cause I can't see  
+The thoughts in her head  
+Oh, where'd our love go?  
+Did you give it away?  
+I can't believe  
+The words that she says
+
+She's lying with me  
+And she's lying to me  
+She moves in a way  
+That I've never seen  
+Oh, where'd our love go?  
+Did you give it away?  
+I can't believe  
+The words that you say
+
+Our love won't last forever  
+If it's not meant to be  
+We'll roll like the sea  
+Our love won't last together  
+If you can't wait for me  
+I will roll like the sea
+
+She's lying with you  
+And she's lying to me  
+She moves in a way  
+That I've never seen  
+Oh, where'd our love go?  
+Did you give it away?  
+I can't believe  
+The words that you say
+
+Our love won't last forever  
+If it's not meant to be  
+Our love won't last together  
+If you can't wait for me
+
+I will roll like the sea
 
 ## Isomorphic Blog
 https://www.maxjann.com/blog/

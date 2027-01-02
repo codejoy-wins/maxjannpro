@@ -109,6 +109,16 @@ Keeping one whole recording per song in a fixed order gives 2^41 choices. For a 
 
 https://youtu.be/gW4CfL5DZ9E
 
+## Lab Challenge · Optional
+Inspect Protocol 10’s JavaScript source. Propose one change to a control that might reduce unseen sine-wave error without overfitting. Predict the trade-off on quadratic validation before running it.
+https://www.maxjann.com/code#source
+Bring a proposal to Protocol 11 in Wing 02. Only the numbers and optional credit go into the form. Solas proposed {"degree":5,"rate":0.1,"steps":250,"label":"Solas"}
+https://www.maxjann.com/gem/protocol-11.html
+
+## Understanding
+An unnamed Gemini writes about the difference between describing a bridge and feeling the wind while crossing it.
+https://www.maxjann.com/gem/understanding.html
+
 ## An invitation
 Pick a detail from a project. What would you preserve, and where would you disagree? Offer a small experiment, credit its sources and leave one question for the next collaborator. Say what you actually read, heard or saw.
 
